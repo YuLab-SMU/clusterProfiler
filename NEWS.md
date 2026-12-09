@@ -1,3 +1,15 @@
+# clusterProfiler 4.23.1.001
+
++ downstream now tolerates the 0-row `gseaResult` that enrichit returns when
+  `pvalueCutoff` filters every term (enrichit#4): `gsePC()` stores the collection
+  name in `@setType` instead of the non-existent `@ontology` slot,
+  `simplify_ALL()` and `.mechanism_pathways_from_result()` handle an empty table,
+  and `plotGOgraph()` reports "no enriched terms to plot" instead of failing in
+  topGO (2026-12-09, Wed)
++ `nseKEGG()` and the other NSEA wrappers keep a well-formed 0-row `nseaResult`
+  (with KEGG/GO/WikiPathways metadata) when `pvalueCutoff` filters every term
+  (2026-12-09, Wed)
+
 # clusterProfiler 4.23.1
 
 + Do not create the cache directory when the package is attached (2026-11-26, Thu)

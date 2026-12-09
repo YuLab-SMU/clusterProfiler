@@ -1959,7 +1959,7 @@ test_that("a gseaResult hands over its core genes, not its whole ranked list", {
                                          pvalueCutoff = 1, minGSSize = 5,
                                          maxGSSize = Inf, verbose = FALSE)),
                    error = function(e) NULL)
-    skip_if(is.null(gs), "GSEA unavailable here")
+    skip_if(is.null(gs) || nrow(as.data.frame(gs)) == 0, "GSEA unavailable here")
     db <- tryCatch(getExportedValue("org.Hs.eg.db", "org.Hs.eg.db"),
                    error = function(e) NULL)
     skip_if(is.null(db), "org.Hs.eg.db not loadable here")
@@ -1992,7 +1992,7 @@ test_that("a GSEA collection is tested by GSEA, not by re-running ORA", {
     stat <- sort(setNames(c(rnorm(20, 3), rnorm(20, -3), rnorm(200, 0)),
                           c(up, down, paste0("x", 1:200))), decreasing = TRUE)
     res <- .mechanism_gsea_collection(stat, gson, 5L, Inf)
-    skip_if(is.null(res), "GSEA unavailable here")
+    skip_if(is.null(res) || nrow(as.data.frame(res)) == 0, "GSEA unavailable here")
 
     ## The object really is a gseaResult: the branch is not ORA in disguise.
     expect_s4_class(res, "gseaResult")
@@ -2025,7 +2025,7 @@ test_that("a from_gsearesult carries the ranking forward", {
                                          pvalueCutoff = 1, minGSSize = 5,
                                          maxGSSize = Inf, verbose = FALSE)),
                    error = function(e) NULL)
-    skip_if(is.null(gs), "GSEA unavailable here")
+    skip_if(is.null(gs) || nrow(as.data.frame(gs)) == 0, "GSEA unavailable here")
 
     db <- tryCatch(getExportedValue("org.Hs.eg.db", "org.Hs.eg.db"),
                    error = function(e) NULL)

@@ -22,14 +22,18 @@ plotGOgraph <- function(x,
                         sigForAll=TRUE,
                         useFullNames=TRUE, ...) {
 
+    if (! class(x) %in% c("gseaResult", "enrichResult")) {
+        stop("x should be output of gseGO or enrichGO...")
+    }
+
+    if (nrow(x) == 0L) {
+        stop("no enriched terms to plot")
+    }
+
     ## requireNamespace("topGO") || stop("package topGO is required")
     groupGOTerms <- get_fun_from_pkg("topGO", "groupGOTerms")
     annFUN.gene2GO <- get_fun_from_pkg("topGO", "annFUN.gene2GO")
     showSigOfNodes <- get_fun_from_pkg("topGO", "showSigOfNodes")
-
-    if (! class(x) %in% c("gseaResult", "enrichResult")) {
-        stop("x should be output of gseGO or enrichGO...")
-    }
 
     gs <- x@geneSets
     gs.df <- data.frame(gene = unlist(gs),

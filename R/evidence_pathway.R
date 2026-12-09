@@ -102,7 +102,10 @@
 ## about direction the object carries.
 .mechanism_pathways_from_result <- function(x) {
     d <- tryCatch(as.data.frame(x), error = function(e) NULL)
-    if (is.null(d) || !nrow(d) || !all(c("ID", "geneID") %in% names(d))) {
+    ## An empty result has no pathway layer to describe, just as a NULL from a
+    ## cutoff-filtered GSEA used to; do not turn that into an error.
+    if (is.null(d) || !nrow(d)) return(NULL)
+    if (!all(c("ID", "geneID") %in% names(d))) {
         rlang::abort(c(
             "`pathway =` needs an enrichment result with `ID` and `geneID` columns.",
             i = "Pass the gene list with `pathway = TRUE` to compute the enrichment instead."

@@ -280,6 +280,9 @@ setMethod("simplify", signature(x="compareClusterResult"),
 #' @param semData GOSemSimDATA object
 #' @noRd
 simplify_ALL <- function(res, cutoff, by, select_fun, measure, semData) {
+    if (nrow(res) == 0L) {
+        return(res)
+    }
     ONTOLOGY <- NULL
     lres <- lapply(unique(res[, "ONTOLOGY"]), function(y)
                       simplify_internal(dplyr::filter(res, ONTOLOGY == y),

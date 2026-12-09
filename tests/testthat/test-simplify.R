@@ -42,7 +42,7 @@ test_that("simplify() works on a GSEA result over a GO collection (#753)", {
 
   x <- GSEA(geneList, TERM2GENE = bp, pvalueCutoff = 1, minGSSize = 2,
             maxGSSize = 1000, verbose = FALSE)
-  skip_if(is.null(x), "GSEA returned no result")
+  skip_if(is.null(x) || nrow(as.data.frame(x)) == 0, "GSEA returned no result")
 
   # @setType carries the collection name, not an ontology -> simplify() must
   # still work by inferring the ontology from the GO IDs
@@ -60,7 +60,7 @@ test_that("simplify() still refuses non-GO gene sets with a clear error (#753)",
     gene = c("g1", "g2", "g3", "g4")
   )
   x <- GSEA(geneList, TERM2GENE = t2g, pvalueCutoff = 1, minGSSize = 1, verbose = FALSE)
-  skip_if(is.null(x), "GSEA returned no result")
+  skip_if(is.null(x) || nrow(as.data.frame(x)) == 0, "GSEA returned no result")
 
   expect_error(simplify(x, cutoff = 0.7), "gene sets are GO terms")
 })
