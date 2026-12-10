@@ -16,21 +16,32 @@ plotGOgraph(
 \arguments{
 \item{x}{output of enrichGO or gseGO}
 
-\item{firstSigNodes}{number of significant nodes (retangle nodes in the graph)}
+\item{firstSigNodes}{number of significant nodes (retangle nodes in the graph),
+forwarded to `goplot(showCategory = )`}
 
-\item{useInfo}{additional info}
+\item{useInfo}{additional info (topGO only; ignored)}
 
-\item{sigForAll}{if TRUE the score/p-value of all nodes in the DAG is shown, otherwise only score will be shown}
+\item{sigForAll}{if TRUE the score/p-value of all nodes in the DAG is shown,
+otherwise only score will be shown (topGO only; ignored)}
 
-\item{useFullNames}{logical}
+\item{useFullNames}{logical (topGO only; ignored)}
 
-\item{...}{additional parameter of showSigOfNodes, please refer to topGO}
+\item{...}{additional parameters passed to `goplot()`}
 }
 \value{
-GO DAG graph
+the `ggplot` object returned by `goplot()`
 }
 \description{
 plot GO graph
+}
+\details{
+`plotGOgraph()` is deprecated: it now delegates to `goplot()`, which draws
+the enriched GO induced graph with the current enrichplot rendering. New
+code should call `goplot()` directly.
+
+`firstSigNodes` is forwarded as `showCategory`; the topGO-only arguments
+`useInfo`, `sigForAll` and `useFullNames` are accepted for backward
+compatibility but no longer have any effect.
 }
 \author{
 Guangchuang Yu
