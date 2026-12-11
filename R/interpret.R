@@ -1851,6 +1851,29 @@ evidence_status <- function(x, enrichment, OrgDb = NULL, symbols = NULL,
                             gene_fold_change = NULL, padj_cutoff = NULL,
                             fields = c("overview", "key_mechanisms", "regulatory_drivers", "crosstalk",
                                        "hypothesis", "narrative", "reasoning", "network_evidence")) {
+  if (inherits(enrichment, c("enrichResult", "gseaResult", "compareClusterResult"))) {
+    df_chk <- as.data.frame(enrichment)
+    gcol_chk <- intersect(c("geneID", "core_enrichment"), names(df_chk))[1]
+    if (!is.na(gcol_chk) && nrow(df_chk) > 0L) {
+      gvals <- stats::na.omit(utils::head(as.character(df_chk[[gcol_chk]]), 20L))
+      gvals <- gvals[nzchar(trimws(gvals))]
+      if (length(gvals) > 0L && all(grepl("^[0-9/]+$", gvals))) {
+        enrichment <- if (!is.null(OrgDb)) {
+          tryCatch(
+            setReadable(enrichment, OrgDb = OrgDb, keyType = "ENTREZID"),
+            error = function(e) {
+              tryCatch(
+                setReadable(enrichment, OrgDb = OrgDb),
+                error = function(e2) .readable_for_prompt(enrichment)
+              )
+            }
+          )
+        } else {
+          .readable_for_prompt(enrichment)
+        }
+      }
+    }
+  }
   df <- if (is.data.frame(enrichment)) enrichment else as.data.frame(enrichment)
   gcol <- intersect(c("geneID", "core_enrichment"), names(df))[1]
   if (is.na(gcol)) rlang::abort("`enrichment` has no geneID or core_enrichment column.")
@@ -2253,11 +2276,13 @@ print.interpret_provenance <- function(x, ...) {
         rlang::warn(warn_parts)
 
         fallback_text <- if (nzchar(raw)) raw else diagnosis$fallback_overview
-        list(
+        res <- list(
           overview = fallback_text,
           confidence = "Low",
           cluster = cluster_id
         )
+        class(res) <- c("interpretation", "list")
+        res
       }
     },
     error = function(e) {
