@@ -65,8 +65,9 @@
 #'   `measured_direction`, `perturbation_effect` and `writable` (the sentence
 #'   the evidence permits; see [mechanism_writable()]).
 #'
-#'   `$provenance$evidence_sha` fingerprints the genes, the background, the
-#'   collections and their release -- and deliberately not the time, so two runs
+#'   `$provenance$evidence_sha` fingerprints the genes, background, normalized
+#'   evidence rows, coverage, design, decision parameters and collection release
+#'   -- and deliberately not the time, so two runs
 #'   over the same evidence hash alike and a comparison means "same evidence"
 #'   rather than "same moment".
 #'
@@ -109,7 +110,8 @@ adjudicate <- function(x, min_independent = 2, coverage_floor = NULL) {
     ## A source that never examined these genes cannot report an absence.
     counts <- x$diagnostics$counts
     untested_source <- counts$source[
-        !is.na(counts$coverage_floor) & counts$coverage_tested < counts$coverage_floor
+        !is.na(counts$coverage_tested) &
+            counts$coverage_tested < (coverage_floor %||% -Inf)
     ]
 
     significant <- r[mechanism_significant(r), , drop = FALSE]
@@ -175,17 +177,13 @@ adjudicate <- function(x, min_independent = 2, coverage_floor = NULL) {
         ## the server agreeing with itself, and 17 of this package's `supported`
         ## verdicts were exactly that -- `C22orf46P` was level A supported on the
         ## strength of D25689 counted twice.
-        datasets <- unique(mine$term[!is.na(mine$term) &
-                                        mine$source %in% c("perturbagen", "biotrigger")])
-        ## Distinct datasets, unless the sources name none (a collection term is
-        ## not a dataset, so those do not collapse).
-        n_witness <- if (length(datasets)) max(length(datasets), n) else n
-        ## Overlapping dataset ids mean the sources are not independent even
-        ## when they are different sources.
-        shared_dataset <- length(datasets) < n &&
-            all(mine$source %in% c("perturbagen", "biotrigger"))
+        measured <- mine$source %in% c("perturbagen", "biotrigger") &
+            !is.na(mine$term) & nzchar(mine$term)
+        witnesses <- ifelse(measured, paste0("dataset:", mine$term),
+                            paste0("source:", mine$source))
+        n_witness <- length(unique(witnesses))
 
-        corroborated <- !shared_dataset && n_witness >= min_independent &&
+        corroborated <- n_witness >= min_independent &&
             n_measured >= 1L &&
             n_measured >= min(n_witness, 1L) &&
             any(mine$level %in% c("A", "B"))
@@ -427,36 +425,46 @@ sources_source <- function(src) {
 ## the database reproduced exactly.
 .consensus_measuring <- function(mine) {
     empty <- list(direction = NA_character_, measured = NA_character_,
-                  sign = NA_character_)
+                  sign = NA_character_, effect = NA_character_)
     if (is.null(mine) || !nrow(mine)) return(empty)
 
     coll <- mine$direction[!mine$source %in% c("perturbagen", "biotrigger")]
-    coll <- coll[!is.na(coll) & coll %in% c("up", "down")]
-    if (!length(coll)) return(empty)
-    direction <- unique(coll)
-    ## Two collection rows pointing different ways means there is no single
-    ## programme to compare against.
-    if (length(direction) != 1L) return(empty)
+    direction <- .consensus_direction(coll)
+    ## A mixed collection has no single programme half to compare against.
+    if (!direction %in% c("up", "down")) return(empty)
 
     pert <- mine[mine$source %in% c("perturbagen", "biotrigger"), , drop = FALSE]
     if (!nrow(pert)) return(empty)
-    sign <- mechanism_method_sign(pert$method[1])
-    if (is.na(sign)) return(empty)
 
-    ## Read the half the collection layer's direction refers to. The up half was
-    ## tested into `direction` by the perturbation layer; the down half's verdict
-    ## is derivable from the counts it stored.
-    measured <- if (identical(direction, "up")) {
-        pert$direction[1]
-    } else {
-        .mechanism_half_direction(list(rise = pert$down_rise[1],
-                                       fall = pert$down_fall[1],
-                                       padj = pert$down_sign_padj[1]))
-    }
-    if (is.null(measured) || is.na(measured) || !measured %in% c("up", "down")) {
-        measured <- NA_character_
-    }
-    list(direction = direction, measured = measured, sign = sign)
+    ## Read every measured row, then collapse. Taking the first row made the
+    ## answer depend on row order: the same bundle with its measured rows
+    ## reversed reported activator or repressor while the evidence fingerprint
+    ## stayed identical. Summarize measured directions separately from known,
+    ## method-normalized effects: opposite measurements can imply the same effect.
+    one <- lapply(seq_len(nrow(pert)), function(i) {
+        r <- pert[i, , drop = FALSE]
+        sign <- mechanism_method_sign(r$method[1])
+        measured <- if (identical(direction, "up")) {
+            r$direction[1]
+        } else {
+            .mechanism_half_direction(list(rise = r$down_rise[1],
+                                           fall = r$down_fall[1],
+                                           padj = r$down_sign_padj[1]))
+        }
+        if (is.null(measured) || is.na(measured) || !measured %in% c("up", "down", "mixed"))
+            measured <- NA_character_
+        expected <- mechanism_expected_measured(sign)
+        effect <- if (!measured %in% c("up", "down") || is.na(expected)) NA_character_
+                  else if (identical(measured, expected)) "activator" else "repressor"
+        list(measured = measured, sign = sign, effect = effect)
+    })
+    measured <- .consensus_direction(vapply(one, `[[`, character(1), "measured"))
+    signs <- unique(stats::na.omit(vapply(one, `[[`, character(1), "sign")))
+    effects <- unique(stats::na.omit(vapply(one, `[[`, character(1), "effect")))
+    list(direction = direction,
+         measured = measured,
+         sign = if (length(signs) == 1L) signs else NA_character_,
+         effect = if (length(effects) == 1L) effects else NA_character_)
 }
 
 ## What the measured perturbation says the regulator does to the programme.
@@ -473,19 +481,27 @@ sources_source <- function(src) {
 ## different answers.
 .consensus_perturbation_effect <- function(mine) {
     m <- .consensus_measuring(mine)
-    if (is.na(m$measured)) return(NA_character_)
-    expected <- mechanism_expected_measured(m$sign)
-    if (is.na(expected)) return(NA_character_)
-    if (identical(m$measured, expected)) "activator" else "repressor"
+    if (is.null(m$effect) || is.na(m$effect)) NA_character_ else m$effect
 }
 ## `called_at` and every other timestamp, so the same input hashes the same way
 ## on two runs and a SHA comparison means "same evidence", not "same moment".
 .adjudication <- function(verdicts, bundle, min_independent, coverage_floor) {
+    diagnostics <- bundle$diagnostics
+    counts <- diagnostics$counts
+    if (!is.null(counts) && nrow(counts)) {
+        counts$coverage_floor <- coverage_floor %||% NA_real_
+        if (is.null(counts$status)) counts$status <- rep("graded", nrow(counts))
+        tested <- !is.na(counts$coverage_tested) & counts$status %in% c("graded", "untested")
+        counts$status[tested] <- ifelse(
+            counts$coverage_tested[tested] < (coverage_floor %||% -Inf),
+            "untested", "graded")
+        diagnostics$counts <- counts
+    }
     structure(
         list(
             verdicts    = verdicts,
             evidence    = bundle,
-            diagnostics = bundle$diagnostics,
+            diagnostics = diagnostics,
             ## What was asked, so a reader can reproduce the decision without
             ## reading the call that made it.
             parameters  = list(
@@ -495,7 +511,7 @@ sources_source <- function(src) {
                 design          = bundle$input$design
             ),
             provenance  = list(
-                evidence_sha = .adjudication_sha(bundle),
+                evidence_sha = .adjudication_sha(bundle, min_independent, coverage_floor),
                 call         = deparse(sys.call(-1L))[1],
                 time         = as.character(Sys.time())
             )
@@ -506,10 +522,19 @@ sources_source <- function(src) {
 
 ## A fingerprint of the evidence, not of the run.
 ##
-## Everything in this list changes only when the input or the collections
-## change. `bundles` are in a fixed order after the sort, so two runs over the
-## same list hash identically however they were invoked.
-.adjudication_sha <- function(bundle) {
+## Normalized evidence rows and decision parameters matter as well as the input:
+## the same genes can produce a different answer when the evidence changes.
+.adjudication_sha <- function(bundle, min_independent = 2,
+                              coverage_floor = bundle$input$design$coverage_floor) {
+    canonical_rows <- function(x) {
+        if (is.null(x)) return(NULL)
+        x <- x[, sort(names(x)), drop = FALSE]
+        rownames(x) <- NULL
+        keys <- vapply(seq_len(nrow(x)), function(i) rlang::hash(as.list(x[i, , drop = FALSE])), "")
+        x <- x[order(keys), , drop = FALSE]
+        rownames(x) <- NULL
+        x
+    }
     stable <- list(
         genes    = sort(bundle$input$genes),
         universe = sort(bundle$input$universe),
@@ -520,7 +545,12 @@ sources_source <- function(src) {
         up       = sort(bundle$input$up %||% character(0)),
         down     = sort(bundle$input$down %||% character(0)),
         upstream = sort(bundle$provenance$upstream),
-        release  = sort(bundle$provenance$release)
+        release  = sort(bundle$provenance$release),
+        regulators = canonical_rows(bundle$regulators),
+        coverage = canonical_rows(bundle$diagnostics$counts),
+        design = bundle$input$design,
+        min_independent = min_independent,
+        coverage_floor = coverage_floor
     )
     rlang::hash(stable)
 }

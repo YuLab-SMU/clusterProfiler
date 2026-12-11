@@ -202,6 +202,29 @@ test_that("nseKEGG accepts GSON input and appends KEGG metadata", {
     expect_equal(res@keytype, "kegg")
 })
 
+test_that("nseKEGG keeps a well-formed 0-row result when the cutoff empties it", {
+    ## enrichit#4: a cutoff that removes every term is a legal 0-row S4
+    ## result, not NULL. The finalizer must still attach KEGG metadata.
+    res <- nseKEGG(
+        geneList = toy_gene_list,
+        network = toy_network,
+        organism = toy_kegg_gson(),
+        minGSSize = 1,
+        maxGSSize = 10,
+        pvalueCutoff = 1e-12,
+        method = "permute",
+        nPerm = 10,
+        verbose = FALSE
+    )
+
+    expect_s4_class(res, "nseaResult")
+    expect_identical(nrow(res@result), 0L)
+    expect_equal(res@setType, "KEGG")
+    expect_equal(res@organism, "hsa")
+    expect_equal(res@keytype, "kegg")
+    expect_true(all(c("category", "subcategory") %in% colnames(res@result)))
+})
+
 test_that("mnseKEGG accepts GSON input and returns mnseaResult", {
     local_mocked_bindings(append_kegg_category = function(x) x, .package = "clusterProfiler")
 

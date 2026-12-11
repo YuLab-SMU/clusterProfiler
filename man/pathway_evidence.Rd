@@ -12,7 +12,8 @@ pathway_evidence(
   alpha = 0.05,
   min_support = 0.5,
   max_pathways = 20L,
-  max_datasets_per_driver = 6L
+  max_datasets_per_driver = 6L,
+  reproduction = NULL
 )
 
 \method{print}{pathway_evidence}(x, n = 10L, ...)
@@ -44,7 +45,16 @@ otherwise, so pick this deliberately rather than leaving it high.}
 Testing all of them is `n_drivers * n_datasets` calls and grows without
 bound; six is enough to see two cell lines agree, which is all level A
 needs. Datasets from distinct cell lines are preferred over extra replicates
-of one line, because replication is what the grade turns on.}
+of one line, because replication is what the grade turns on. The cap applies
+to datasets tested, not to the lookups that resolve them: a candidate is
+searched under one or more removal spellings, so an unknown symbol can cost
+a handful of search calls before it is reported as empty.}
+
+\item{reproduction}{Optional data frame from [mechanism_reproduction()]. When
+given, a level-B row whose only support is a single cell line is worded
+according to how many independent perturbation datasets agree: a pair that
+reproduces says so, a pair that does not reproduce is labelled unverified,
+and a pair with no second dataset remains consistent but under-evidenced.}
 
 \item{n}{For `print()`, how many rows to show.}
 
@@ -57,15 +67,32 @@ A `data.frame`, one row per pathway, classed `pathway_evidence` so it
   refute, and `reason` says why a row stopped short of level A
   (`single-cell-line`, `direction-conflict`, `no-dataset`, `too-small`,
   `not-significant`, `member-derived` and the input-side cases). Level A leaves
-  `reason` as `NA`. Level A is weaker than its name suggests: a knockdown that
-  moves the pathway also moves it if the knockdown is unrelated but perturbs
+  `reason` as `NA`. Level A is weaker than its name suggests: a perturbation that
+  moves the pathway also moves it if the perturbation is unrelated but perturbs
   transcription broadly, and four of thirty background drivers reached A on the
   hypoxia pilot. Read A as consistency worth following up, not as identification
   of the driver; the statement says as much. A level-B row distinguishes `coherent-untested` (no test
-  could run) from `coherent-refuted` (tests ran and none moved it), because
-  "untested" is untrue once the test has been done. When the answer cannot reach A for a structural reason the
-  call also warns, because an all-`C` table otherwise reads the same as a
-  tested-and-refuted one.
+  could run) from the legacy key `coherent-refuted` (tests ran but none reached
+  significance; this is not evidence of falsity). When the answer cannot reach A
+  for a structural reason the call also warns.
+  The `perturbation_tests` attribute is a data frame with character columns
+  `pathway`, `driver`, `dataset`, `cell_line`, `status`, `direction` and double
+  columns `es`, `padj`. It retains each candidate/dataset outcome, including
+  `supports` (significant, opposite the pathway direction), `conflicts`
+  (significant, same direction), `not-significant`, `failed`, and
+  `not-computable` (missing direction, missing/nonfinite statistics or zero ES).
+  These statuses describe consistency, not unique causal identification.
+  A known member support at or above `min_support` is required for promotion
+  based on significant perturbation evidence. Replication is counted within
+  the selected candidate only; contradictory datasets remain in the attribute.
+  The `dataset_lookup` attribute records, per requested driver, whether the
+  lookup returned data (`available`), succeeded but found nothing usable
+  (`empty`), or could not be performed (`failed`, with the error text). A
+  failed lookup yields reason `lookup-failed` and is never reported as the
+  database holding no data; `not-run` marks an empty input that never reached
+  dataset resolution. With several drivers, a partial failure is disclosed in
+  that attribute and by a warning rather than in the row `reason`, which keeps
+  describing the candidate that was actually tested.
 }
 \description{
 Test enriched pathways against measured perturbation data

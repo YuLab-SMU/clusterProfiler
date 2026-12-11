@@ -2,6 +2,103 @@
 ##
 ## Offline: the fixtures are hand-written GMT files, so nothing here downloads.
 
+adjudication_contract_bundle <- function() {
+    r <- data.frame(regulator = "FOXO3", source = c("tf", "perturbagen"),
+                    term = c("FOXO3_TARGETS", "D1"), named = TRUE,
+                    level = c("B", "A"), padj_within_source = 1e-6,
+                    setSize = 8L, Count = 5L, family = FALSE,
+                    evidence_kind = c("predicted", "measured"),
+                    direction = c("up", "down"), method = c(NA, "knockout"),
+                    stringsAsFactors = FALSE)
+    structure(list(regulators = r, perturbagen = r[2, , drop = FALSE],
+                   diagnostics = list(counts = data.frame(
+                       source = c("tf", "perturbagen"), coverage_tested = c(0.4, 1),
+                       coverage_floor = NA_real_, status = "graded")),
+                   input = list(genes = paste0("g", 1:5), universe = paste0("g", 1:8),
+                                up = paste0("g", 1:5), down = character(),
+                                design = list(coverage_floor = NULL, species = "Homo sapiens")),
+                   provenance = list(upstream = c("tf", "perturbagen"), release = "fixture")),
+              class = c("evidenceBundle", "list"))
+}
+
+test_that("explicit coverage floors control verdicts and admitted source rows", {
+    ev <- adjudication_contract_bundle()
+    expect_identical(adjudicate(ev)$verdicts$verdict, "supported")
+    legacy <- ev
+    legacy$diagnostics$counts$status <- NULL
+    expect_identical(adjudicate(legacy)$verdicts$verdict, "supported")
+    strict <- adjudicate(ev, coverage_floor = 0.8)
+    expect_identical(strict$verdicts$verdict, "single_source")
+    expect_identical(strict$verdicts$sources, "perturbagen")
+    expect_identical(strict$diagnostics$counts$status, c("untested", "graded"))
+    expect_identical(evidence_admitted(ev, verdicts = strict$verdicts)$source, "perturbagen")
+    excluded <- evidence_excluded(ev, verdicts = strict$verdicts)
+    expect_identical(excluded$source, "tf")
+    expect_identical(excluded$reason, "source excluded by adjudication")
+    ev$input$design$coverage_floor <- 0.8
+    ev$diagnostics$counts$coverage_floor <- 0.8
+    expect_identical(adjudicate(ev)$verdicts$verdict, "single_source")
+    expect_identical(adjudicate(ev, coverage_floor = 0)$verdicts$verdict, "supported")
+    ev$diagnostics$counts$coverage_tested <- 0.1
+    expect_identical(adjudicate(ev, coverage_floor = 0.8)$verdicts$verdict, "untested")
+})
+
+test_that("fingerprints include actual evidence and decision parameters but not row order", {
+    ev <- adjudication_contract_bundle()
+    sha <- adjudicate(ev)$provenance$evidence_sha
+    changed <- ev
+    changed$regulators$padj_within_source <- 0.9
+    expect_identical(adjudicate(changed)$verdicts$verdict, "absent")
+    expect_false(identical(sha, adjudicate(changed)$provenance$evidence_sha))
+    for (field in c("direction", "method", "level", "term")) {
+        changed <- ev
+        changed$regulators[[field]][1] <- "changed"
+        expect_false(identical(sha, .adjudication_sha(changed)), info = field)
+    }
+    expect_false(identical(sha, adjudicate(ev, min_independent = 3)$provenance$evidence_sha))
+    expect_false(identical(sha, adjudicate(ev, coverage_floor = 0.8)$provenance$evidence_sha))
+    changed <- ev
+    changed$regulators <- changed$regulators[2:1, rev(names(changed$regulators))]
+    changed$diagnostics$counts <- changed$diagnostics$counts[2:1, ]
+    changed$provenance$called_at <- "a different moment"
+    expect_identical(sha, adjudicate(changed)$provenance$evidence_sha)
+})
+
+test_that("two views of D1 plus a TF collection are only two witnesses", {
+    ev <- adjudication_contract_bundle()
+    row <- ev$regulators[2, , drop = FALSE]
+    row$source <- "biotrigger"
+    ev$regulators <- rbind(ev$regulators, row)
+    expect_identical(adjudicate(ev)$verdicts$verdict, "supported")
+    expect_identical(adjudicate(ev, min_independent = 3)$verdicts$verdict, "single_source")
+})
+
+test_that("adjudication authority retains identity direction and writable strength", {
+    cv <- adjudicate(adjudication_contract_bundle(), min_independent = 3)$verdicts
+    rows <- jsonlite::fromJSON(.adjudication_prompt_rows(cv))
+    fields <- c("regulator", "verdict", "direction", "measured_direction",
+                "perturbation_effect", "writable")
+    expect_equal(rows[, fields], cv[, fields])
+    expect_identical(rows$verdict, "single_source")
+    rejected <- cv
+    rejected$regulator <- "MYC"
+    rejected$verdict <- "absent"
+    expect_equal(jsonlite::fromJSON(.adjudication_prompt_rows(rbind(cv, rejected))), rows)
+    mixed <- cv
+    mixed$direction <- "mixed"
+    mixed$measured_direction <- NA_character_
+    serialized <- jsonlite::fromJSON(.adjudication_prompt_rows(mixed))
+    expect_identical(serialized$direction, "mixed")
+    expect_true(is.na(serialized$measured_direction))
+    prompt <- .adjudication_declaration(cv)
+    expect_match(prompt, "never promote")
+    expect_match(prompt, "preserve exact regulator identity")
+    expect_match(prompt, "No verdict proves an upstream causal driver")
+    expect_match(prompt, "ADJUDICATION_ROWS_JSON")
+    expect_match(prompt, cv$writable, fixed = TRUE)
+    expect_match(prompt, "not a guarantee of model compliance", fixed = TRUE)
+})
+
 test_that("adjudicate() returns an adjudication whose columns are the frozen set", {
     use_fixture_cache()
     de <- data.frame(gene = c(paste0("g", 1:5), paste0("f", 1:5)),
@@ -229,13 +326,12 @@ test_that("network evidence is reference material and changes no verdict", {
                      stringsAsFactors = FALSE)
     without <- suppressWarnings(evidence(de, universe = universe, upstream = "tf",
                                          design = list(treatment = "none")))
-    ## STRING is a network call, so the comparison is made only where it can run.
-    with_net <- tryCatch(
-        suppressWarnings(evidence(de, universe = universe, upstream = "tf",
-                                  network = TRUE,
-                                  design = list(treatment = "none"))),
-        error = function(e) NULL)
-    skip_if(is.null(with_net), "STRING unreachable")
+    ## Exercise the network branch without depending on STRING availability.
+    local_mocked_bindings(evidence_ppi = function(...) mechanism_empty_ppi(),
+                          .package = "clusterProfiler")
+    with_net <- suppressWarnings(evidence(de, universe = universe, upstream = "tf",
+                                         network = TRUE,
+                                         design = list(treatment = "none")))
     expect_identical(without$regulators, with_net$regulators)
     expect_identical(adjudicate(without)$verdicts, adjudicate(with_net)$verdicts)
 })
@@ -261,4 +357,109 @@ test_that("the adjudication declaration is appended and never substituted", {
     }
     ## Annotation prompts are built elsewhere and never carry the declaration.
     expect_false(grepl("ADJUDICATION", .annotation_system_prompt("c1")))
+})
+
+test_that("measured rows are read independently of their order", {
+    ## Two measured datasets for one regulator used to be resolved by taking the
+    ## first row: reversing the bundle flipped perturbation_effect between
+    ## activator and repressor while the evidence fingerprint stayed identical.
+    ev <- adjudication_contract_bundle()
+    p <- ev$regulators[2, , drop = FALSE]
+    b <- p
+    b$source <- "biotrigger"; b$term <- "D2"; b$method <- "overexpression"
+    bundle <- ev
+    bundle$regulators <- rbind(ev$regulators[1, , drop = FALSE], p, b)
+    fwd <- adjudicate(bundle)
+    bundle$regulators <- bundle$regulators[3:1, , drop = FALSE]
+    rev <- adjudicate(bundle)
+    expect_identical(fwd$provenance$evidence_sha, rev$provenance$evidence_sha)
+    expect_identical(fwd$verdicts, rev$verdicts)
+    ## knockout+down is an activator, overexpression+down is a repressor: the
+    ## measured evidence disagrees, so no single effect is claimed.
+    expect_true(is.na(fwd$verdicts$perturbation_effect))
+
+    expect_identical(fwd$verdicts$measured_direction, "down")
+
+    ## Opposite measurements agree after normalizing by perturbation method.
+    agree <- bundle
+    agree$regulators <- rbind(ev$regulators[1, , drop = FALSE], p, b)
+    agree$regulators$direction[3] <- "up"
+    both <- adjudicate(agree)
+    expect_identical(both$verdicts$perturbation_effect, "activator")
+    expect_identical(both$verdicts$measured_direction, "mixed")
+    agree$regulators <- agree$regulators[3:1, , drop = FALSE]
+    expect_identical(adjudicate(agree)$verdicts, both$verdicts)
+})
+
+test_that("mixed and unknown measurements do not invent opposing effects", {
+    cases <- list(
+        list(direction = "mixed", method = "knockout", measured = "mixed"),
+        list(direction = NA_character_, method = "knockout", measured = "down"),
+        list(direction = "up", method = "unknown_method", measured = "mixed"))
+    for (case in cases) {
+        ev <- adjudication_contract_bundle()
+        other <- ev$regulators[2, , drop = FALSE]
+        other$term <- "D2"
+        other$direction <- case$direction
+        other$method <- case$method
+        ev$regulators <- rbind(ev$regulators, other)
+        fwd <- adjudicate(ev)
+        expect_identical(fwd$verdicts$measured_direction, case$measured)
+        expect_identical(fwd$verdicts$perturbation_effect, "activator")
+        expect_identical(fwd$verdicts$verdict, "supported")
+        ev$regulators <- ev$regulators[3:1, , drop = FALSE]
+        rev <- adjudicate(ev)
+        expect_identical(rev$verdicts, fwd$verdicts)
+        expect_identical(rev$provenance$evidence_sha, fwd$provenance$evidence_sha)
+    }
+    ev <- adjudication_contract_bundle()
+    ev$regulators$direction[2] <- "mixed"
+    expect_identical(adjudicate(ev)$verdicts$measured_direction, "mixed")
+    expect_true(is.na(adjudicate(ev)$verdicts$perturbation_effect))
+})
+
+test_that("mixed collections do not select a directional programme half", {
+    for (direction in c("up", "down")) {
+        ev <- adjudication_contract_bundle()
+        ev$regulators$direction[1] <- direction
+        ev$regulators$down_rise <- 0L
+        ev$regulators$down_fall <- 12L
+        ev$regulators$down_sign_padj <- 1e-6
+        other <- ev$regulators[1, , drop = FALSE]
+        other$term <- "OTHER_TARGETS"
+        other$direction <- "mixed"
+        ev$regulators <- rbind(ev$regulators, other)
+        fwd <- adjudicate(ev)
+        expect_identical(fwd$verdicts$direction, "mixed")
+        expect_true(is.na(fwd$verdicts$measured_direction))
+        expect_true(is.na(fwd$verdicts$perturbation_effect))
+        expect_identical(fwd$verdicts$verdict, "supported")
+        ev$regulators <- ev$regulators[3:1, , drop = FALSE]
+        expect_identical(adjudicate(ev)$verdicts, fwd$verdicts)
+    }
+})
+
+test_that("missing or nonfinite down-half statistics leave adjudication unknown", {
+    base <- adjudication_contract_bundle()
+    base$regulators$direction[1] <- "down"
+    base$regulators$down_rise <- 0L
+    base$regulators$down_fall <- 12L
+    base$regulators$down_sign_padj <- 1e-6
+    valid <- adjudicate(base)$verdicts
+    expect_identical(valid$measured_direction, "down")
+    expect_identical(valid$perturbation_effect, "activator")
+    for (field in c("down_rise", "down_fall", "down_sign_padj")) {
+        for (value in list(NULL, NA_real_, Inf, c(1, 2))) {
+            ev <- base
+            ev$regulators[[field]] <- if (length(value) > 1L) {
+                rep(list(value), nrow(ev$regulators))
+            } else value
+            fwd <- adjudicate(ev)
+            expect_true(is.na(fwd$verdicts$measured_direction), info = field)
+            expect_true(is.na(fwd$verdicts$perturbation_effect), info = field)
+            expect_identical(fwd$verdicts$verdict, "supported")
+            ev$regulators <- ev$regulators[2:1, , drop = FALSE]
+            expect_identical(adjudicate(ev)$verdicts, fwd$verdicts)
+        }
+    }
 })

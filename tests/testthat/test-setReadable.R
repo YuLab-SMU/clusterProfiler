@@ -110,24 +110,79 @@ test_that("EXTID2NAME maps ids and passes unmappable ones through", {
         c("7157" = "TP53", "672" = "BRCA1", "1" = "A1BG")
     )
 
-    ## An id the OrgDb cannot map comes back as NA, NOT as itself.
-    ##
-    ## EXTID2NAME() has a branch that is meant to pass unmappable ids through
-    ## unchanged, but it can never fire: AnnotationDbi::select() already returns a
-    ## row for an unknown key with NA in the value column, so the key IS present
-    ## in gn.df$GeneID and `!geneID %in% gn.df$GeneID` matches nothing. The
-    ## pass-through branch is dead code and the NA survives to the caller.
-    ##
-    ## Recorded as-is rather than fixed here: setReadable() turns these into the
-    ## readable path via gn[...], where an NA does drop the gene, so the behaviour
-    ## is pinned so that a future fix is a deliberate change with a visible diff.
+    ## An id the OrgDb cannot map comes back as itself, NOT as NA.
+    ## AnnotationDbi::select() returns a row with NA in the value column even
+    ## for an unknown key, so EXTID2NAME() must treat that row as "no mapping"
+    ## and let the key fall through to its pass-through branch (enrichplot#231).
     out2 <- X("org.Hs.eg.db", c("7157", "999999999"), "ENTREZID", "SYMBOL")
     expect_identical(unname(out2["7157"]), "TP53")
-    expect_true(is.na(out2[["999999999"]]))
+    expect_identical(unname(out2[["999999999"]]), "999999999")
 
     ## an unsupported keytype is an error, not a silent empty map
     expect_error(X("org.Hs.eg.db", "7157", "NOT_A_KEYTYPE", "SYMBOL"),
                  "keytype is not supported")
+})
+
+test_that("EXTID2NAME keeps the original ID for a gene with no symbol", {
+    skip_if_no_orgdb()
+    ## The exact case in enrichplot#231: the id IS annotated, but the OrgDb
+    ## has no SYMBOL for it. select() returns a real row with NA in SYMBOL,
+    ## which must pass through unchanged instead of becoming the string "NA"
+    ## when setReadable() pastes the geneID column together.
+    X <- enrichit::EXTID2NAME
+
+    mock_select <- function(x, keys, keytype, columns, ...) {
+        data.frame(ENTREZID = c("7157", "672"),
+                   SYMBOL = c("TP53", NA_character_))
+    }
+
+    out <- with_mocked_bindings(
+        X("org.Hs.eg.db", c("7157", "672"), "ENTREZID", "SYMBOL"),
+        select = mock_select,
+        .package = "AnnotationDbi"
+    )
+    expect_identical(out, c(`7157` = "TP53", `672` = "672"))
+})
+
+test_that("setReadable never writes NA into the readable geneID column", {
+    skip_if_no_orgdb()
+    ## End-to-end version of enrichplot#231: one gene maps to a symbol, one has
+    ## none. The result must show the original ID for the second gene, not the
+    ## literal string "NA" produced by paste() on an NA mapping.
+    result <- data.frame(
+        ID = c("T1", "T2"),
+        Description = c("term 1", "term 2"),
+        GeneRatio = c("2/3", "1/3"),
+        BgRatio = c("2/10", "1/10"),
+        pvalue = c(0.01, 0.02),
+        qvalue = c(0.02, 0.03),
+        geneID = c("1/2", "3"),
+        Count = c(2L, 1L),
+        stringsAsFactors = FALSE
+    )
+    rownames(result) <- result$ID
+    x <- new("enrichResult",
+        result = result,
+        pvalueCutoff = 1, pAdjustMethod = "BH", qvalueCutoff = 1,
+        organism = "custom", ontology = "TEST",
+        gene = c("1", "2", "3"), keytype = "ENTREZID",
+        universe = as.character(1:10), gene2Symbol = character(0),
+        geneSets = list(T1 = c("1", "2"), T2 = "3"),
+        readable = FALSE, termsim = matrix(0, 0, 0),
+        method = "ORA", dr = list())
+
+    mock_select <- function(x, keys, keytype, columns, ...) {
+        data.frame(ENTREZID = c("1", "2", "3"),
+                   SYMBOL = c("A", NA_character_, "C"))
+    }
+    conv <- with_mocked_bindings(
+        setReadable(x, "org.Hs.eg.db", keyType = "ENTREZID"),
+        select = mock_select,
+        .package = "AnnotationDbi"
+    )
+
+    expect_identical(conv@result$geneID, c("A/2", "C"))
+    expect_identical(unname(conv@gene2Symbol[["2"]]), "2")
 })
 
 test_that("setReadable rejects something that is not an enrichment result", {

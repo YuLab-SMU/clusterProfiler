@@ -52,7 +52,7 @@ gsePC <- function(geneList, eps = 1e-10, ...) {
         return(res)
     }
 
-    res@ontology <- pcdata@gsname
+    res@setType <- pcdata@gsname
     res@organism <- pcdata@species
     # res@keytype <-  keyType
 
