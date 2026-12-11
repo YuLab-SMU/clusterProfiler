@@ -26,8 +26,9 @@
 
 ## interpret()
 
-+ `interpret()` takes `prior` to check another tool's answer (e.g. a SingleR label or TF ranking) against the evidence, adding `conclusion`, `prior_verdict` and `prior_rationale` to the record (2026-11-02, Mon)
-+ `reduce_redundancy()` defaults to 0.7, matching `simplify()`, and its documentation describes what `simplify()` actually does (2026-11-02, Mon)
++ `evidence_status()` retains backward-compatible gene-union columns (`cluster`, `field`, `gene`, `status`) while adding deterministic sentence-level term attribution (`matched_term_ids`, `matched_term_padj`, `term_grounded`), direction concordance (`claimed_direction`, `enrichment_direction`, `direction_status` against `NES` or optional `gene_fold_change`), single-gene term warnings (`has_single_gene_term`, `Count == 1`), and an attached `statement_audit` attribute separating enrichment-supported findings from unlinked hypotheses. Bundled `inst/extdata/cached_interpret_record.rds` enables a zero-cost offline `reduce_redundancy()` / `evidence_status()` / `provenance()` workflow with no API key (2026-12-11, Fri)
++ `interpret()` takes `prior`: another tool's answer (a SingleR or scGPT label, a TF-activity ranking), sent after the evidence as a claim to check, not as evidence. The record then adds `conclusion`, `prior_verdict` (Confirmed, Refined, Corrected or Not assessable) and `prior_rationale`, judged by the same rules as the Synthesizer of `interpret_agent()`. Without `prior` the request is unchanged. On PBMC 10k with SingleR labels (`gpt-6-luna`, two runs), 12 of 14 verdicts on misassigned subtypes were Corrected and 1 of 14 on correct ones (2026-11-02, Mon)
++ `reduce_redundancy()` now defaults to a threshold of 0.7, the default of `simplify()`, which it calls; its documentation described the earlier greedy selection and now says what `simplify()` does. Cisplatin GO ORA keeps 81 of 141 terms (0.5: 40), geneList GO ORA 76 of 195; KEGG lists are kept whole (2026-11-02, Mon)
 
 ## GO annotation cache
 
