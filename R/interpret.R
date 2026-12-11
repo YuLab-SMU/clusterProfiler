@@ -1778,13 +1778,57 @@ interpret_hierarchical <- function(x_minor,
 .evidence_stop <- c("SET", "MAX", "CAT", "REST", "IMPACT", "CAMP", "MET", "ACE", "CLOCK", "SHE",
                     "NOT", "AND", "FOR", "GO", "BP", "CC", "MF", "DNA", "RNA", "ATP", "PPI", "TF")
 
-#' Evidence status of every gene named in an interpretation
+#' Split free text into sentence-like statements for deterministic auditing
+#' @noRd
+.split_statements <- function(txt) {
+  if (is.null(txt) || !length(txt)) return(character(0))
+  s <- paste(unlist(txt), collapse = " ")
+  s <- trimws(gsub("\\s+", " ", s))
+  if (!nzchar(s)) return(character(0))
+  parts <- unlist(strsplit(s, "(?<=[.!?;])\\s+", perl = TRUE))
+  parts <- trimws(parts)
+  parts[nzchar(parts)]
+}
+
+#' Infer claimed direction from a statement or explicit direction string
+#' @noRd
+.infer_claim_direction <- function(text_val, dir_val = NULL) {
+  if (!is.null(dir_val) && !is.na(dir_val) && nzchar(trimws(as.character(dir_val)))) {
+    d <- tolower(trimws(as.character(dir_val)))
+    if (d %in% c("up", "positive", "activated", "increased", "enriched")) return("up")
+    if (d %in% c("down", "negative", "suppressed", "decreased", "depleted", "inhibited")) return("down")
+    if (d %in% c("mixed", "none", "neutral")) return(NA_character_)
+  }
+  if (!is.null(text_val) && !is.na(text_val) && nzchar(text_val)) {
+    t <- tolower(as.character(text_val))
+    has_up <- grepl("\\b(upregul\\w*|up-regul\\w*|activat\\w*|increas\\w*|elevat\\w*|induc\\w*|positiv\\w* enrich\\w*|overexpress\\w*)", t, perl = TRUE)
+    has_dn <- grepl("\\b(downregul\\w*|down-regul\\w*|suppress\\w*|decreas\\w*|reduc\\w*|inhibit\\w*|deplet\\w*|negativ\\w* enrich\\w*|loss of|attenuat\\w*)", t, perl = TRUE)
+    if (has_up && !has_dn) return("up")
+    if (has_dn && !has_up) return("down")
+  }
+  NA_character_
+}
+
+#' Extract candidate gene tokens using clusterProfiler's deterministic rule
+#' @noRd
+.extract_gene_tokens <- function(txt, ev, vocab = NULL, stop_words = .evidence_stop) {
+  if (!nzchar(txt)) return(character(0))
+  caps <- unique(unlist(regmatches(txt, gregexpr("\\b[A-Z][A-Z0-9-]{1,11}\\b", txt))))
+  caps <- unique(c(caps, unlist(strsplit(caps[grepl("-", caps)], "-"))))
+  caps <- setdiff(caps, stop_words)
+  title <- unique(toupper(unlist(regmatches(txt, gregexpr("\\b[A-Z][a-z0-9]{1,9}\\b", txt)))))
+  unique(c(caps[caps %in% ev | (!is.null(vocab) & caps %in% vocab)], title[title %in% ev]))
+}
+
+#' Evidence status and term/direction traceability of an interpretation
 #'
 #' Deterministically classifies each gene symbol that an interpretation names as
 #' `observed` (a member gene of the enrichment result it was given) or `out_of_evidence`
-#' (a valid symbol that is not). No model is called. Use it to label hypotheses from
-#' [interpret_agent()] as inferred rather than observed: unlike a second model, this check
-#' is exact and cannot also mark grounded genes as uncertain.
+#' (a valid symbol that is not), while also auditing sentence-level term attribution
+#' (`term_grounded`, `matched_term_ids`, `matched_term_padj`), direction concordance
+#' against enrichment direction (`direction_status`), single-gene supporting terms
+#' (`has_single_gene_term`), and direct-evidence vs. hypothesis statement tiers
+#' (`attr(res, "statement_audit")`). No model is called.
 #'
 #' @param x An `interpretation` or `interpretation_list` returned by [interpret()],
 #'   [interpret_agent()] or [interpret_hierarchical()].
@@ -1793,46 +1837,219 @@ interpret_hierarchical <- function(x_minor,
 #' @param OrgDb Optional `OrgDb` used to recognise out-of-evidence symbols. Without it, only
 #'   tokens that look like gene symbols and appear in `symbols` are considered.
 #' @param symbols Optional character vector of valid gene symbols (alternative to `OrgDb`).
+#' @param gene_fold_change Optional named numeric vector of gene log2FC values (used to infer
+#'   term direction for ORA objects lacking `NES`).
+#' @param padj_cutoff Optional adjusted p-value filter (`NULL` uses all rows in `enrichment`).
 #' @param fields Record fields to scan.
-#' @return A data.frame with columns `cluster`, `field`, `gene` and `status`.
+#' @return A data.frame with backward-compatible columns `cluster`, `field`, `gene` and `status`,
+#'   plus `matched_term_ids`, `matched_term_padj`, `term_grounded`, `claimed_direction`,
+#'   `enrichment_direction`, `direction_status`, and `has_single_gene_term`, carrying attributes
+#'   `"statement_audit"`, `"single_gene_terms"`, and `"summary"`.
 #' @md
 #' @export
 evidence_status <- function(x, enrichment, OrgDb = NULL, symbols = NULL,
+                            gene_fold_change = NULL, padj_cutoff = NULL,
                             fields = c("overview", "key_mechanisms", "regulatory_drivers", "crosstalk",
                                        "hypothesis", "narrative", "reasoning", "network_evidence")) {
   df <- if (is.data.frame(enrichment)) enrichment else as.data.frame(enrichment)
   gcol <- intersect(c("geneID", "core_enrichment"), names(df))[1]
   if (is.na(gcol)) rlang::abort("`enrichment` has no geneID or core_enrichment column.")
-  ev_of <- function(d) unique(toupper(unlist(strsplit(as.character(d[[gcol]]), "/"))))
+  if (!is.null(padj_cutoff) && "p.adjust" %in% names(df)) {
+    sig <- df[!is.na(df$p.adjust) & df$p.adjust <= padj_cutoff, , drop = FALSE]
+    if (nrow(sig) > 0L) df <- sig
+  }
   if (is.null(symbols) && !is.null(OrgDb)) {
     symbols <- AnnotationDbi::keys(OrgDb, keytype = "SYMBOL")
   }
   vocab <- if (is.null(symbols)) NULL else toupper(symbols)
+  fc_vec <- NULL
+  if (!is.null(gene_fold_change) && length(gene_fold_change) > 0L && !is.null(names(gene_fold_change))) {
+    fc_vec <- stats::setNames(as.numeric(gene_fold_change), toupper(names(gene_fold_change)))
+  }
+  split_genes <- function(s) {
+    if (is.na(s) || !nzchar(trimws(as.character(s)))) return(character(0))
+    unique(toupper(trimws(unlist(strsplit(as.character(s), "/", fixed = TRUE)))))
+  }
+
   recs <- if (inherits(x, "interpretation_list")) unclass(x) else list(Default = x)
-  out <- lapply(names(recs), function(cl) {
+  hypothesis_fields <- c("hypothesis", "regulatory_drivers", "crosstalk")
+  all_gene_rows <- list()
+  all_stmt_rows <- list()
+  all_single_gene_terms <- character(0)
+
+  for (cl in names(recs)) {
     r <- recs[[cl]]
+    if (!is.list(r)) next
     d <- if ("Cluster" %in% names(df) && cl %in% df$Cluster) df[df$Cluster == cl, , drop = FALSE] else df
-    ev <- ev_of(d)
-    rows <- lapply(intersect(fields, names(r)), function(f) {
-      txt <- paste(unlist(r[[f]]), collapse = " ")
-      # Human-style symbols are written in capitals; accept those against the evidence or the
-      # vocabulary. Mouse-style Title-case tokens are accepted only when they are evidence genes,
-      # so ordinary capitalised words are never counted.
-      caps <- unique(unlist(regmatches(txt, gregexpr("\\b[A-Z][A-Z0-9-]{1,11}\\b", txt))))
-      # "AURKB-BIRC5" names two genes; keep the hyphenated form (HLA-DRA, NKX2-1) and its parts
-      caps <- unique(c(caps, unlist(strsplit(caps[grepl("-", caps)], "-"))))
-      caps <- setdiff(caps, .evidence_stop)
-      title <- unique(toupper(unlist(regmatches(txt, gregexpr("\\b[A-Z][a-z0-9]{1,9}\\b", txt)))))
-      tok <- unique(c(caps[caps %in% ev | (!is.null(vocab) & caps %in% vocab)], title[title %in% ev]))
-      if (!length(tok)) return(NULL)
-      data.frame(cluster = cl, field = f, gene = tok,
-                 status = ifelse(tok %in% ev, "observed", "out_of_evidence"), stringsAsFactors = FALSE)
-    })
-    do.call(rbind, rows)
-  })
-  res <- do.call(rbind, out)
-  if (is.null(res)) res <- data.frame(cluster = character(), field = character(), gene = character(), status = character())
-  rownames(res) <- NULL
+    if (nrow(d) == 0L) next
+
+    term_ids <- as.character(d$ID)
+    term_desc <- if ("Description" %in% names(d)) as.character(d$Description) else term_ids
+    term_desc_low <- tolower(term_desc)
+    term_padj <- if ("p.adjust" %in% names(d)) as.numeric(d$p.adjust) else rep(NA_real_, nrow(d))
+    term_genes <- lapply(d[[gcol]], split_genes)
+    names(term_genes) <- term_ids
+    term_counts <- if ("Count" %in% names(d)) as.integer(d$Count) else vapply(term_genes, length, integer(1))
+    single_gene_ids <- unique(term_ids[!is.na(term_counts) & term_counts == 1L])
+    all_single_gene_terms <- unique(c(all_single_gene_terms, single_gene_ids))
+
+    term_dir <- vapply(seq_len(nrow(d)), function(k) {
+      if ("NES" %in% names(d) && !is.na(d$NES[k]) && d$NES[k] != 0) {
+        return(if (d$NES[k] > 0) "up" else "down")
+      }
+      if (!is.null(fc_vec)) {
+        v <- fc_vec[intersect(term_genes[[k]], names(fc_vec))]
+        v <- v[!is.na(v)]
+        if (length(v) > 0L) {
+          med <- stats::median(v)
+          if (med > 0) return("up")
+          if (med < 0) return("down")
+        }
+      }
+      NA_character_
+    }, character(1))
+
+    ev <- unique(unlist(term_genes, use.names = FALSE))
+    match_terms_in_text <- function(stmt) {
+      stmt_low <- tolower(stmt)
+      id_hits <- which(vapply(term_ids, function(id) nzchar(id) && grepl(id, stmt, fixed = TRUE), logical(1)))
+      desc_hits <- which(vapply(term_desc_low, function(ds) nchar(ds) >= 6L && grepl(ds, stmt_low, fixed = TRUE), logical(1)))
+      sort(unique(c(id_hits, desc_hits)))
+    }
+
+    for (f in intersect(fields, names(r))) {
+      full_txt <- paste(unlist(r[[f]]), collapse = " ")
+      full_tok <- .extract_gene_tokens(full_txt, ev = ev, vocab = vocab)
+      stmts <- .split_statements(r[[f]])
+      field_gene_map <- list()
+
+      for (si in seq_along(stmts)) {
+        st <- stmts[si]
+        tok <- .extract_gene_tokens(st, ev = ev, vocab = vocab)
+        m_idx <- match_terms_in_text(st)
+        cl_dir <- .infer_claim_direction(st)
+        matched_ids <- if (length(m_idx)) term_ids[m_idx] else character(0)
+        matched_padj <- if (length(m_idx)) term_padj[m_idx] else numeric(0)
+        matched_dirs <- if (length(m_idx)) unique(stats::na.omit(term_dir[m_idx])) else character(0)
+        matched_genes <- if (length(m_idx)) unique(unlist(term_genes[m_idx], use.names = FALSE)) else character(0)
+        has_sg <- any(matched_ids %in% single_gene_ids)
+
+        dir_status <- if (is.na(cl_dir) || !length(matched_dirs)) {
+          "not_applicable"
+        } else if (cl_dir %in% matched_dirs && length(matched_dirs) == 1L) {
+          "concordant"
+        } else if (cl_dir %in% matched_dirs && length(matched_dirs) > 1L) {
+          "mixed_terms"
+        } else {
+          "discordant"
+        }
+
+        in_union <- tok[tok %in% ev]
+        in_matched <- tok[tok %in% matched_genes]
+        ev_tier <- if (identical(dir_status, "discordant")) {
+          "direction_mismatch"
+        } else if (length(m_idx) > 0L && (length(in_matched) > 0L || length(tok) == 0L) && !(f %in% hypothesis_fields && length(in_matched) == 0L)) {
+          if (length(tok) == 0L || length(in_matched) == length(tok)) "directly_supported" else "partially_supported"
+        } else if (length(in_union) > 0L && length(m_idx) == 0L && !(f %in% hypothesis_fields)) {
+          "union_only_unlinked"
+        } else {
+          "hypothesis_or_unlinked"
+        }
+
+        all_stmt_rows[[length(all_stmt_rows) + 1L]] <- data.frame(
+          cluster = cl, field = f, statement_index = si,
+          statement_preview = substr(st, 1L, 140L),
+          n_genes_cited = length(tok), n_genes_in_union = length(in_union),
+          n_genes_in_matched_terms = length(in_matched),
+          matched_term_ids = paste(matched_ids, collapse = ";"),
+          min_padj = if (length(matched_padj) && any(!is.na(matched_padj))) min(matched_padj, na.rm = TRUE) else NA_real_,
+          claimed_direction = ifelse(is.na(cl_dir), "", cl_dir),
+          enrichment_direction = paste(matched_dirs, collapse = ";"),
+          direction_status = dir_status, evidence_tier = ev_tier,
+          has_single_gene_term = has_sg, stringsAsFactors = FALSE
+        )
+
+        for (g in tok) {
+          g_term_idx <- m_idx[vapply(m_idx, function(k) g %in% term_genes[[k]], logical(1))]
+          t_grounded <- length(g_term_idx) > 0L
+          prev <- field_gene_map[[g]]
+          if (is.null(prev) || (t_grounded && !prev$term_grounded)) {
+            field_gene_map[[g]] <- list(
+              cluster = cl, field = f, gene = g,
+              status = if (g %in% ev) "observed" else "out_of_evidence",
+              matched_term_ids = paste(term_ids[g_term_idx], collapse = ";"),
+              matched_term_padj = if (length(g_term_idx) && any(!is.na(term_padj[g_term_idx]))) min(term_padj[g_term_idx], na.rm = TRUE) else NA_real_,
+              term_grounded = t_grounded,
+              claimed_direction = ifelse(is.na(cl_dir), "", cl_dir),
+              enrichment_direction = paste(unique(stats::na.omit(term_dir[g_term_idx])), collapse = ";"),
+              direction_status = if (t_grounded) dir_status else "not_applicable",
+              has_single_gene_term = any(term_ids[g_term_idx] %in% single_gene_ids)
+            )
+          }
+        }
+      }
+
+      # Preserve exact full-field gene ordering and any token straddling a split boundary
+      for (g in setdiff(full_tok, names(field_gene_map))) {
+        field_gene_map[[g]] <- list(
+          cluster = cl, field = f, gene = g,
+          status = if (g %in% ev) "observed" else "out_of_evidence",
+          matched_term_ids = "", matched_term_padj = NA_real_, term_grounded = FALSE,
+          claimed_direction = "", enrichment_direction = "",
+          direction_status = "not_applicable", has_single_gene_term = FALSE
+        )
+      }
+      if (length(full_tok) > 0L) {
+        ordered_map <- field_gene_map[full_tok]
+        all_gene_rows[[length(all_gene_rows) + 1L]] <- do.call(rbind, lapply(ordered_map, as.data.frame, stringsAsFactors = FALSE))
+      }
+    }
+  }
+
+  res <- if (length(all_gene_rows) > 0L) {
+    out_df <- do.call(rbind, all_gene_rows)
+    rownames(out_df) <- NULL
+    out_df
+  } else {
+    data.frame(
+      cluster = character(), field = character(), gene = character(), status = character(),
+      matched_term_ids = character(), matched_term_padj = numeric(), term_grounded = logical(),
+      claimed_direction = character(), enrichment_direction = character(),
+      direction_status = character(), has_single_gene_term = logical(),
+      stringsAsFactors = FALSE
+    )
+  }
+  stmt_df <- if (length(all_stmt_rows) > 0L) {
+    s_df <- do.call(rbind, all_stmt_rows)
+    rownames(s_df) <- NULL
+    s_df
+  } else data.frame()
+
+  ug <- unique(res$gene)
+  obs_g <- unique(res$gene[res$status == "observed"])
+  tg_g <- unique(res$gene[res$term_grounded])
+  dir_eval <- if (nrow(stmt_df) > 0L) sum(stmt_df$direction_status %in% c("concordant", "discordant")) else 0L
+  dir_ok <- if (nrow(stmt_df) > 0L) sum(stmt_df$direction_status == "concordant") else 0L
+
+  attr(res, "statement_audit") <- stmt_df
+  attr(res, "single_gene_terms") <- all_single_gene_terms
+  attr(res, "summary") <- data.frame(
+    n_unique_genes = length(ug), n_genes_observed = length(obs_g),
+    gene_union_rate = if (length(ug) > 0L) length(obs_g) / length(ug) else NA_real_,
+    n_genes_term_grounded = length(tg_g),
+    gene_term_level_rate = if (length(ug) > 0L) length(tg_g) / length(ug) else NA_real_,
+    n_statements = nrow(stmt_df),
+    n_directly_supported = if (nrow(stmt_df) > 0L) sum(stmt_df$evidence_tier == "directly_supported") else 0L,
+    n_partially_supported = if (nrow(stmt_df) > 0L) sum(stmt_df$evidence_tier == "partially_supported") else 0L,
+    n_union_only_unlinked = if (nrow(stmt_df) > 0L) sum(stmt_df$evidence_tier == "union_only_unlinked") else 0L,
+    n_direction_mismatch = if (nrow(stmt_df) > 0L) sum(stmt_df$evidence_tier == "direction_mismatch") else 0L,
+    n_hypothesis_or_unlinked = if (nrow(stmt_df) > 0L) sum(stmt_df$evidence_tier == "hypothesis_or_unlinked") else 0L,
+    n_direction_evaluated = dir_eval,
+    direction_concordance_rate = if (dir_eval > 0L) dir_ok / dir_eval else NA_real_,
+    n_single_gene_terms_in_object = length(all_single_gene_terms),
+    n_statements_touching_single_gene_term = if (nrow(stmt_df) > 0L) sum(stmt_df$has_single_gene_term) else 0L,
+    stringsAsFactors = FALSE
+  )
   res
 }
 

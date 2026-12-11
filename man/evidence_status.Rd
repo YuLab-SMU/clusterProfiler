@@ -9,6 +9,8 @@ evidence_status(
   enrichment,
   OrgDb = NULL,
   symbols = NULL,
+  gene_fold_change = NULL,
+  padj_cutoff = NULL,
   fields = c("overview", "key_mechanisms", "regulatory_drivers", "crosstalk",
     "hypothesis", "narrative", "reasoning", "network_evidence")
 )
@@ -25,15 +27,25 @@ tokens that look like gene symbols and appear in \code{symbols} are considered.}
 
 \item{symbols}{Optional character vector of valid gene symbols (alternative to \code{OrgDb}).}
 
+\item{gene_fold_change}{Optional named numeric vector of gene log2FC values (used to infer
+term direction for ORA objects lacking \code{NES}).}
+
+\item{padj_cutoff}{Optional adjusted p-value filter (\code{NULL} uses all rows in \code{enrichment}).}
+
 \item{fields}{Record fields to scan.}
 }
 \value{
-A data.frame with columns \code{cluster}, \code{field}, \code{gene} and \code{status}.
+A data.frame with backward-compatible columns \code{cluster}, \code{field}, \code{gene} and \code{status},
+plus \code{matched_term_ids}, \code{matched_term_padj}, \code{term_grounded}, \code{claimed_direction},
+\code{enrichment_direction}, \code{direction_status}, and \code{has_single_gene_term}, carrying attributes
+\code{"statement_audit"}, \code{"single_gene_terms"}, and \code{"summary"}.
 }
 \description{
 Deterministically classifies each gene symbol that an interpretation names as
 \code{observed} (a member gene of the enrichment result it was given) or \code{out_of_evidence}
-(a valid symbol that is not). No model is called. Use it to label hypotheses from
-\code{\link[=interpret_agent]{interpret_agent()}} as inferred rather than observed: unlike a second model, this check
-is exact and cannot also mark grounded genes as uncertain.
+(a valid symbol that is not), while also auditing sentence-level term attribution
+(\code{term_grounded}, \code{matched_term_ids}, \code{matched_term_padj}), direction concordance
+against enrichment direction (\code{direction_status}), single-gene supporting terms
+(\code{has_single_gene_term}), and direct-evidence vs. hypothesis statement tiers
+(\code{attr(res, "statement_audit")}). No model is called.
 }
