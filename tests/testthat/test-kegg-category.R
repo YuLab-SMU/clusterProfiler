@@ -1,6 +1,20 @@
 ## KEGG pathway classification (category / subcategory) across entry points
 ## (issue #787: enrichKEGG reported it, gseKEGG did not)
 
+kegg_ora <- function() {
+  new("enrichResult",
+       result = data.frame(
+         ID = c("hsa04110", "hsa01100"), Description = c("Cell cycle", "Metabolic pathways"),
+         GeneRatio = "5/20", BgRatio = "100/2000", RichFactor = 0.05,
+         FoldEnrichment = 5, zScore = 10, pvalue = c(0.001, 0.002),
+         p.adjust = c(0.001, 0.002), qvalue = c(0.001, 0.002),
+         geneID = c("a/b", "c/d"), Count = 2L, stringsAsFactors = FALSE),
+       pvalueCutoff = 0.05, pAdjustMethod = "BH", qvalueCutoff = 0.2,
+       organism = "hsa", ontology = "KEGG", gene = c("a", "b"),
+       keytype = "kegg", universe = character(), geneSets = list(),
+       readable = FALSE)
+}
+
 test_that("append_kegg_category() adds the classification to both result types", {
   cat_tbl <- data.frame(
     category = c("Metabolism", "Cellular Processes"),
@@ -12,21 +26,7 @@ test_that("append_kegg_category() adds the classification to both result types",
   local_mocked_bindings(kegg_category_data = function() cat_tbl,
                         .package = "clusterProfiler")
 
-  make_ora <- function() {
-    new("enrichResult",
-         result = data.frame(
-           ID = c("hsa04110", "hsa01100"), Description = c("Cell cycle", "Metabolic pathways"),
-           GeneRatio = "5/20", BgRatio = "100/2000", RichFactor = 0.05,
-           FoldEnrichment = 5, zScore = 10, pvalue = c(0.001, 0.002),
-           p.adjust = c(0.001, 0.002), qvalue = c(0.001, 0.002),
-           geneID = c("a/b", "c/d"), Count = 2L, stringsAsFactors = FALSE),
-         pvalueCutoff = 0.05, pAdjustMethod = "BH", qvalueCutoff = 0.2,
-         organism = "hsa", ontology = "KEGG", gene = c("a", "b"),
-         keytype = "kegg", universe = character(), geneSets = list(),
-         readable = FALSE)
-  }
-
-  ora <- append_kegg_category(make_ora())
+  ora <- append_kegg_category(kegg_ora())
   expect_identical(colnames(as.data.frame(ora))[1:2], c("category", "subcategory"))
   expect_identical(as.data.frame(ora)$category, c("Cellular Processes", "Metabolism"))
 
@@ -57,6 +57,34 @@ test_that("append_kegg_category() leaves non-KEGG results alone", {
               keytype = "kegg", geneSets = list(), readable = FALSE)
   expect_message(out <- append_kegg_category(gsea), "Not a KEGG")
   expect_identical(colnames(as.data.frame(out)), colnames(as.data.frame(gsea)))
+})
+
+test_that("a failed classification download leaves the result intact (#833)", {
+  ## the failure is remembered on the session environment; isolate the test
+  KEGG_Env <- get_KEGG_Env()
+  old <- KEGG_Env$category_unavailable
+  KEGG_Env$category_unavailable <- NULL
+  withr::defer(assign("category_unavailable", old, envir = KEGG_Env))
+
+  attempts <- 0L
+  local_mocked_bindings(
+      get_cached_kegg_data = function(type = "category") {
+          attempts <<- attempts + 1L
+          stop("Failed to download 'kegg_category.rda' from ",
+               "https://yulab-smu.top/clusterProfiler")
+      },
+      .package = "clusterProfiler")
+
+  ora <- kegg_ora()
+  expect_warning(out <- append_kegg_category(ora), "kegg_category.rda")
+  ## the enrichment the analysis already computed survives
+  expect_identical(out@result, ora@result)
+  expect_false("category" %in% colnames(as.data.frame(out)))
+
+  ## one analysis per cluster must not pay for the same failed download each time
+  expect_silent(out2 <- append_kegg_category(ora))
+  expect_identical(out2@result, ora@result)
+  expect_identical(attempts, 1L)
 })
 
 test_that("gseKEGG() reports the same classification columns as enrichKEGG() (#787)", {

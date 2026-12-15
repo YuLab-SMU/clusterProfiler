@@ -7,7 +7,9 @@
 #' \url{https://www.genome.jp/kegg/pathway.html}, shipped as a cached table
 #' rather than fetched on every call. A pathway released after the cache was
 #' built has no row there and comes back with \code{NA} in \code{category} and
-#' \code{subcategory}; the cache is refreshed with the package.
+#' \code{subcategory}; the cache is refreshed with the package. If the table
+#' cannot be downloaded, the classification is skipped with one warning and the
+#' result is returned unchanged, without those two columns.
 #'
 #' @title append_kegg_category
 #' @param x KEGG enrichment result
@@ -29,6 +31,11 @@ append_kegg_category <- function(x) {
         return(x)
     }
     kegg_category <- kegg_category_data()
+    if (is.null(kegg_category)) {
+        ## the table could not be fetched; kegg_category_data() has warned and
+        ## the result is still complete apart from the two decoration columns
+        return(x)
+    }
     d <- x@result
     id <- sub("^\\D+", "", d$ID)
     idx <- match(id, kegg_category$id)
@@ -87,7 +94,31 @@ kegg_species_data <- function() {
 }
 
 kegg_category_data <- function() {
-    get_cached_kegg_data("category")
+    KEGG_Env <- get_KEGG_Env()
+    if (isTRUE(KEGG_Env$category_unavailable)) {
+        return(NULL)
+    }
+
+    tryCatch(get_cached_kegg_data("category"), error = function(e) {
+        ## The classification decorates a result the enrichment has already
+        ## computed, and its table is fetched from GitHub-hosted mirrors that
+        ## some networks cannot reach (#833). Losing the two columns is worth a
+        ## warning; losing the whole result is not. Remember the failure so a
+        ## session that runs one analysis per cluster does not pay for the same
+        ## attempt every time.
+        KEGG_Env$category_unavailable <- TRUE
+        warning(
+            "KEGG pathway classification is unavailable: ", conditionMessage(e),
+            "\nThe enrichment result is returned without the 'category' and ",
+            "'subcategory' columns.",
+            "\nThe classification is downloaded once as 'kegg_category.rda' from ",
+            "https://yulab-smu.top/clusterProfiler; to restore the columns, fetch ",
+            "that file and place it in '", yulab.utils::user_dir("clusterProfiler"),
+            "', then restart R.",
+            call. = FALSE
+        )
+        NULL
+    })
 }
 
 #' @importFrom yulab.utils download_yulab_file

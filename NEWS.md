@@ -1,5 +1,6 @@
-# clusterProfiler 4.23.1.002
+# clusterProfiler 4.23.1.003
 
++ `enrichKEGG()`/`gseKEGG()` no longer fail when the KEGG pathway classification cannot be downloaded: the result is returned without `category`/`subcategory` and one warning says where to put the table (#833) (2026-12-15, Tue)
 + `plotGOgraph()` is deprecated; use `goplot()` instead (2026-12-10, Wed)
 + A `pvalueCutoff` that filters out every term now yields an empty result that downstream analysis and plotting handle gracefully (2026-12-09, Wed)
 + NSEA wrappers likewise keep a well-formed empty result when every term is filtered out (2026-12-09, Wed)

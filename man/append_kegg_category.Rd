@@ -23,7 +23,9 @@ The classification is the KEGG PATHWAY hierarchy published on
 \url{https://www.genome.jp/kegg/pathway.html}, shipped as a cached table
 rather than fetched on every call. A pathway released after the cache was
 built has no row there and comes back with \code{NA} in \code{category} and
-\code{subcategory}; the cache is refreshed with the package.
+\code{subcategory}; the cache is refreshed with the package. If the table
+cannot be downloaded, the classification is skipped with one warning and the
+result is returned unchanged, without those two columns.
 }
 \author{
 Guangchuang Yu
