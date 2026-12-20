@@ -325,6 +325,7 @@ test_that("simplify() GO path does not drop a term whose only neighbour was remo
   x <- enricher(gene, universe = univ, TERM2GENE = t2g,
                 pvalueCutoff = 1, qvalueCutoff = 1)
   df <- as.data.frame(x)
+  skip_if(nrow(df) < 3, "enricher returned too few terms")
   df$p.adjust <- c(0.01, 0.02, 0.03)[match(df$ID, go3[c("C", "A", "B")])]
   x@result <- df
 
@@ -350,9 +351,19 @@ test_that("compareCluster simplify(measure = 'JC') uses each cluster's own geneI
   sc <- as.data.frame(simplify(cc, cutoff = 0.7, measure = "JC"))
   expect_equal(sc$ID[sc$Cluster == "K1"], "TA")
   expect_setequal(sc$ID[sc$Cluster == "K2"], c("TA", "TB"))
+
+  # Missing/empty geneID values must not collide as identical NA sets
+  na_df <- data.frame(
+    ID = c("X1", "X2"),
+    geneID = c(NA_character_, NA_character_),
+    p.adjust = c(0.01, 0.02),
+    stringsAsFactors = FALSE
+  )
+  sets <- clusterProfiler:::gene_overlap_sets(list(), na_df)
+  expect_equal(lengths(sets), c(X1 = 0L, X2 = 0L))
 })
 
-test_that("simplify() asks for semData with IC for IC-based measures (#834)", {
+test_that("simplify() asks for semData for IC-based and TC measures (#834)", {
   skip_if_not_installed("GO.db")
 
   t2g <- data.frame(
@@ -366,9 +377,13 @@ test_that("simplify() asks for semData with IC for IC-based measures (#834)", {
     simplify(x, cutoff = 0.7, measure = "Rel"),
     "computeIC = TRUE"
   )
+  expect_error(
+    simplify(x, cutoff = 0.7, measure = "TC"),
+    "tcssprocess = TRUE"
+  )
 })
 
-test_that("simplify_ALL() forwards matching semData (#834)", {
+test_that("simplify_ALL() forwards matching semData and named lists (#834)", {
   skip_if_not_installed("GO.db")
   skip_if_not_installed("GOSemSim")
 
@@ -380,19 +395,36 @@ test_that("simplify_ALL() forwards matching semData (#834)", {
     stringsAsFactors = FALSE
   )
   sd_bp <- GOSemSim::godata(ont = "BP")
-  # Matching BP semData must be forwarded (no warning); MF still lacks matching
-  # semData, so it triggers the auto-calculation warning once.
-  warns <- character()
+  sd_mf <- GOSemSim::godata(ont = "MF")
+
+  # Single semData: matching BP is forwarded (no warning), MF warns once
+  warns_single <- character()
   withCallingHandlers(
     clusterProfiler:::simplify_ALL(
       res, cutoff = 0.7, by = "p.adjust",
       select_fun = min, measure = "Wang", semData = sd_bp
     ),
     warning = function(w) {
-      warns <<- c(warns, conditionMessage(w))
+      warns_single <<- c(warns_single, conditionMessage(w))
       invokeRestart("muffleWarning")
     }
   )
-  expect_equal(length(warns), 1L)
-  expect_match(warns, "semData is not provided")
+  expect_equal(length(warns_single), 1L)
+  expect_match(warns_single, "semData is not provided")
+
+  # Named list of semData: both BP and MF are forwarded (no warning)
+  warns_list <- character()
+  out <- withCallingHandlers(
+    clusterProfiler:::simplify_ALL(
+      res, cutoff = 0.7, by = "p.adjust",
+      select_fun = min, measure = "Wang",
+      semData = list(BP = sd_bp, MF = sd_mf)
+    ),
+    warning = function(w) {
+      warns_list <<- c(warns_list, conditionMessage(w))
+      invokeRestart("muffleWarning")
+    }
+  )
+  expect_equal(length(warns_list), 0L)
+  expect_setequal(out$ID, c("GO:0015979", "GO:0003677"))
 })

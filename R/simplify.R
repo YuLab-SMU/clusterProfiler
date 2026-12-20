@@ -152,17 +152,22 @@ infer_go_ontology <- function(ids) {
 
 #' @importFrom GOSemSim mgoSim
 #' @importFrom GOSemSim godata
-#' @importFrom tidyr gather
 simplify_internal <- function(res, cutoff=0.7, by="p.adjust", select_fun=min, 
                               measure="Rel", ontology, semData) {
     if (missing(semData) || is.null(semData)) {
         if (measure == "Wang") {
             yulab.utils::yulab_warn("semData is not provided. It will be calculated automatically.")
             semData <- godata(ont = ontology)
+        } else if (measure == "TC") {
+            stop(
+                "semData with TCSS data (tcssprocess = TRUE) must be provided for measure = \"TC\" ",
+                "(e.g. via GOSemSim::godata(OrgDb, ont = \"", ontology, "\", tcssprocess = TRUE))."
+            )
         } else {
             stop(
                 "semData with IC data (computeIC = TRUE) must be provided for measure = \"",
-                measure, "\"."
+                measure, "\" (e.g. via GOSemSim::godata(OrgDb, ont = \"", ontology,
+                "\", computeIC = TRUE))."
             )
         }
     } else {
@@ -174,6 +179,10 @@ simplify_internal <- function(res, cutoff=0.7, by="p.adjust", select_fun=min,
 
     if (nrow(res) <= 1L) {
         return(res)
+    }
+    if (!by %in% colnames(res)) {
+        stop("'by' should be one of the columns of the result: ",
+             paste(colnames(res), collapse = ", "), call. = FALSE)
     }
 
     sim <- mgoSim(res$ID, res$ID,
@@ -196,8 +205,9 @@ simplify_internal <- function(res, cutoff=0.7, by="p.adjust", select_fun=min,
     anc_len <- vapply(res$ID, function(.id) length(anc[[.id]]), numeric(1))
     by_value <- res[[by]]
     decreasing <- !identical(select_fun, min)
+    row_tie <- if (decreasing) -seq_along(res$ID) else seq_along(res$ID)
     ord <- order(by_value, if (decreasing) anc_len else -anc_len,
-                 seq_along(res$ID), decreasing = decreasing, na.last = TRUE)
+                 row_tie, decreasing = decreasing, na.last = TRUE)
     priority <- match(seq_along(res$ID), ord)
 
     removed <- logical(nrow(res))
@@ -282,7 +292,13 @@ simplify_ALL <- function(res, cutoff, by, select_fun, measure, semData) {
     }
     ONTOLOGY <- NULL
     lres <- lapply(unique(res[, "ONTOLOGY"]), function(y) {
-                      sub_sem <- if (!is.null(semData) && identical(semData@ont, y)) semData else NULL
+                      sub_sem <- if (is.list(semData)) {
+                          semData[[y]]
+                      } else if (methods::is(semData, "GOSemSimDATA") && identical(semData@ont, y)) {
+                          semData
+                      } else {
+                          NULL
+                      }
                       simplify_internal(dplyr::filter(res, ONTOLOGY == y),
                           cutoff = cutoff,
                           by = by,
@@ -333,8 +349,11 @@ gene_overlap_sets <- function(x, res) {
         if (length(col) == 0L) {
             return(character(0))
         }
-        unique(strsplit(as.character(res[[col[1]]][i]),
-                        "/", fixed = TRUE)[[1]])
+        val <- as.character(res[[col[1]]][i])
+        if (is.na(val) || !nzchar(val)) {
+            return(character(0))
+        }
+        unique(strsplit(val, "/", fixed = TRUE)[[1]])
     })
     names(sets) <- ids
     sets
