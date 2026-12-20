@@ -290,3 +290,141 @@ test_that("compareCluster simplify(measure = 'JC') reduces within clusters only"
   s2 <- simplify(cc2, 0.7, measure = "JC")
   expect_setequal(as.data.frame(s2)$ID, c("A", "C"))
 })
+
+## Issue #834 regressions ---------------------------------------------------
+
+test_that("simplify() GO path does not drop a term whose only neighbour was removed (#834)", {
+  skip_if_not_installed("GO.db")
+  skip_if_not_installed("GOSemSim")
+
+  # C = photosynthesis, A = light reaction, B = electron transport chain:
+  # C ~ A > 0.7 and A ~ B > 0.7, while C ~ B < 0.7, with p.adjust C < A < B.
+  go3 <- c(C = "GO:0015979", A = "GO:0019684", B = "GO:0009767")
+  sd <- GOSemSim::godata(ont = "BP")
+  sim <- GOSemSim::mgoSim(go3, go3, semData = sd, measure = "Wang", combine = NULL)
+  skip_if(
+    unname(sim[go3["C"], go3["A"]]) <= 0.7 ||
+      unname(sim[go3["A"], go3["B"]]) <= 0.7 ||
+      unname(sim[go3["C"], go3["B"]]) > 0.7,
+    "GO.db / GOSemSim version no longer has the transitivity shape"
+  )
+
+  set.seed(1)
+  univ <- paste0("G", 1:1000)
+  sets <- split(sample(univ, 90), rep(go3, each = 30))
+  t2g <- data.frame(
+    term = rep(names(sets), lengths(sets)),
+    gene = unlist(sets, use.names = FALSE)
+  )
+  gene <- c(
+    sets[[go3["C"]]][1:15],
+    sets[[go3["A"]]][1:10],
+    sets[[go3["B"]]][1:6],
+    sample(setdiff(univ, unlist(sets)), 20)
+  )
+  x <- enricher(gene, universe = univ, TERM2GENE = t2g,
+                pvalueCutoff = 1, qvalueCutoff = 1)
+  df <- as.data.frame(x)
+  skip_if(nrow(df) < 3, "enricher returned too few terms")
+  df$p.adjust <- c(0.01, 0.02, 0.03)[match(df$ID, go3[c("C", "A", "B")])]
+  x@result <- df
+
+  s <- simplify(x, cutoff = 0.7, measure = "Wang", semData = sd)
+  keep <- as.data.frame(s)$ID
+  expect_setequal(keep, unname(go3[c("C", "B")]))
+})
+
+test_that("compareCluster simplify(measure = 'JC') uses each cluster's own geneID (#834)", {
+  # TA and TB share all genes in K1, and share no genes in K2
+  t2 <- data.frame(
+    term = c(rep("TA", 8), rep("TB", 8)),
+    gene = c(paste0("a", 1:4), paste0("b", 1:4),
+             paste0("a", 1:4), paste0("c", 1:4))
+  )
+  u2 <- c(paste0(rep(c("a", "b", "c"), each = 4), 1:4), paste0("u", 1:200))
+  cc <- compareCluster(
+    list(K1 = paste0("a", 1:4), K2 = c(paste0("b", 1:4), paste0("c", 1:4))),
+    fun = "enricher", TERM2GENE = t2, universe = u2,
+    pvalueCutoff = 1, qvalueCutoff = 1, minGSSize = 1
+  )
+
+  sc <- as.data.frame(simplify(cc, cutoff = 0.7, measure = "JC"))
+  expect_equal(sc$ID[sc$Cluster == "K1"], "TA")
+  expect_setequal(sc$ID[sc$Cluster == "K2"], c("TA", "TB"))
+
+  # Missing/empty geneID values must not collide as identical NA sets
+  na_df <- data.frame(
+    ID = c("X1", "X2"),
+    geneID = c(NA_character_, NA_character_),
+    p.adjust = c(0.01, 0.02),
+    stringsAsFactors = FALSE
+  )
+  sets <- clusterProfiler:::gene_overlap_sets(list(), na_df)
+  expect_equal(lengths(sets), c(X1 = 0L, X2 = 0L))
+})
+
+test_that("simplify() asks for semData for IC-based and TC measures (#834)", {
+  skip_if_not_installed("GO.db")
+
+  t2g <- data.frame(
+    term = rep(c("GO:0015979", "GO:0019684"), each = 5),
+    gene = paste0("g", 1:10)
+  )
+  x <- enricher(paste0("g", 1:6), TERM2GENE = t2g,
+                universe = paste0("g", 1:100),
+                pvalueCutoff = 1, qvalueCutoff = 1, minGSSize = 1)
+  expect_error(
+    simplify(x, cutoff = 0.7, measure = "Rel"),
+    "computeIC = TRUE"
+  )
+  expect_error(
+    simplify(x, cutoff = 0.7, measure = "TC"),
+    "tcssprocess = TRUE"
+  )
+})
+
+test_that("simplify_ALL() forwards matching semData and named lists (#834)", {
+  skip_if_not_installed("GO.db")
+  skip_if_not_installed("GOSemSim")
+
+  res <- data.frame(
+    ID = c("GO:0015979", "GO:0019684", "GO:0003677"),
+    Description = c("photosynthesis", "light reaction", "DNA binding"),
+    p.adjust = c(0.01, 0.02, 0.01),
+    ONTOLOGY = c("BP", "BP", "MF"),
+    stringsAsFactors = FALSE
+  )
+  sd_bp <- GOSemSim::godata(ont = "BP")
+  sd_mf <- GOSemSim::godata(ont = "MF")
+
+  # Single semData: matching BP is forwarded (no warning), MF warns once
+  warns_single <- character()
+  withCallingHandlers(
+    clusterProfiler:::simplify_ALL(
+      res, cutoff = 0.7, by = "p.adjust",
+      select_fun = min, measure = "Wang", semData = sd_bp
+    ),
+    warning = function(w) {
+      warns_single <<- c(warns_single, conditionMessage(w))
+      invokeRestart("muffleWarning")
+    }
+  )
+  expect_equal(length(warns_single), 1L)
+  expect_match(warns_single, "semData is not provided")
+
+  # Named list of semData: both BP and MF are forwarded (no warning)
+  warns_list <- character()
+  out <- withCallingHandlers(
+    clusterProfiler:::simplify_ALL(
+      res, cutoff = 0.7, by = "p.adjust",
+      select_fun = min, measure = "Wang",
+      semData = list(BP = sd_bp, MF = sd_mf)
+    ),
+    warning = function(w) {
+      warns_list <<- c(warns_list, conditionMessage(w))
+      invokeRestart("muffleWarning")
+    }
+  )
+  expect_equal(length(warns_list), 0L)
+  expect_setequal(out$ID, c("GO:0015979", "GO:0003677"))
+})
