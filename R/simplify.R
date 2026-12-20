@@ -156,11 +156,14 @@ infer_go_ontology <- function(ids) {
 simplify_internal <- function(res, cutoff=0.7, by="p.adjust", select_fun=min, 
                               measure="Rel", ontology, semData) {
     if (missing(semData) || is.null(semData)) {
-        yulab.utils::yulab_warn("semData is not provided. It will be calculated automatically.")
         if (measure == "Wang") {
+            yulab.utils::yulab_warn("semData is not provided. It will be calculated automatically.")
             semData <- godata(ont = ontology)
         } else {
-            semData <- godata(ont = ontology, computeIC = TRUE)
+            stop(
+                "semData with IC data (computeIC = TRUE) must be provided for measure = \"",
+                measure, "\"."
+            )
         }
     } else {
         if (ontology != semData@ont) {
@@ -169,52 +172,46 @@ simplify_internal <- function(res, cutoff=0.7, by="p.adjust", select_fun=min,
         }
     }
 
+    if (nrow(res) <= 1L) {
+        return(res)
+    }
+
     sim <- mgoSim(res$ID, res$ID,
                   semData = semData,
                   measure=measure,
                   combine=NULL)
 
-    ## to satisfy codetools for calling gather
-    go1 <- go2 <- similarity <- NULL
-
-
-    sim.df <- as.data.frame(sim)
-    sim.df$go1 <- row.names(sim.df)
-
-    sim.df <- gather(sim.df, go2, similarity, -go1)
-
-    sim.df <- sim.df[!is.na(sim.df$similarity),]
-
-    ## feature 'by' is attached to 'go1'
-    sim.df <- merge(sim.df, res[, c("ID", by)], by.x="go1", by.y="ID")
-    sim.df$go2 <- as.character(sim.df$go2)
-
-    ID <- res$ID
-
-    GO_to_remove <- character()
-    anc <- GOSemSim:::getAncestors(ontology)
-    for (i in seq_along(ID)) {
-        ii <- which(sim.df$go2 == ID[i] & sim.df$similarity > cutoff)
-        ## if length(ii) == 1, then go1 == go2
-        if (length(ii) < 2)
-            next
-
-        sim_subset <- sim.df[ii,]
-
-        jj <- which(sim_subset[, by] == select_fun(sim_subset[, by]))
-
-
-        if (length(jj) > 1) {
-            ll <- vapply(sim_subset$go1[jj], function(.id) length(anc[[.id]]), numeric(1))
-            jj <- jj[which.max(ll)]
-        }
-
-
-        ## sim.df <- sim.df[-ii[-jj]]
-        GO_to_remove <- unique(c(GO_to_remove, sim_subset$go1[-jj]))
+    ## Walk the terms best-first and let each surviving term absorb the terms
+    ## it dominates, matching simplify_gene_overlap(). Checking every term
+    ## without skipping already-removed ones causes removal cascades where a
+    ## term is dropped behind a partner that was itself removed (#834).
+    sim_ids <- rownames(sim)
+    idx <- match(res$ID, sim_ids)
+    has_sim <- !is.na(idx)
+    if (!any(has_sim)) {
+        return(res)
     }
 
-    res[!res$ID %in% GO_to_remove, ]
+    anc <- GOSemSim:::getAncestors(ontology)
+    anc_len <- vapply(res$ID, function(.id) length(anc[[.id]]), numeric(1))
+    by_value <- res[[by]]
+    decreasing <- !identical(select_fun, min)
+    ord <- order(by_value, if (decreasing) anc_len else -anc_len,
+                 seq_along(res$ID), decreasing = decreasing, na.last = TRUE)
+    priority <- match(seq_along(res$ID), ord)
+
+    removed <- logical(nrow(res))
+    for (k in ord) {
+        if (removed[k] || !has_sim[k]) {
+            next
+        }
+        s_row <- sim[idx[k], idx]
+        absorbed <- !removed & has_sim & !is.na(s_row) & s_row > cutoff &
+            priority > priority[k]
+        removed[absorbed] <- TRUE
+    }
+
+    res[!removed, , drop = FALSE]
 }
 
 
@@ -284,15 +281,16 @@ simplify_ALL <- function(res, cutoff, by, select_fun, measure, semData) {
         return(res)
     }
     ONTOLOGY <- NULL
-    lres <- lapply(unique(res[, "ONTOLOGY"]), function(y)
+    lres <- lapply(unique(res[, "ONTOLOGY"]), function(y) {
+                      sub_sem <- if (!is.null(semData) && identical(semData@ont, y)) semData else NULL
                       simplify_internal(dplyr::filter(res, ONTOLOGY == y),
                           cutoff = cutoff,
                           by = by,
                           select_fun = select_fun,
                           measure = measure,
                           ontology = y,
-                          semData = NULL)
-                  )
+                          semData = sub_sem)
+                  })
     do.call(rbind, lres)
 }
 
@@ -325,7 +323,8 @@ gene_overlap_sets <- function(x, res) {
     ids <- as.character(res$ID)
     gene_sets <- tryCatch(x@geneSets, error = function(e) list())
 
-    sets <- lapply(ids, function(id) {
+    sets <- lapply(seq_along(ids), function(i) {
+        id <- ids[i]
         gs <- gene_sets[[id]]
         if (!is.null(gs)) {
             return(unique(as.character(gs)))
@@ -334,7 +333,7 @@ gene_overlap_sets <- function(x, res) {
         if (length(col) == 0L) {
             return(character(0))
         }
-        unique(strsplit(as.character(res[[col[1]]][match(id, ids)]),
+        unique(strsplit(as.character(res[[col[1]]][i]),
                         "/", fixed = TRUE)[[1]])
     })
     names(sets) <- ids
