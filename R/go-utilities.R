@@ -225,7 +225,7 @@ add_GO_Ontology <- function(obj, GO_DATA) {
 
     df <- obj@result
     
-    # Handle GO_DATA as either environment or GSON object
+    # Handle GO_DATA as an environment, a GSON object, or a vector of GO IDs
     if (is.environment(GO_DATA)) {
         GO2ONT <- get("GO2ONT", envir=GO_DATA)
     } else if (inherits(GO_DATA, "GSON")) {
@@ -238,8 +238,20 @@ add_GO_Ontology <- function(obj, GO_DATA) {
         } else {
             stop("GO.db package required for ontology mapping")
         }
+    } else if (is.character(GO_DATA)) {
+        ## Needed by enrichGO()'s canonical `ont = "ALL", pool = FALSE` merge:
+        ## that path combines three ontologies and has no single GSON to hand
+        ## in, but the GO IDs in the result are enough to recover each term's
+        ## ontology from GO.db (#836).
+        go_ids <- unique(GO_DATA)
+        if (requireNamespace("GO.db", quietly = TRUE)) {
+            GO2ONT <- AnnotationDbi::Ontology(GO.db::GOTERM)[go_ids]
+            names(GO2ONT) <- go_ids
+        } else {
+            stop("GO.db package required for ontology mapping")
+        }
     } else {
-        stop("GO_DATA must be an environment or GSON object")
+        stop("GO_DATA must be an environment, GSON object, or character vector")
     }
     
     df <- cbind(ONTOLOGY=GO2ONT[df$ID], df)

@@ -1,5 +1,6 @@
-# clusterProfiler 4.23.1.003
+# clusterProfiler 4.23.1.004
 
++ `enrichGO()` with a non-ENTREZID `keyType` now runs in one canonical gene space (Entrez where a mapping exists, the native ID otherwise): the default background includes annotated native-only loci and no longer changes when the input contains an unmappable ID, `ont = "ALL"` always returns `@ontology = "GOALL"` with the `ONTOLOGY` column, and ACCNUM inputs are still processed through Entrez without expanding GO annotations to accessions (#836) (2026-12-21, Mon)
 + `enrichKEGG()`/`gseKEGG()` no longer fail when the KEGG pathway classification cannot be downloaded: the result is returned without `category`/`subcategory` and one warning says where to put the table (#833) (2026-12-15, Tue)
 + `plotGOgraph()` is deprecated; use `goplot()` instead (2026-12-10, Wed)
 + A `pvalueCutoff` that filters out every term now yields an empty result that downstream analysis and plotting handle gracefully (2026-12-09, Wed)

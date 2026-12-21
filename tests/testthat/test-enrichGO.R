@@ -122,7 +122,7 @@ test_that("the GO cache survives an ontology switch", {
 
     GO_Env <- get_GO_Env()
     ## start from a known cache state -- drop the annotation cache and the built
-    ## objects this test exercises, so the hybrid GSON cache other tests build
+    ## objects this test exercises, so no earlier block can make this one pass from
     ## survives and no earlier block can make this one pass from a stale object
     rm(list = intersect(c("goAnno", "keytype", "organism", "goBuilt"),
                         ls(GO_Env, all.names = TRUE)),
@@ -260,7 +260,7 @@ test_that("enrichGO() can restrict the annotation by evidence code (#160)", {
     expect_identical(as.data.frame(full), as.data.frame(run()))
 })
 
-test_that("hybrid annotation keeps unmapped input IDs in the result object", {
+test_that("canonical annotation keeps unmapped input IDs in the result object", {
     skip_if_not_installed("org.Hs.eg.db")
 
     res <- enrichGO(
@@ -280,7 +280,7 @@ test_that("hybrid annotation keeps unmapped input IDs in the result object", {
     expect_false(any(grepl("^(E:|N:)", as.character(res@result$geneID))))
 })
 
-test_that("hybrid annotation reports an implicit annotated universe", {
+test_that("canonical annotation reports an implicit annotated universe", {
     skip_if_not_installed("org.Hs.eg.db")
 
     res <- expect_message(
@@ -302,61 +302,76 @@ test_that("hybrid annotation reports an implicit annotated universe", {
     expect_false(any(grepl("^(E:|N:)", as.character(res@result$geneID))))
 })
 
-## -- hybrid GO data cache ---------------------------------------------------
-## build_hybrid_go_data() maps every OrgDb key to Entrez and merges the native
-## annotations. With no universe the input is all keys, so the result depends
-## only on (organism, ont, keytype) -- but compareCluster() calls enrichGO once
-## per cluster and used to rebuild it every time (7.7 s build + 7.2 s restore
-## per cluster on human GO BP, PBMC 10k, 2026-10-18). These tests pin that the
-## cache is reused for the universe-free path and never poisoned by a
-## universe-scoped or evidence-filtered run.
+## -- canonical GO data cache ------------------------------------------------
+## build_canonical_go_data() maps every OrgDb key to Entrez once and merges the
+## native annotations. The object depends only on (organism, ont, keyType), not
+## on the queried gene list, so the same object serves all-mapped and mixed
+## inputs and explicit-universe calls. These tests pin that reuse and that an
+## evidence-filtered run never poisons the unfiltered cache.
 
-test_that("hybrid_cache_usable requires an exact ontology match", {
+test_that("canonical mapping cache keys by organism and keyType", {
     env <- new.env(parent = emptyenv())
-    expect_false(clusterProfiler:::hybrid_cache_usable(env, "Homo sapiens", "BP", "SYMBOL"))
-    env$hybrid_go <- list()
-    env$hybrid_organism <- "Homo sapiens"
-    env$hybrid_keytype <- "SYMBOL"
-    env$hybrid_ont <- "BP"
-    expect_true(clusterProfiler:::hybrid_cache_usable(env, "Homo sapiens", "BP", "SYMBOL"))
-    expect_false(clusterProfiler:::hybrid_cache_usable(env, "Homo sapiens", "MF", "SYMBOL"))
-    expect_false(clusterProfiler:::hybrid_cache_usable(env, "Homo sapiens", "BP", "ENTREZID"))
-    expect_false(clusterProfiler:::hybrid_cache_usable(env, "Mus musculus", "BP", "SYMBOL"))
+    expect_null(clusterProfiler:::canonical_mapping_get(env, "Homo sapiens", "SYMBOL"))
+    clusterProfiler:::canonical_mapping_put(env, "Homo sapiens", "SYMBOL", "map")
+    expect_identical(clusterProfiler:::canonical_mapping_get(env, "Homo sapiens", "SYMBOL"), "map")
+    expect_null(clusterProfiler:::canonical_mapping_get(env, "Mus musculus", "SYMBOL"))
+    expect_null(clusterProfiler:::canonical_mapping_get(env, "Homo sapiens", "ACCNUM"))
+    expect_null(clusterProfiler:::canonical_mapping_get(env, NA_character_, "SYMBOL"))
 })
 
-test_that("hybrid path never triggers when every input ID maps", {
+test_that("canonical built cache is bounded and keyed exactly", {
+    env <- new.env(parent = emptyenv())
+    expect_null(clusterProfiler:::canonical_built_get(env, "Homo sapiens", "BP", "SYMBOL"))
+    clusterProfiler:::canonical_built_put(env, "Homo sapiens", "BP", "SYMBOL", "bp")
+    expect_identical(clusterProfiler:::canonical_built_get(env, "Homo sapiens", "BP", "SYMBOL"), "bp")
+    expect_null(clusterProfiler:::canonical_built_get(env, "Homo sapiens", "MF", "SYMBOL"))
+    expect_null(clusterProfiler:::canonical_built_get(env, "Homo sapiens", "BP", "ACCNUM"))
+    ## unidentifiable organisms are never cached
+    clusterProfiler:::canonical_built_put(env, NA_character_, "BP", "SYMBOL", "na")
+    expect_identical(length(get("canonicalBuilt", envir = env)), 1L)
+    for (ont in c("CC", "MF", "ALL")) {
+        clusterProfiler:::canonical_built_put(env, "Homo sapiens", ont, "SYMBOL", ont)
+    }
+    expect_identical(length(get("canonicalBuilt", envir = env)), 3L)
+    expect_null(clusterProfiler:::canonical_built_get(env, "Homo sapiens", "BP", "SYMBOL"))
+})
+
+test_that("input mappability does not select a different GO data path", {
     skip_if_not_installed("org.Hs.eg.db")
 
     env <- clusterProfiler:::get_GO_Env()
-    for (what in c("hybrid_go", "hybrid_organism", "hybrid_keytype", "hybrid_ont")) {
+    for (what in c("canonicalMapping", "canonicalBuilt")) {
         if (exists(what, envir = env, inherits = FALSE)) {
             rm(list = what, envir = env)
         }
     }
-    ## All three symbols map, so enrichGO must take the #805 fast path
-    ## (map to ENTREZID once, run the Entrez analysis) and must NOT build the
-    ## hybrid annotation at all -- no native IDs, no hybrid data, no hybrid
-    ## cache write.
-    res <- suppressWarnings(suppressMessages(enrichGO(
-        c("TP53", "BRCA1", "EGFR"), OrgDb = "org.Hs.eg.db", keyType = "SYMBOL",
+    run <- function(g) suppressWarnings(suppressMessages(enrichGO(
+        g, OrgDb = "org.Hs.eg.db", keyType = "SYMBOL",
         ont = "BP", pvalueCutoff = 1, qvalueCutoff = 1, minGSSize = 1
     )))
-    expect_s4_class(res, "enrichResult")
-    expect_false(exists("hybrid_go", envir = env, inherits = FALSE))
-    expect_identical(res@keytype, "SYMBOL")
+
+    all_mapped <- run(c("TP53", "BRCA1", "EGFR"))
+    mixed <- run(c("TP53", "BRCA1", "EGFR", "FAKE_GENE_X"))
+
+    expect_s4_class(all_mapped, "enrichResult")
+    expect_s4_class(mixed, "enrichResult")
+    expect_identical(all_mapped@keytype, "SYMBOL")
+    expect_equal(as.data.frame(all_mapped), as.data.frame(mixed))
+    expect_identical(all_mapped@universe, mixed@universe)
+    ## the canonical GSON is cached by (organism, ont, keyType)
+    expect_true("Homo sapiens|BP|SYMBOL" %in%
+                names(get("canonicalBuilt", envir = env)))
 })
 
-test_that("hybrid GO data is built once and reused only for mixed IDs", {
+test_that("canonical GO data is cached across universe and evidence variants", {
     skip_if_not_installed("org.Hs.eg.db")
 
     env <- clusterProfiler:::get_GO_Env()
-    for (what in c("hybrid_go", "hybrid_organism", "hybrid_keytype", "hybrid_ont")) {
+    for (what in c("canonicalMapping", "canonicalBuilt")) {
         if (exists(what, envir = env, inherits = FALSE)) {
             rm(list = what, envir = env)
         }
     }
-    ## One ID that cannot be mapped to Entrez: this is the only case the hybrid
-    ## annotation exists for, and the case where the cache is allowed to act.
     mixed <- c("TP53", "BRCA1", "EGFR", "FAKE_GENE_X")
     run <- function(...) suppressWarnings(suppressMessages(enrichGO(
         mixed, OrgDb = "org.Hs.eg.db", keyType = "SYMBOL",
@@ -364,29 +379,65 @@ test_that("hybrid GO data is built once and reused only for mixed IDs", {
     )))
 
     first <- run()
-    expect_true(exists("hybrid_go", envir = env, inherits = FALSE))
-    cached <- get("hybrid_go", envir = env)
+    key <- "Homo sapiens|BP|SYMBOL"
+    expect_true(key %in% names(get("canonicalBuilt", envir = env)))
+    cached <- get("canonicalBuilt", envir = env)[[key]]
 
     second <- run()
-    expect_identical(get("hybrid_go", envir = env), cached)
-    expect_equal(as.data.frame(first)$ID, as.data.frame(second)$ID)
-    expect_equal(as.data.frame(first)$pvalue, as.data.frame(second)$pvalue)
+    expect_identical(get("canonicalBuilt", envir = env)[[key]], cached)
+    expect_equal(as.data.frame(first), as.data.frame(second))
 
-    ## A universe-scoped run builds from gene + universe: it must not replace
-    ## the shared cache with a gene-specific object.
+    ## A universe-scoped run must not replace the shared object.
     universe_run <- run(universe = c("TP53", "BRCA1"))
     expect_s4_class(universe_run, "enrichResult")
-    expect_identical(get("hybrid_go", envir = env), cached)
+    expect_identical(get("canonicalBuilt", envir = env)[[key]], cached)
 
     ## An evidence-filtered annotation must not poison the unfiltered cache.
     evidence_run <- run(evidence = "IEA")
     expect_s4_class(evidence_run, "enrichResult")
-    expect_identical(get("hybrid_go", envir = env), cached)
+    expect_identical(get("canonicalBuilt", envir = env)[[key]], cached)
+})
+
+test_that("non-ENTREZID background and ont=ALL metadata ignore unmappable IDs (#836)", {
+    skip_if_not_installed("org.At.tair.db")
+    skip_if_not_installed("AnnotationDbi")
+
+    odb <- getExportedValue("org.At.tair.db", "org.At.tair.db")
+    tair <- AnnotationDbi::keys(odb, "TAIR")
+    go <- suppressMessages(AnnotationDbi::select(
+        odb, keys = tair, keytype = "TAIR",
+        columns = c("GOALL", "ONTOLOGYALL")
+    ))
+    bp_loci <- unique(go$TAIR[!is.na(go$GOALL) & go$ONTOLOGYALL == "BP"])
+    ez <- suppressMessages(AnnotationDbi::select(
+        odb, keys = tair, keytype = "TAIR", columns = "ENTREZID"
+    ))
+    has_ez <- unique(ez$TAIR[!is.na(ez$ENTREZID)])
+    set.seed(1)
+    gene <- sample(intersect(bp_loci, has_ez), 300)
+    run <- function(g, ont) suppressWarnings(suppressMessages(enrichGO(
+        g, OrgDb = odb, keyType = "TAIR", ont = ont,
+        pvalueCutoff = 1, qvalueCutoff = 1
+    )))
+
+    bp_a <- run(gene, "BP")
+    bp_b <- run(c(gene, "NOT_A_LOCUS"), "BP")
+    expect_equal(as.data.frame(bp_a), as.data.frame(bp_b), tolerance = 0)
+    bg_n <- as.integer(sub(".*/", "", as.data.frame(bp_a)$BgRatio))
+    expect_true(all(bg_n == length(bp_loci)))
+
+    all_a <- run(gene, "ALL")
+    all_b <- run(c(gene, "NOT_A_LOCUS"), "ALL")
+    for (x in list(all_a, all_b)) {
+        expect_identical(x@ontology, "GOALL")
+        expect_true("ONTOLOGY" %in% names(as.data.frame(x)))
+    }
+    expect_equal(as.data.frame(all_a), as.data.frame(all_b), tolerance = 0)
 })
 
 ## -- vectorized gene-set label mapping --------------------------------------
-## restore_hybrid_result() and restore_entrez_result_ids() used to map each
-## gene set separately; on a BP result that is ~5,900 sets / 390k ID slots and
+## restore_canonical_result() used to map each gene set separately; on a BP
+## result that is ~5,900 sets / 390k ID slots and
 ## measured 7.5 s per call (13 clusters: ~55 s of unname/index work). The
 ## vectorized helper must be byte-identical, including names and empty sets.
 test_that("map_gene_set_labels matches the per-set loop exactly", {
@@ -412,17 +463,17 @@ test_that("map_gene_set_labels matches the per-set loop exactly", {
     expect_identical(empty$gene_id, character())
 })
 
-test_that("hybrid_ids_for_input keeps every Entrez match and marks unmapped ids", {
+test_that("canonical_ids_for_input keeps every Entrez match and marks unmapped ids", {
     mapping <- data.frame(
         source = c("A", "A", "B", "C"),
         entrez = c("1", "2", "3", "4"),
         stringsAsFactors = FALSE
     )
-    got <- clusterProfiler:::hybrid_ids_for_input(c("A", "B", "Z"), mapping, "SYMBOL")
+    got <- clusterProfiler:::canonical_ids_for_input(c("A", "B", "Z"), mapping, "SYMBOL")
     expect_equal(got, c("E:1", "E:2", "E:3", "N:SYMBOL:Z"))
     ## Duplicated input ids are collapsed, and an empty input stays empty.
-    expect_equal(clusterProfiler:::hybrid_ids_for_input(c("A", "A"), mapping, "SYMBOL"),
+    expect_equal(clusterProfiler:::canonical_ids_for_input(c("A", "A"), mapping, "SYMBOL"),
                  c("E:1", "E:2"))
-    expect_identical(clusterProfiler:::hybrid_ids_for_input(character(), mapping, "SYMBOL"),
+    expect_identical(clusterProfiler:::canonical_ids_for_input(character(), mapping, "SYMBOL"),
                      character())
 })

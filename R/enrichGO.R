@@ -54,202 +54,59 @@ enrichGO <- function(
     has_universe <- !missing(universe)
     universe_value <- if (has_universe) universe else NULL
 
-    # This is to avoid Memory Boom for non-ENTREZID keyType
-    # see https://github.com/YuLab-SMU/clusterProfiler/issues/805
-    #
-    # If we use `get_GO_data` to build the GSON object for non-ENTREZID keyType,
-    # it will trigger `AnnotationDbi::mapIds` to map all GO terms to the specific keyType.
-    # This will be extremely slow and memory consuming if the keyType is ACCNUM,
-    # because one gene can have multiple ACCNUMs.
-    #
-    # So if the OrgDb supports ENTREZID, we first map the input gene to ENTREZID,
-    # and then use ENTREZID to do the enrichment analysis.
-    # After that, we map the result back to the original keyType.
-    #
-    # If the OrgDb does NOT have ENTREZID (e.g., some custom OrgDb for non-model
-    # organisms), we skip this optimization and use the original keyType directly.
-    # see https://github.com/YuLab-SMU/clusterProfiler/issues/823
-
     ont <- toupper(ont)
     ont <- match.arg(ont, c("BP", "MF", "CC", "ALL"))
 
+    ## Historical context for this dispatch -- do not simplify it back to an
+    ## input-dependent Entrez/native branch:
+    ##
+    ## * #805 (ACCNUM memory boom): get_GO_data() builds a GSON in the
+    ##   requested keyType via mapIds(GOALL -> keyType). For ACCNUM,
+    ##   org.Hs.eg.db has 1,011,216 accessions for 47,260 Entrez genes
+    ##   (mean 21.4 accessions/gene, max 6,429). Mapping GO terms to ACCNUM
+    ##   expands the ~1.12M BP (Entrez, GO) pairs to ~63M rows and takes
+    ##   ~64GB of R memory. Therefore a native-keyType GSON must never be
+    ##   built for ACCNUM; the work has to happen in Entrez/canonical space.
+    ## * #816: after #805, `universe` also had to be mapped to Entrez.
+    ##   Leaving it in TAIR left no intersection with the Entrez gene sets and
+    ##   the call returned NULL ("No gene sets have size ...").
+    ## * #823: not every OrgDb has an ENTREZID keytype (e.g. custom non-model
+    ##   organism OrgDbs). Those OrgDbs cannot take the Entrez shortcut and
+    ##   must keep the native-keyType path below (`get_GO_data()` + ora_gson),
+    ##   which is why this branch requires "ENTREZID" %in% keytypes(OrgDb).
+    ## * #829: the #805 shortcut silently dropped query genes that had no
+    ##   ENTREZID, and setReadable() overwrote @keytype. The hybrid path was
+    ##   introduced to retain those genes; this unified canonical path keeps
+    ##   the same guarantee.
+    ## * #836: the old fast/hybrid split depended on whether *every* input ID
+    ##   mapped to EntrezID. Adding one unmappable ID (e.g. "NOT_A_LOCUS")
+    ##   changed the implicit background in org.At.tair.db from 21,006
+    ##   Entrez-only loci to 21,192 BP-annotated TAIR loci, and changed the
+    ##   ont = "ALL" metadata. The gene-set object must depend only on
+    ##   (OrgDb, keyType, ont), never on whether one input ID happens to map.
+    ##   That is why all non-ENTREZID + ENTREZID-capable calls now go through
+    ##   the single canonical implementation below, instead of choosing a
+    ##   path per input.
     if (keyType != "ENTREZID" &&
         "ENTREZID" %in% keytypes(yulab.utils::load_OrgDb(OrgDb))) {
-        OrgDb <- yulab.utils::load_OrgDb(OrgDb)
-        gene_ids <- unique(as.character(gene))
-        gene_map <- map_keytype_to_entrez(gene_ids, keyType, OrgDb)
-        gene_complete <- all(gene_ids %in% gene_map$source)
-
-        universe_map <- NULL
-        universe_complete <- TRUE
-        if (has_universe && !is.null(universe)) {
-            universe_ids <- unique(as.character(universe))
-            universe_map <- map_keytype_to_entrez(universe_ids, keyType, OrgDb)
-            universe_complete <- all(universe_ids %in% universe_map$source)
-        }
-
-        # Keep the #805 fast path whenever every requested ID maps.  The
-        # hybrid path below is only needed when a source ID has no ENTREZID.
-        if (gene_complete && universe_complete) {
-            gene_entrez <- unique(gene_map$entrez[gene_map$source %in% gene_ids])
-            if (!length(gene_entrez)) {
-                message("--> No gene can be mapped....")
-                return(NULL)
-            }
-
-            universe_entrez <- NULL
-            if (has_universe && !is.null(universe)) {
-                universe_entrez <- unique(
-                    universe_map$entrez[universe_map$source %in% universe_ids]
-                )
-                if (!length(universe_entrez)) {
-                    message("--> No universe can be mapped....")
-                    return(NULL)
-                }
-            }
-
-            res <- enrichGO(
-                gene = gene_entrez,
-                OrgDb = OrgDb,
-                keyType = "ENTREZID",
-                ont = ont,
-                pvalueCutoff = pvalueCutoff,
-                pAdjustMethod = pAdjustMethod,
-                universe = universe_entrez,
-                qvalueCutoff = qvalueCutoff,
-                minGSSize = minGSSize,
-                maxGSSize = maxGSSize,
-                readable = readable,
-                pool = pool,
-                evidence = evidence
-            )
-
-            if (is.null(res)) {
-                return(NULL)
-            }
-
-            # setReadable() writes @keytype itself.  Restore the user's
-            # original key type after the conversion (#829).
-            if (readable) {
-                res <- setReadable(res, OrgDb, keyType = "ENTREZID")
-            } else {
-                res <- setReadable(
-                    res,
-                    OrgDb,
-                    keyType = "ENTREZID",
-                    toType = keyType
-                )
-                res@readable <- FALSE
-            }
-            res@keytype <- keyType
-            res <- restore_entrez_result_ids(
-                res,
-                OrgDb = OrgDb,
-                keyType = keyType,
-                original_gene = gene_ids,
-                original_universe = if (has_universe) universe_ids else NULL
-            )
-            return(res)
-        }
-
-        # At least one source ID cannot be represented by ENTREZID.  Use one
-        # unified GSON containing the Entrez annotation plus direct native
-        # annotations for the source-only IDs, rather than rebuilding the full
-        # native GO -> keyType table (which is the memory-heavy #805 path).
-        if (ont == "ALL" && !pool) {
-            lres <- lapply(c("BP", "CC", "MF"), function(one_ont) {
-                suppressMessages(enrichGO(
-                    gene = gene,
-                    OrgDb = OrgDb,
-                    keyType = keyType,
-                    ont = one_ont,
-                    pvalueCutoff = pvalueCutoff,
-                    pAdjustMethod = pAdjustMethod,
-                    universe = universe_value,
-                    qvalueCutoff = qvalueCutoff,
-                    minGSSize = minGSSize,
-                    maxGSSize = maxGSSize,
-                    readable = readable,
-                    pool = TRUE,
-                    evidence = evidence
-                ))
-            })
-            lres <- lres[!vapply(lres, is.null, logical(1))]
-            if (!length(lres)) {
-                return(NULL)
-            }
-            df <- do.call("rbind", lapply(lres, as.data.frame))
-            geneSets <- lres[[1]]@geneSets
-            if (length(lres) > 1) {
-                for (i in 2:length(lres)) {
-                    geneSets <- append(geneSets, lres[[i]]@geneSets)
-                }
-            }
-            res <- lres[[1]]
-            res@result <- df
-            res@geneSets <- geneSets
-            return(res)
-        }
-
-        hybrid <- build_hybrid_go_data(
+        return(enrichGO_canonical(
+            gene = gene,
             OrgDb = OrgDb,
-            ont = ont,
             keyType = keyType,
-            gene = gene_ids,
-            universe = if (has_universe) universe else NULL,
-            evidence = evidence
-        )
-
-        gene_internal <- hybrid_ids_for_input(gene_ids, hybrid$mapping, keyType)
-        universe_internal <- NULL
-        if (has_universe && !is.null(universe)) {
-            universe_internal <- hybrid_ids_for_input(
-                unique(as.character(universe)), hybrid$mapping, keyType
-            )
-        } else {
-            universe_internal <- unique(hybrid$gson@gsid2gene$gene)
-            message(
-                "--> No universe supplied; using ",
-                length(universe_internal),
-                " genes with ", ont,
-                " annotations as the background (hybrid Entrez/native annotation)."
-            )
-        }
-
-        res <- enrichit::ora_gson(
-            gene_internal,
+            ont = ont,
             pvalueCutoff = pvalueCutoff,
             pAdjustMethod = pAdjustMethod,
-            universe = universe_internal,
+            universe = universe_value,
+            has_universe = has_universe,
             qvalueCutoff = qvalueCutoff,
             minGSSize = minGSSize,
             maxGSSize = maxGSSize,
-            gson = hybrid$gson
-        )
-        if (is.null(res)) {
-            return(NULL)
-        }
-
-        res@organism <- get_organism(OrgDb)
-        res@ontology <- ont
-        res@keytype <- keyType
-        res <- restore_hybrid_result(
-            res,
-            OrgDb = OrgDb,
-            keyType = keyType,
-            mapping = hybrid$mapping,
             readable = readable,
-            original_gene = gene_ids,
-            original_universe = if (has_universe) universe else NULL
-        )
-        if (ont == "ALL") {
-            res <- add_GO_Ontology(res, hybrid$gson)
-        }
-        return(res)
+            pool = pool,
+            evidence = evidence
+        ))
     }
 
-    ont %<>% toupper
-    ont <- match.arg(ont, c("BP", "MF", "CC", "ALL"))
     GO_DATA <- get_GO_data(OrgDb, ont, keyType, evidence = evidence)
 
     if (missing(universe)) {
@@ -278,16 +135,7 @@ enrichGO <- function(
             return(NULL)
         }
 
-        df <- do.call('rbind', lapply(lres, as.data.frame))
-        geneSets <- lres[[1]]@geneSets
-        if (length(lres) > 1) {
-            for (i in 2:length(lres)) {
-                geneSets <- append(geneSets, lres[[i]]@geneSets)
-            }
-        }
-        res <- lres[[1]]
-        res@result <- df
-        res@geneSets <- geneSets
+        res <- merge_enrich_go_results(lres)
     } else {
         res <- enrichit::ora_gson(
             gene,
@@ -320,7 +168,289 @@ enrichGO <- function(
     return(res)
 }
 
-map_keytype_to_entrez <- function(ids, fromType, OrgDb, chunk_size = 50000L) {
+## Single enrichment path for a non-ENTREZID keyType on an OrgDb that has
+## ENTREZID. See the historical context in enrichGO() above (#805, #816, #823,
+## #829, #836).
+##
+## Internal "canonical gene space":
+##   E:<entrez>            a source ID that maps to an Entrez gene
+##   N:<keyType>:<native>  a source ID with no EntrezID
+## One Entrez gene is one unit even when several source IDs map to it
+## (e.g. many ACCNUMs per gene); this keeps ACCNUM canonical and memory-bounded
+## and matches the existing ACCNUM == Entrez expectation (#805/#829).
+## The mapping and GSON are built once per (organism, keyType, ont), so the
+## default background is the complete annotated keyType space (#836).
+enrichGO_canonical <- function(gene, OrgDb, keyType, ont, pvalueCutoff,
+                               pAdjustMethod, universe, has_universe,
+                               qvalueCutoff, minGSSize, maxGSSize,
+                               readable, pool, evidence) {
+    OrgDb <- yulab.utils::load_OrgDb(OrgDb)
+    gene_ids <- unique(as.character(gene))
+    universe_ids <- if (has_universe && !is.null(universe)) {
+        unique(as.character(universe))
+    } else {
+        NULL
+    }
+
+    ## `ont = "ALL"` with pool = FALSE historically runs BP, CC and MF
+    ## separately and binds the tables (each has its own annotation universe);
+    ## pool = TRUE runs one combined ORA. Keep that contract on the canonical
+    ## path too. The post-merge @ontology / ONTOLOGY-column fix is applied
+    ## below for *both* the merged and the single-ontology results (#836).
+    if (ont == "ALL" && !pool) {
+        lres <- lapply(c("BP", "CC", "MF"), function(one_ont) {
+            suppressMessages(enrichGO_canonical_one(
+                gene_ids = gene_ids,
+                OrgDb = OrgDb,
+                keyType = keyType,
+                ont = one_ont,
+                pvalueCutoff = pvalueCutoff,
+                pAdjustMethod = pAdjustMethod,
+                universe_ids = universe_ids,
+                qvalueCutoff = qvalueCutoff,
+                minGSSize = minGSSize,
+                maxGSSize = maxGSSize,
+                readable = readable,
+                evidence = evidence
+            ))
+        })
+        lres <- lres[!vapply(lres, is.null, logical(1))]
+        if (!length(lres)) {
+            return(NULL)
+        }
+        res <- merge_enrich_go_results(lres)
+        res@ontology <- "ALL"
+        res <- add_GO_Ontology(res, unique(as.character(res@result$ID)))
+        return(res)
+    }
+
+    enrichGO_canonical_one(
+        gene_ids = gene_ids,
+        OrgDb = OrgDb,
+        keyType = keyType,
+        ont = ont,
+        pvalueCutoff = pvalueCutoff,
+        pAdjustMethod = pAdjustMethod,
+        universe_ids = universe_ids,
+        qvalueCutoff = qvalueCutoff,
+        minGSSize = minGSSize,
+        maxGSSize = maxGSSize,
+        readable = readable,
+        evidence = evidence
+    )
+}
+
+## Run one ontology in the canonical gene space.
+enrichGO_canonical_one <- function(gene_ids, OrgDb, keyType, ont,
+                                   pvalueCutoff, pAdjustMethod, universe_ids,
+                                   qvalueCutoff, minGSSize, maxGSSize,
+                                   readable, evidence) {
+    canonical <- build_canonical_go_data(
+        OrgDb = OrgDb,
+        ont = ont,
+        keyType = keyType,
+        evidence = evidence
+    )
+
+    gene_internal <- canonical_ids_for_input(
+        gene_ids, canonical$mapping, keyType
+    )
+    if (!length(gene_internal)) {
+        message("--> No gene can be mapped....")
+        return(NULL)
+    }
+
+    universe_internal <- NULL
+    if (!is.null(universe_ids)) {
+        universe_internal <- canonical_ids_for_input(
+            universe_ids, canonical$mapping, keyType
+        )
+        if (!length(universe_internal)) {
+            message("--> No universe can be mapped....")
+            return(NULL)
+        }
+    } else {
+        ## Let ora_gson() use the GSON's full canonical gene space as the
+        ## default background. It is the same space regardless of the input
+        ## list (#836). The message wording is kept from the old hybrid path so
+        ## users see which background was implicitly selected (some tests and
+        ## callers suppress it with suppressMessages()).
+        universe_internal <- NULL
+        message(
+            "--> No universe supplied; using ",
+            length(unique(canonical$gson@gsid2gene$gene)),
+            " genes with ", ont,
+            " annotations as the background."
+        )
+    }
+
+    res <- enrichit::ora_gson(
+        gene_internal,
+        pvalueCutoff = pvalueCutoff,
+        pAdjustMethod = pAdjustMethod,
+        universe = universe_internal,
+        qvalueCutoff = qvalueCutoff,
+        minGSSize = minGSSize,
+        maxGSSize = maxGSSize,
+        gson = canonical$gson
+    )
+    if (is.null(res)) {
+        return(NULL)
+    }
+
+    res@organism <- get_organism(OrgDb)
+    res@ontology <- ont
+    res@keytype <- keyType
+    ## restores gene IDs from E:/N: back to the user's keyType; @keytype is set
+    ## after restoration because setReadable()/EXTID2NAME() can overwrite it
+    ## (the #829 regression).
+    res <- restore_canonical_result(
+        res,
+        OrgDb = OrgDb,
+        keyType = keyType,
+        mapping = canonical$mapping,
+        readable = readable
+    )
+    ## Old hybrid path returned early for ont="ALL" && !pool, before the main
+    ## path set @ontology and added the ONTOLOGY column (issue #836). Both
+    ## merged and pooled ALL results now run through the same finalization.
+    if (ont == "ALL") {
+        res <- add_GO_Ontology(res, canonical$gson)
+    }
+    res
+}
+
+## Bind per-ontology enrichResult objects for `ont = "ALL", pool = FALSE`.
+## Kept as a helper so the canonical and the ENTREZID/no-ENTREZID main path
+## share identical merge semantics. The caller is responsible for the
+## @ontology = "ALL" / ONTOLOGY-column finalization (see #836).
+merge_enrich_go_results <- function(lres) {
+    df <- do.call("rbind", lapply(lres, as.data.frame))
+    geneSets <- lres[[1]]@geneSets
+    if (length(lres) > 1) {
+        for (i in 2:length(lres)) {
+            geneSets <- append(geneSets, lres[[i]]@geneSets)
+        }
+    }
+    res <- lres[[1]]
+    res@result <- df
+    res@geneSets <- geneSets
+    res
+}
+
+canonical_cache_key <- function(org, ont, keyType) {
+    if (length(org) != 1L || is.na(org) ||
+        length(ont) != 1L || is.na(ont) ||
+        length(keyType) != 1L || is.na(keyType)) {
+        return(NULL)
+    }
+    paste(org, ont, keyType, sep = "|")
+}
+
+canonical_mapping_key <- function(org, keyType) {
+    if (length(org) != 1L || is.na(org) ||
+        length(keyType) != 1L || is.na(keyType)) {
+        return(NULL)
+    }
+    paste(org, keyType, sep = "|")
+}
+
+lru_cache_get <- function(env, store_name, key) {
+    if (is.null(key) || !exists(store_name, envir = env, inherits = FALSE)) {
+        return(NULL)
+    }
+    store <- get(store_name, envir = env)
+    if (!key %in% names(store)) {
+        return(NULL)
+    }
+    assign(store_name,
+           store[c(setdiff(names(store), key), key)],
+           envir = env)
+    store[[key]]
+}
+
+lru_cache_put <- function(env, store_name, key, value, max_n = 3L) {
+    if (is.null(key)) {
+        return(invisible(NULL))
+    }
+    store <- if (exists(store_name, envir = env, inherits = FALSE)) {
+        get(store_name, envir = env)
+    } else {
+        list()
+    }
+    store <- store[setdiff(names(store), key)]
+    store[[key]] <- value
+    if (length(store) > max_n) {
+        store <- store[-seq_len(length(store) - max_n)]
+    }
+    assign(store_name, store, envir = env)
+    invisible(NULL)
+}
+
+## -- canonical caches -------------------------------------------------------
+## Two caches, both bounded LRU and both in the package GO environment:
+##
+## * canonicalMapping: keyType -> Entrez mapping, keyed by (organism, keyType).
+##   Building it is the expensive step for wide keyTypes: org.Hs.eg.db ACCNUM
+##   has 1,011,216 keys -> 1,012,084 select rows, ~80MB and ~12s in one SQL
+##   call; it is independent of ont/evidence, so every call reuses it.
+## * canonicalBuilt: the assembled canonical GSON, keyed by
+##   (organism, ont, keyType). It deliberately does NOT depend on gene/universe,
+##   so an explicit universe also gets a cache hit. Before #836 the old hybrid
+##   object was built from `gene + universe` when an explicit universe was
+##   supplied, while the no-universe branch used all keyType keys; that made
+##   the implicit background depend on call shape as well as on input ID
+##   mappability.
+##
+## Unidentifiable organisms (get_organism() -> NA, e.g. some AnnotationHub
+## OrgDbs) get no cache key. Evidence-filtered GSONs are never cached (same
+## rule as get_GO_data()) so a filtered run can never poison the unfiltered
+## cache. Three entries hold BP, CC and MF -- the usual working set (#829/#836).
+canonical_mapping_get <- function(GO_Env, org, keyType) {
+    lru_cache_get(GO_Env, "canonicalMapping",
+                  canonical_mapping_key(org, keyType))
+}
+
+canonical_mapping_put <- function(GO_Env, org, keyType, value) {
+    lru_cache_put(GO_Env, "canonicalMapping",
+                  canonical_mapping_key(org, keyType), value)
+}
+
+canonical_built_get <- function(GO_Env, org, ont, keyType) {
+    lru_cache_get(GO_Env, "canonicalBuilt",
+                  canonical_cache_key(org, ont, keyType))
+}
+
+canonical_built_put <- function(GO_Env, org, ont, keyType, value) {
+    lru_cache_put(GO_Env, "canonicalBuilt",
+                  canonical_cache_key(org, ont, keyType), value)
+}
+
+## Map the complete keyType key space to Entrez and remember which keys have
+## no EntrezID. The complete mapping (not just the current gene list) is
+## needed so the default background is identical for every input list (#836);
+## the native-only set lets build_canonical_go_data() add their annotations
+## without ever expanding GO terms to the full keyType (the #805 memory trap).
+get_canonical_mapping <- function(OrgDb, keyType, GO_Env, org) {
+    cached <- canonical_mapping_get(GO_Env, org, keyType)
+    if (!is.null(cached)) {
+        return(cached)
+    }
+    all_keys <- unique(as.character(AnnotationDbi::keys(OrgDb, keytype = keyType)))
+    mapping <- map_keytype_to_entrez(all_keys, keyType, OrgDb, chunk_size = 1e6L)
+    native_ids <- setdiff(all_keys, unique(as.character(mapping$source)))
+    result <- list(mapping = mapping, native_ids = native_ids)
+    canonical_mapping_put(GO_Env, org, keyType, result)
+    result
+}
+
+## Chunked keyType -> ENTREZID mapping. chunk_size used to be 50,000, which
+## made the 1M-key ACCNUM mapping run 21 separate AnnotationDbi::select()
+## queries (~58s vs ~12s for one query of 1M keys; the resulting frame is only
+## ~80MB). 1e6 keeps the SQL round trips down while still bounding memory for
+## pathologically large key spaces. Do not go back to a small chunk size
+## without re-measuring ACCNUM (#805).
+map_keytype_to_entrez <- function(ids, fromType, OrgDb, chunk_size = 1e6L) {
     ids <- unique(as.character(ids))
     ids <- ids[!is.na(ids)]
     if (!length(ids)) {
@@ -358,18 +488,26 @@ map_keytype_to_entrez <- function(ids, fromType, OrgDb, chunk_size = 50000L) {
     mapped
 }
 
-hybrid_ids_for_input <- function(ids, mapping, keyType) {
+## Translate user IDs into canonical internal IDs. A source key may map to
+## several Entrez genes; every match is kept, in mapping order. Unmapped IDs
+## become N:<keyType>:<id> so they remain in @gene (the #829 fix) but cannot
+## enter any gene set. Only the requested ids are looked up, rather than
+## splitting a 1M-row ACCNUM mapping on every compareCluster cluster.
+canonical_ids_for_input <- function(ids, mapping, keyType) {
     ids <- unique(as.character(ids))
     if (!length(ids)) {
         return(character())
     }
 
-    ## One split, then a named lookup. Comparing `mapping$source == id` per id
-    ## is linear in the whole mapping for every input id; on a 20k-row mapping
-    ## and ~600 ids per cluster that comparison alone was 7.8 s across 13
-    ## clusters (2026-10-18). A source id may map to several Entrez ids, so the
-    ## lookup keeps every match, in mapping order, as before.
-    by_source <- split(mapping$entrez, mapping$source)
+    ## Restrict the mapping to the requested ids once, then split only that
+    ## small table. Splitting a full 1M-row ACCNUM mapping per cluster was
+    ## needlessly expensive. A source id may map to several Entrez ids, so the
+    ## lookup keeps every match, in mapping order.
+    hit <- mapping$source %in% ids
+    if (!any(hit)) {
+        return(unique(paste0("N:", keyType, ":", ids)))
+    }
+    by_source <- split(mapping$entrez[hit], mapping$source[hit])
     out <- lapply(ids, function(id) {
         entrez <- unique(by_source[[id]])
         if (length(entrez)) {
@@ -381,28 +519,43 @@ hybrid_ids_for_input <- function(ids, mapping, keyType) {
     unique(unlist(out, use.names = FALSE))
 }
 
-build_hybrid_go_data <- function(OrgDb, ont, keyType, gene, universe = NULL,
-                                 evidence = NULL) {
+## Build the single gene-set object used by all non-ENTREZID calls:
+##   * Entrez annotations from the cached Entrez GSON, prefixed E:, restricted
+##     to Entrez genes reachable from this keyType. Restricting matters: the
+##     old #805 fast path used all Entrez annotations, which over-counted the
+##     background for keyTypes that do not cover every Entrez gene (e.g.
+##     org.Hs.eg.db ENSEMBL has 234 BP-annotated Entrez genes with no Ensembl
+##     key); the old pre-#805 native path did not include those either.
+##   * native-only annotations via a direct select() over only the keys with no
+##     EntrezID (186 BP-annotated TAIR loci out of 21,192; 698 native-only TAIR
+##     keys in total). Never map all GO terms onto the full keyType -- that is
+##     the #805 ACCNUM ~63M-row / ~64GB explosion.
+##   * term names from GO2TERM for all assembled terms: the Entrez GSON has no
+##     Description for terms annotated only to native-only loci (6 BP terms in
+##     org.At.tair.db), so reusing entrez_gson@gsid2name would leave NAs.
+##
+## The result depends only on (OrgDb, keyType, ont), never on `gene` or
+## `universe`; that is the structural fix for the input-dependent background
+## and ont="ALL" metadata in #836. Evidence-filtered builds are not cached.
+build_canonical_go_data <- function(OrgDb, ont, keyType, evidence = NULL) {
     OrgDb <- yulab.utils::load_OrgDb(OrgDb)
     org <- get_organism(OrgDb)
-    ## Cache only the universe-free, unfiltered build: with a universe the
-    ## source ids include the gene list and change per call, and an
-    ## evidence-filtered annotation must never share a cache slot with the
-    ## unfiltered one (same rule as get_GO_data()).
-    cacheable <- is.null(universe) && is.null(evidence)
+    cacheable <- is.null(evidence)
     GO_Env <- get_GO_Env()
-    if (cacheable && hybrid_cache_usable(GO_Env, org, ont, keyType)) {
-        return(get("hybrid_go", envir = GO_Env))
-    }
-    has_universe <- !is.null(universe)
-    source_ids <- if (has_universe) {
-        unique(c(as.character(gene), as.character(universe)))
-    } else {
-        AnnotationDbi::keys(OrgDb, keytype = keyType)
+    if (cacheable) {
+        cached <- canonical_built_get(GO_Env, org, ont, keyType)
+        if (!is.null(cached)) {
+            return(cached)
+        }
     }
 
-    mapping <- map_keytype_to_entrez(source_ids, keyType, OrgDb)
-    native_ids <- setdiff(source_ids, unique(mapping$source))
+    ## The canonical object depends only on the OrgDb key space, never on the
+    ## queried gene list, so every call with the same (organism, ont, keyType)
+    ## shares one build (including calls with an explicit universe).
+    map_info <- get_canonical_mapping(OrgDb, keyType, GO_Env, org)
+    mapping <- map_info$mapping
+    mapped_entrez <- unique(as.character(mapping$entrez))
+    native_ids <- map_info$native_ids
 
     entrez_gson <- get_GO_data(
         OrgDb,
@@ -411,6 +564,11 @@ build_hybrid_go_data <- function(OrgDb, ont, keyType, gene, universe = NULL,
         evidence = evidence
     )
     entrez_anno <- unique(entrez_gson@gsid2gene[, c("gsid", "gene"), drop = FALSE])
+    entrez_anno$gene <- as.character(entrez_anno$gene)
+    ## Keep only Entrez genes reachable from this keyType. This is the gene
+    ## space the user can actually name with `keyType`; it also avoids silently
+    ## widening the default background with genes that have no keyType key.
+    entrez_anno <- entrez_anno[entrez_anno$gene %in% mapped_entrez, , drop = FALSE]
     entrez_anno$gene <- paste0("E:", as.character(entrez_anno$gene))
 
     native_anno <- data.frame(
@@ -456,18 +614,17 @@ build_hybrid_go_data <- function(OrgDb, ont, keyType, gene, universe = NULL,
 
     gsid2gene <- unique(rbind(entrez_anno, native_anno))
     if (!nrow(gsid2gene)) {
-        stop("No GO annotation is available for the requested hybrid key space.")
+        stop("No GO annotation is available for the requested canonical key space.")
     }
 
-    gsid2name <- entrez_gson@gsid2name
-    if (!is.null(gsid2name)) {
-        gsid2name <- gsid2name[
-            gsid2name$gsid %in% unique(gsid2gene$gsid),
-            , drop = FALSE
-        ]
-    }
+    ## Entrez-space GSON does not contain terms that are annotated only to
+    ## native-only loci (6 BP terms in org.At.tair.db), so take names from the
+    ## GO term table for every assembled term.
+    termmap <- get_GO2TERM_table()
+    gsid2name <- termmap[termmap$go_id %in% unique(gsid2gene$gsid), , drop = FALSE]
+    colnames(gsid2name) <- c("gsid", "name")
 
-    hybrid_gson <- gson::gson(
+    canonical_gson <- gson::gson(
         gsid2gene = gsid2gene,
         gsid2name = gsid2name,
         species = entrez_gson@species,
@@ -477,17 +634,18 @@ build_hybrid_go_data <- function(OrgDb, ont, keyType, gene, universe = NULL,
         keytype = keyType
     )
 
-    result <- list(gson = hybrid_gson, mapping = mapping)
+    result <- list(gson = canonical_gson, mapping = mapping)
     if (cacheable) {
-        assign("hybrid_go", result, envir = GO_Env)
-        assign("hybrid_organism", org, envir = GO_Env)
-        assign("hybrid_keytype", keyType, envir = GO_Env)
-        assign("hybrid_ont", ont, envir = GO_Env)
+        canonical_built_put(GO_Env, org, ont, keyType, result)
     }
     result
 }
 
-hybrid_source_labels <- function(ids, mapping, keyType) {
+## Internal canonical ID -> user-facing source label. For an E: unit the
+## reverse mapping picks one representative source key (mapping order); this is
+## the intentional gene-unit contract for many-to-one keyTypes such as ACCNUM
+## (multiple accessions of one gene collapse to one unit; #805/#829).
+canonical_source_labels <- function(ids, mapping, keyType) {
     ids <- as.character(ids)
     labels <- ids
     native <- startsWith(ids, paste0("N:", keyType, ":"))
@@ -504,7 +662,9 @@ hybrid_source_labels <- function(ids, mapping, keyType) {
     labels
 }
 
-hybrid_symbol_labels <- function(ids, source_labels, mapping, OrgDb, keyType) {
+## Labels for readable=TRUE / SYMBOL results: use SYMBOL for both E: and N:
+## units, falling back to the source label when the OrgDb has no symbol.
+canonical_symbol_labels <- function(ids, source_labels, mapping, OrgDb, keyType) {
     symbols <- source_labels[ids]
     entrez <- startsWith(ids, "E:")
     native <- startsWith(ids, paste0("N:", keyType, ":"))
@@ -556,58 +716,19 @@ hybrid_symbol_labels <- function(ids, source_labels, mapping, OrgDb, keyType) {
     symbols
 }
 
-restore_entrez_result_ids <- function(x, OrgDb, keyType, original_gene,
-                                      original_universe = NULL) {
-    internal <- unique(unlist(x@geneSets, use.names = FALSE))
-    internal <- as.character(internal[!is.na(internal)])
-    source_labels <- if (length(internal)) {
-        names_map <- tryCatch(
-            enrichit::EXTID2NAME(OrgDb, internal, "ENTREZID", keyType),
-            error = function(e) setNames(internal, internal)
-        )
-        setNames(unname(names_map), internal)
-    } else {
-        character()
-    }
-
-    x@geneSets <- map_gene_set_labels(x@geneSets, source_labels)$sets
-    result_gene_ids <- unique(unlist(strsplit(
-        as.character(x@result$geneID), "/", fixed = TRUE
-    )))
-    x@gene <- unique(c(
-        as.character(original_gene),
-        unlist(x@geneSets, use.names = FALSE),
-        result_gene_ids
-    ))
-
-    if (!is.null(original_universe)) {
-        x@universe <- unique(as.character(original_universe))
-    } else if (length(x@universe)) {
-        universe_ids <- as.character(x@universe)
-        universe_map <- tryCatch(
-            enrichit::EXTID2NAME(
-                OrgDb,
-                universe_ids,
-                "ENTREZID",
-                keyType
-            ),
-            error = function(e) setNames(universe_ids, universe_ids)
-        )
-        x@universe <- unique(unname(universe_map))
-    }
-    x@keytype <- keyType
-    x
-}
-restore_hybrid_result <- function(x, OrgDb, keyType, mapping, readable,
-                                  original_gene, original_universe = NULL) {
+## Translate the internal E:/N: result back to the user's keyType. @keytype is
+## assigned here (not before) because setReadable()/EXTID2NAME() can overwrite
+## it -- the #829 regression. @readable mirrors the historical rule that
+## SYMBOL results are readable even when readable = FALSE.
+restore_canonical_result <- function(x, OrgDb, keyType, mapping, readable) {
     internal <- unique(c(
         as.character(x@gene),
         as.character(x@universe),
         unlist(x@geneSets, use.names = FALSE)
     ))
     internal <- internal[!is.na(internal)]
-    source_labels <- hybrid_source_labels(internal, mapping, keyType)
-    symbol_labels <- hybrid_symbol_labels(
+    source_labels <- canonical_source_labels(internal, mapping, keyType)
+    symbol_labels <- canonical_symbol_labels(
         internal, source_labels, mapping, OrgDb, keyType
     )
 
@@ -639,8 +760,8 @@ restore_hybrid_result <- function(x, OrgDb, keyType, mapping, readable,
 
 #' Map the gene IDs of many gene sets in one pass
 #'
-#' `restore_hybrid_result()` and `restore_entrez_result_ids()` both translate
-#' the IDs inside every gene set back to the source keyType. Doing that with
+#' `restore_canonical_result()` translates the IDs inside every gene set back
+#' to the source keyType. Doing that with
 #' one `labels[ids]` + `unname()` per set is cheap per set and expensive in
 #' aggregate: on a BP result with ~5,900 tested sets (390k ID slots) it cost
 #' 7.5 s per call, measured 2026-10-18, and `compareCluster()` calls it once per
@@ -705,37 +826,6 @@ go_cache_usable <- function(GO_Env, org, ont, keytype) {
 
     isTRUE(org == get("organism", envir = GO_Env)) &&
         isTRUE(keytype == get("keytype", envir = GO_Env))
-}
-
-#' Can a cached hybrid GO data object be reused?
-#'
-#' `build_hybrid_go_data()` maps every OrgDb key to Entrez and merges the
-#' Entrez and native (unmapped) annotations. When no `universe` is supplied the
-#' input is `AnnotationDbi::keys(OrgDb, keytype)` -- independent of the gene
-#' list -- so the result depends only on (organism, ont, keytype). Without this
-#' cache the whole build is repeated once per cluster: 7.7 s per call on human
-#' GO BP (PBMC 10k, 2026-10-18), with `restore_hybrid_result()` adding another
-#' 7.2 s.
-#'
-#' Deliberately stricter than `go_cache_usable()`: the ontology must match
-#' exactly. The Entrez annotation cache may hold `ont = "ALL"` and be filtered
-#' afterwards, but the hybrid object is already built and has no later filter.
-#'
-#' @param GO_Env the package GO data environment
-#' @param org organism of the requested OrgDb, possibly NA
-#' @param ont requested ontology
-#' @param keytype requested keytype
-#' @return TRUE when the cache can be reused
-#' @noRd
-hybrid_cache_usable <- function(GO_Env, org, ont, keytype) {
-    for (what in c("hybrid_go", "hybrid_organism", "hybrid_keytype", "hybrid_ont")) {
-        if (!exists(what, envir = GO_Env, inherits = FALSE)) {
-            return(FALSE)
-        }
-    }
-    isTRUE(org == get("hybrid_organism", envir = GO_Env)) &&
-        isTRUE(keytype == get("hybrid_keytype", envir = GO_Env)) &&
-        isTRUE(ont == get("hybrid_ont", envir = GO_Env))
 }
 
 #' How many built GO gene-set objects to keep
