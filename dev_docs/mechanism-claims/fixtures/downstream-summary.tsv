@@ -1,0 +1,5 @@
+case	truth	truth_aliases	n_corrob	n_corrob_de	n_corrob_non_de	old_false_verif_de_frac	truth_in_corroborated	truth_is_de
+hypoxia	EPAS1	EPAS1,HIF2A	9	7	2	0.778	TRUE	FALSE
+airway	NR3C1	NR3C1,GR	7	6	1	0.857	TRUE	FALSE
+mcf7_esr1	ESR1	ESR1	2	2	0	1	TRUE	TRUE
+mcf7_foxa1	FOXA1	FOXA1	12	11	1	0.917	TRUE	FALSE

@@ -1,0 +1,688 @@
+{
+  "hypoxia": {
+    "id": "hypoxia",
+    "title": "缺氧 · Panc1",
+    "contrast": "hypoxia vs normoxia",
+    "truth": "EPAS1",
+    "truth_alias": "HIF2A",
+    "cell_line": "Panc1",
+    "n_de": 403,
+    "n_up": 351,
+    "n_down": 52,
+    "n_programs": 32,
+    "n_programs_drawn": 5,
+    "n_candidates": 170,
+    "programs": [
+      {
+        "program_id": "GO:0001666",
+        "term": "response to hypoxia",
+        "direction": "up",
+        "n_members": 220,
+        "n_input": 32,
+        "support_fraction": 0.145,
+        "padj": 1.1e-10
+      },
+      {
+        "program_id": "GO:0071453",
+        "term": "cellular response to oxygen levels",
+        "direction": "up",
+        "n_members": 141,
+        "n_input": 19,
+        "support_fraction": 0.135,
+        "padj": 0.000012
+      },
+      {
+        "program_id": "GO:0001944",
+        "term": "vasculature development",
+        "direction": "up",
+        "n_members": 465,
+        "n_input": 33,
+        "support_fraction": 0.071,
+        "padj": 0.00081
+      },
+      {
+        "program_id": "GO:0061621",
+        "term": "canonical glycolysis",
+        "direction": "up",
+        "n_members": 19,
+        "n_input": 6,
+        "support_fraction": 0.316,
+        "padj": 0.0045
+      },
+      {
+        "program_id": "GO:1902893",
+        "term": "regulation of miRNA transcription",
+        "direction": "up",
+        "n_members": 65,
+        "n_input": 10,
+        "support_fraction": 0.154,
+        "padj": 0.0046
+      }
+    ],
+    "regulators": [
+      {
+        "entity": "HIF1A",
+        "is_truth": false,
+        "activity_rank": 1,
+        "activity_score": 13.1,
+        "entity_is_de": false,
+        "necessity_support_programs": 5,
+        "n_programs": 5,
+        "necessity_state": "support",
+        "necessity_witnesses": 1,
+        "driver_state": "undetermined",
+        "gaps": "upstreamness_not_established"
+      },
+      {
+        "entity": "ATF4",
+        "is_truth": false,
+        "activity_rank": 2,
+        "activity_score": 7.12,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "EPAS1",
+        "is_truth": true,
+        "activity_rank": 3,
+        "activity_score": 7.03,
+        "entity_is_de": false,
+        "necessity_support_programs": 5,
+        "n_programs": 5,
+        "necessity_state": "support",
+        "necessity_witnesses": 1,
+        "driver_state": "undetermined",
+        "gaps": "upstreamness_not_established"
+      },
+      {
+        "entity": "ETV4",
+        "is_truth": false,
+        "activity_rank": 4,
+        "activity_score": 6.56,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "CEBPD",
+        "is_truth": false,
+        "activity_rank": 5,
+        "activity_score": 6.47,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "NFATC3",
+        "is_truth": false,
+        "activity_rank": 6,
+        "activity_score": 6.34,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      }
+    ],
+    "knocktf": {
+      "has_set": false,
+      "padj": "NA",
+      "K": "NA",
+      "S": "NA"
+    },
+    "adjudication": {
+      "n_claims": 170,
+      "states": {
+        "support": 45,
+        "undetermined": 125
+      },
+      "necessity_support": 45,
+      "driver_support": 0,
+      "driver_undetermined": 85
+    },
+    "next_test": {
+      "entity": "EPAS1",
+      "priority": "medium",
+      "test": "establish upstream specificity of EPAS1 for GO:0001666 in species=Homo sapiens",
+      "intervention": "epistasis/rescue or isoform-specific perturbation of EPAS1 in species=Homo sapiens",
+      "readout": "GO:0001666 program response with and without rescue of EPAS1",
+      "expected_if_true": "perturbing EPAS1 in species=Homo sapiens changes the GO:0001666 program in the activates direction",
+      "expected_if_false": "no consistent activates change in the GO:0001666 program after perturbing EPAS1 in species=Homo sapiens",
+      "rationale": "state=undetermined; gaps: upstreamness_not_established; claim_type=driver; polarity=activates"
+    }
+  },
+  "airway": {
+    "id": "airway",
+    "title": "气道平滑肌 · 地塞米松",
+    "contrast": "dexamethasone vs control",
+    "truth": "NR3C1",
+    "truth_alias": "GR",
+    "cell_line": "airway smooth muscle",
+    "n_de": 893,
+    "n_up": 475,
+    "n_down": 418,
+    "n_programs": 86,
+    "n_programs_drawn": 5,
+    "n_candidates": 162,
+    "programs": [
+      {
+        "program_id": "GO:0007411",
+        "term": "axon guidance",
+        "direction": "down",
+        "n_members": 182,
+        "n_input": 28,
+        "support_fraction": 0.154,
+        "padj": 7.9e-06
+      },
+      {
+        "program_id": "GO:0030198",
+        "term": "extracellular matrix organization",
+        "direction": "up",
+        "n_members": 269,
+        "n_input": 35,
+        "support_fraction": 0.13,
+        "padj": 7.9e-06
+      },
+      {
+        "program_id": "GO:0032970",
+        "term": "regulation of actin filament-based process",
+        "direction": "up",
+        "n_members": 368,
+        "n_input": 42,
+        "support_fraction": 0.114,
+        "padj": 9.1e-06
+      },
+      {
+        "program_id": "GO:0008015",
+        "term": "blood circulation",
+        "direction": "down",
+        "n_members": 470,
+        "n_input": 48,
+        "support_fraction": 0.102,
+        "padj": 0.000025
+      },
+      {
+        "program_id": "GO:0007015",
+        "term": "actin filament organization",
+        "direction": "up",
+        "n_members": 437,
+        "n_input": 42,
+        "support_fraction": 0.096,
+        "padj": 0.0006
+      }
+    ],
+    "regulators": [
+      {
+        "entity": "NR3C1",
+        "is_truth": true,
+        "activity_rank": 1,
+        "activity_score": 4.2,
+        "entity_is_de": false,
+        "necessity_support_programs": 5,
+        "n_programs": 5,
+        "necessity_state": "support",
+        "necessity_witnesses": 2,
+        "driver_state": "undetermined/conflict",
+        "gaps": "upstreamness_not_established"
+      },
+      {
+        "entity": "CRX",
+        "is_truth": false,
+        "activity_rank": 2,
+        "activity_score": 3.99,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "PGR",
+        "is_truth": false,
+        "activity_rank": 3,
+        "activity_score": 3.93,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "CEBPA",
+        "is_truth": false,
+        "activity_rank": 4,
+        "activity_score": 3.66,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "SON",
+        "is_truth": false,
+        "activity_rank": 5,
+        "activity_score": 3.58,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "SMAD2",
+        "is_truth": false,
+        "activity_rank": 6,
+        "activity_score": 3.48,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      }
+    ],
+    "knocktf": {
+      "has_set": true,
+      "padj": 0.000488,
+      "K": 4,
+      "S": 15
+    },
+    "adjudication": {
+      "n_claims": 162,
+      "states": {
+        "conflict": 1,
+        "support": 35,
+        "undetermined": 126
+      },
+      "necessity_support": 35,
+      "driver_support": 0,
+      "driver_undetermined": 81
+    },
+    "next_test": {
+      "entity": "NR3C1",
+      "priority": "medium",
+      "test": "establish upstream specificity of NR3C1 for GO:0007015 in species=Homo sapiens",
+      "intervention": "epistasis/rescue or isoform-specific perturbation of NR3C1 in species=Homo sapiens",
+      "readout": "GO:0007015 program response with and without rescue of NR3C1",
+      "expected_if_true": "perturbing NR3C1 in species=Homo sapiens changes the GO:0007015 program in the activates direction",
+      "expected_if_false": "no consistent activates change in the GO:0007015 program after perturbing NR3C1 in species=Homo sapiens",
+      "rationale": "state=undetermined; gaps: upstreamness_not_established; claim_type=driver; polarity=activates"
+    }
+  },
+  "mcf7_esr1": {
+    "id": "mcf7_esr1",
+    "title": "MCF-7 · ESR1 敲除",
+    "contrast": "ESR1 KO vs control",
+    "truth": "ESR1",
+    "truth_alias": "ESR1",
+    "cell_line": "MCF-7",
+    "n_de": 66,
+    "n_up": 23,
+    "n_down": 43,
+    "n_programs": 4,
+    "n_programs_drawn": 4,
+    "n_candidates": 96,
+    "programs": [
+      {
+        "program_id": "GO:0042445",
+        "term": "hormone metabolic process",
+        "direction": "mixed",
+        "n_members": 105,
+        "n_input": 8,
+        "support_fraction": 0.076,
+        "padj": 0.000081
+      },
+      {
+        "program_id": "GO:0002686",
+        "term": "negative regulation of leukocyte migration",
+        "direction": "down",
+        "n_members": 23,
+        "n_input": 4,
+        "support_fraction": 0.174,
+        "padj": 0.0025
+      },
+      {
+        "program_id": "GO:0046885",
+        "term": "regulation of hormone biosynthetic process",
+        "direction": "down",
+        "n_members": 15,
+        "n_input": 3,
+        "support_fraction": 0.2,
+        "padj": 0.02
+      },
+      {
+        "program_id": "GO:0007204",
+        "term": "positive regulation of cytosolic calcium ion concentration",
+        "direction": "down",
+        "n_members": 52,
+        "n_input": 4,
+        "support_fraction": 0.077,
+        "padj": 0.041
+      }
+    ],
+    "regulators": [
+      {
+        "entity": "IRF1",
+        "is_truth": false,
+        "activity_rank": 1,
+        "activity_score": 7.89,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 4,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "IRF9",
+        "is_truth": false,
+        "activity_rank": 2,
+        "activity_score": 6.02,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 4,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "IRF2",
+        "is_truth": false,
+        "activity_rank": 3,
+        "activity_score": 5.88,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 4,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "ELF3",
+        "is_truth": false,
+        "activity_rank": 4,
+        "activity_score": 5.76,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 4,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "FOXO3",
+        "is_truth": false,
+        "activity_rank": 5,
+        "activity_score": 5.04,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 4,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "PURA",
+        "is_truth": false,
+        "activity_rank": 6,
+        "activity_score": 4.9,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 4,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "ESR1",
+        "is_truth": true,
+        "activity_rank": "NA",
+        "activity_score": "NA",
+        "entity_is_de": true,
+        "necessity_support_programs": 4,
+        "n_programs": 4,
+        "necessity_state": "support",
+        "necessity_witnesses": 2,
+        "driver_state": "undetermined",
+        "gaps": "entity_is_de;upstreamness_not_established"
+      }
+    ],
+    "knocktf": {
+      "has_set": true,
+      "padj": 5.1e-25,
+      "K": 24,
+      "S": 242
+    },
+    "adjudication": {
+      "n_claims": 96,
+      "states": {
+        "support": 8,
+        "undetermined": 88
+      },
+      "necessity_support": 8,
+      "driver_support": 0,
+      "driver_undetermined": 48
+    },
+    "next_test": {
+      "entity": "ESR1",
+      "priority": "medium",
+      "test": "establish upstream specificity of ESR1 for GO:0002686 in species=Homo sapiens",
+      "intervention": "epistasis/rescue or isoform-specific perturbation of ESR1 in species=Homo sapiens",
+      "readout": "GO:0002686 program response with and without rescue of ESR1",
+      "expected_if_true": "perturbing ESR1 in species=Homo sapiens changes the GO:0002686 program in the activates direction",
+      "expected_if_false": "no consistent activates change in the GO:0002686 program after perturbing ESR1 in species=Homo sapiens",
+      "rationale": "state=undetermined; gaps: entity_is_de; upstreamness_not_established; claim_type=driver; polarity=activates"
+    }
+  },
+  "mcf7_foxa1": {
+    "id": "mcf7_foxa1",
+    "title": "MCF-7 · FOXA1 敲除",
+    "contrast": "FOXA1 KO vs control",
+    "truth": "FOXA1",
+    "truth_alias": "FOXA1",
+    "cell_line": "MCF-7",
+    "n_de": 273,
+    "n_up": 216,
+    "n_down": 57,
+    "n_programs": 74,
+    "n_programs_drawn": 5,
+    "n_candidates": 220,
+    "programs": [
+      {
+        "program_id": "GO:0060326",
+        "term": "cell chemotaxis",
+        "direction": "up",
+        "n_members": 156,
+        "n_input": 24,
+        "support_fraction": 0.154,
+        "padj": 7.7e-11
+      },
+      {
+        "program_id": "GO:0031424",
+        "term": "keratinization",
+        "direction": "up",
+        "n_members": 15,
+        "n_input": 10,
+        "support_fraction": 0.667,
+        "padj": 7.7e-11
+      },
+      {
+        "program_id": "GO:0042330",
+        "term": "taxis",
+        "direction": "up",
+        "n_members": 234,
+        "n_input": 27,
+        "support_fraction": 0.115,
+        "padj": 7.6e-10
+      },
+      {
+        "program_id": "GO:0006954",
+        "term": "inflammatory response",
+        "direction": "up",
+        "n_members": 403,
+        "n_input": 32,
+        "support_fraction": 0.079,
+        "padj": 8.9e-08
+      },
+      {
+        "program_id": "GO:0045071",
+        "term": "negative regulation of viral genome replication",
+        "direction": "up",
+        "n_members": 38,
+        "n_input": 11,
+        "support_fraction": 0.289,
+        "padj": 1.1e-07
+      }
+    ],
+    "regulators": [
+      {
+        "entity": "STAT1",
+        "is_truth": false,
+        "activity_rank": 1,
+        "activity_score": 6.32,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "ELF3",
+        "is_truth": false,
+        "activity_rank": 2,
+        "activity_score": 6.17,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "SP1",
+        "is_truth": false,
+        "activity_rank": 3,
+        "activity_score": 5.91,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "NFKB1",
+        "is_truth": false,
+        "activity_rank": 4,
+        "activity_score": 5.67,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "ETS1",
+        "is_truth": false,
+        "activity_rank": 5,
+        "activity_score": 5.59,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "JUN",
+        "is_truth": false,
+        "activity_rank": 6,
+        "activity_score": 5.45,
+        "entity_is_de": false,
+        "necessity_support_programs": 0,
+        "n_programs": 5,
+        "necessity_state": "undetermined",
+        "necessity_witnesses": 0,
+        "driver_state": "undetermined",
+        "gaps": "no_evidence"
+      },
+      {
+        "entity": "FOXA1",
+        "is_truth": true,
+        "activity_rank": "NA",
+        "activity_score": "NA",
+        "entity_is_de": false,
+        "necessity_support_programs": 5,
+        "n_programs": 5,
+        "necessity_state": "support",
+        "necessity_witnesses": 1,
+        "driver_state": "undetermined",
+        "gaps": "upstreamness_not_established"
+      }
+    ],
+    "knocktf": {
+      "has_set": false,
+      "padj": "NA",
+      "K": "NA",
+      "S": "NA"
+    },
+    "adjudication": {
+      "n_claims": 220,
+      "states": {
+        "support": 60,
+        "undetermined": 160
+      },
+      "necessity_support": 60,
+      "driver_support": 0,
+      "driver_undetermined": 110
+    },
+    "next_test": {
+      "entity": "FOXA1",
+      "priority": "medium",
+      "test": "establish upstream specificity of FOXA1 for GO:0006954 in species=Homo sapiens",
+      "intervention": "epistasis/rescue or isoform-specific perturbation of FOXA1 in species=Homo sapiens",
+      "readout": "GO:0006954 program response with and without rescue of FOXA1",
+      "expected_if_true": "perturbing FOXA1 in species=Homo sapiens changes the GO:0006954 program in the activates direction",
+      "expected_if_false": "no consistent activates change in the GO:0006954 program after perturbing FOXA1 in species=Homo sapiens",
+      "rationale": "state=undetermined; gaps: upstreamness_not_established; claim_type=driver; polarity=activates"
+    }
+  }
+}

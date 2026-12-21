@@ -1,0 +1,66 @@
+{
+  "narrative": {
+    "headline": "候选结论：NR3C1 必要性获支持，但驱动性与冲突并存，其余因子证据空缺",
+    "paragraphs": [
+      {
+        "text": "NR3C1 对 GO:0007015、GO:0007411、GO:0008015、GO:0030198、GO:0032970 的 necessity 状态均为 support（2/0），但这只支持必要性，不提供上游因果关系。下一步应对各程序做 NR3C1 扰动并测量程序变化。",
+        "claims": [
+          "clm-5191c6004c7d3ec522ce",
+          "clm-8001c624ddacd61f814b",
+          "clm-f191ec3110f0cb6d0c90",
+          "clm-40650a687592211be137",
+          "clm-b374610ec853b0741934"
+        ]
+      },
+      {
+        "text": "NR3C1 的 driver 条目在 GO:0007015、GO:0007411、GO:0008015 上为 undetermined，首个 gap 为 upstreamness_not_established；其中 GO:0007411 另有相反极性条目 clm-6455fe5c07a6f8d422ee，state=conflict、首个 gap token 为 -，不可用平均值掩盖。下一步对 undetermined 条目建立上游特异性，对 conflict 条目扰动 NR3C1 并测量 GO:0007411 是否移动。",
+        "claims": [
+          "clm-90fd26c521f942bda8c2",
+          "clm-82660d0d0a460df04404",
+          "clm-24758e0d03712968b8c6",
+          "clm-6455fe5c07a6f8d422ee"
+        ]
+      },
+      {
+        "text": "CEBPA、CRX、PGR、SON 的代表性 driver 与 necessity 条目均为 undetermined，首个 gap 为 no_evidence；例如所列条目尚未提供证据。下一步分别扰动这些因子并测量相应 GO 程序。",
+        "claims": [
+          "clm-04656da922d77b53838b",
+          "clm-2c010096670823185877",
+          "clm-6969c2479c2b4ed911dc",
+          "clm-456df60254940594ebdf",
+          "clm-9ea9762f0c077baf2ed5"
+        ]
+      }
+    ],
+    "limitations": [
+      "未覆盖的 CEBPA、CRX、PGR、SON 条目同样为 undetermined、no_evidence，需逐条扰动验证。",
+      "NR3C1 的 driver 条目 gap 为 upstreamness_not_established，不能由 necessity support 外推。",
+      "clm-6455fe5c07a6f8d422ee 为 conflict，首个 gap token 为 -，方向仍待实验判定。",
+      "本输出不给出候选排序或裁决。"
+    ]
+  },
+  "validation": [
+    {
+      "paragraph": 1,
+      "claims": "clm-5191c6004c7d3ec522ce,clm-8001c624ddacd61f814b,clm-f191ec3110f0cb6d0c90,clm-40650a687592211be137,clm-b374610ec853b0741934",
+      "n_claims": 5,
+      "text": "NR3C1 对 GO:0007015、GO:0007411、GO:0008015、GO:0030198、GO:0032970 的 necessity 状态均为 support（2/0），但这只支持必要性，不提供上游因果关系。下一步应对各程序",
+      "problem": ""
+    },
+    {
+      "paragraph": 2,
+      "claims": "clm-90fd26c521f942bda8c2,clm-82660d0d0a460df04404,clm-24758e0d03712968b8c6,clm-6455fe5c07a6f8d422ee",
+      "n_claims": 4,
+      "text": "NR3C1 的 driver 条目在 GO:0007015、GO:0007411、GO:0008015 上为 undetermined，首个 gap 为 upstreamness_not_established；其中 GO:0007411 ",
+      "problem": ""
+    },
+    {
+      "paragraph": 3,
+      "claims": "clm-04656da922d77b53838b,clm-2c010096670823185877,clm-6969c2479c2b4ed911dc,clm-456df60254940594ebdf,clm-9ea9762f0c077baf2ed5",
+      "n_claims": 5,
+      "text": "CEBPA、CRX、PGR、SON 的代表性 driver 与 necessity 条目均为 undetermined，首个 gap 为 no_evidence；例如所列条目尚未提供证据。下一步分别扰动这些因子并测量相应 GO 程序。",
+      "problem": ""
+    }
+  ],
+  "problems": []
+}

@@ -1,4 +1,9 @@
-# clusterProfiler 4.23.1.003
+# clusterProfiler 4.23.1.004
+
++ New claims-first mechanism interpretation layer: `claim_question()`, `claim_programs()`, `claim_generate_activity()`, `claim_generate_collection()`, `claim_candidates()`, `claim_evidence()`, `claim_adapter()`, `claim_adapter_sets()`, `claim_adapter_table()`, `claim_collect()`, `claim_adjudicate()`, `claim_next_tests()` and `claim_report()` express a mechanism as typed claims (driver / binding / regulatory_prior / necessity / sufficiency / specificity / chain) with system scope, polarity and witness-level independence, instead of one flat A/B/C verdict; states are support / conflict / mixed / undetermined / noncomputable plus a frozen gap vocabulary (2026-12-21, Sun)
++ A driver claim requires necessity evidence plus specificity or chain evidence from at least two distinct witnesses; binding, curated-target and context evidence never count towards it, and a regulator that is itself differentially expressed is flagged with the `entity_is_de` gap rather than silently promoted (2026-12-21, Sun)
++ `claim_render_prompt()` and `claim_validate_narrative()` build a grounded prompt from an adjudication and validate the returned prose against it (unknown or out-of-scope claim ids, non-support claims cited without their state or gap, and unmentioned conflict claims all fail); the model call itself stays outside the package (2026-12-21, Sun)
++ The new layer is additive: the existing `evidence()`/`adjudicate()`/`pathway_evidence()` chain and its tests are unchanged (2026-12-21, Sun)
 
 + `enrichKEGG()`/`gseKEGG()` no longer fail when the KEGG pathway classification cannot be downloaded: the result is returned without `category`/`subcategory` and one warning says where to put the table (#833) (2026-12-15, Tue)
 + `plotGOgraph()` is deprecated; use `goplot()` instead (2026-12-10, Wed)

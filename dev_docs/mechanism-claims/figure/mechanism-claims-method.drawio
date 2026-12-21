@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="1-pipeline">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="730" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a1" value="富集结果&#xa;enrichResult / gseaResult&#xa;(阈值原样保留)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="60" y="120" width="190" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="signed 统计量&#xa;gene → log2FC / t&#xa;(全测量向量)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="60" y="218" width="190" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="claim_programs()&#xa;claimProgramSet&#xa;program_id / term&#xa;direction (up/down/mixed)&#xa;members / leading_edge&#xa;support_fraction = n_input/n_members" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="300" y="140" width="215" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="cg" value="候选生成（只生成，不裁决）" style="swimlane;startSize=34;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="96" width="250" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="集合 ORA&#xa;claim_generate_collection()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="cg">
+          <mxGeometry x="20" y="46" width="210" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="profile 活性&#xa;claim_generate_activity()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="cg">
+          <mxGeometry x="20" y="126" width="210" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="调用方自带&#xa;文献 / LLM / 网络路径" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="cg">
+          <mxGeometry x="20" y="206" width="210" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="claim_candidates()&#xa;claimSet&#xa;claim_type / entity&#xa;program_id / polarity&#xa;entity_is_de + generator 溯源" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="560" y="430" width="250" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="dg" value="证据适配器" style="swimlane;startSize=34;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="850" y="96" width="250" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="claim_adapter_sets()&#xa;集合表 → direct_target" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="dg">
+          <mxGeometry x="20" y="46" width="210" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" value="claim_adapter_table()&#xa;已有账本 → 证据" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="dg">
+          <mxGeometry x="20" y="126" width="210" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" value="自定义适配器&#xa;(失败必须落成 failed 行)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="dg">
+          <mxGeometry x="20" y="206" width="210" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" value="claim_collect()&#xa;claimEvidence 账本&#xa;witness_id / lineage&#xa;system (4 字段)&#xa;effect / significant&#xa;status: 5 态" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="850" y="430" width="250" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="eg" value="裁决 claim_adjudicate()" style="swimlane;startSize=34;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="96" width="320" height="462" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="① 系统三态：foreign &gt; unknown &gt; in_system" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="eg">
+          <mxGeometry x="20" y="44" width="280" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="② 见证折叠：同一 witness_id 只算一次" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="eg">
+          <mxGeometry x="20" y="106" width="280" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="③ 类型兼容：claim_type × evidence_kind" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="eg">
+          <mxGeometry x="20" y="168" width="280" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="④ 关系判定：support / oppose / indeterminate&#xa;(显著性 + 极性)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="eg">
+          <mxGeometry x="20" y="230" width="280" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="⑤ 状态：support / conflict / mixed /&#xa;undetermined / noncomputable&#xa;⑥ driver 组合规则：&#xa;necessity + (specificity|chain)&#xa;+ ≥2 独立见证" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="eg">
+          <mxGeometry x="20" y="302" width="280" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="claim_next_tests()&#xa;干预 / 系统 / 读出&#xa;成立与不成立预期" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="130" width="195" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="claim_report()&#xa;states + gaps&#xa;+ evidence_summary&#xa;+ provenance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="216" width="195" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="冻结评价&#xa;P1 36/36 语义陷阱&#xa;P2 旧 A 标签降级&#xa;P4 17-profile 非劣&#xa;P6 工程/冻结守卫&#xa;P7 两通道可行性(决策)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="316" width="195" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="g1" value="图例&#xa;蓝=核心对象  绿=候选生成  橙=证据通道&#xa;紫=裁决  黄=输出  灰=输入&#xa;旧链对照：evidence() → adjudicate()&#xa;候选级 A 标签被当成“核验通过”" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="560" width="430" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" value="LLM 边界（虚线）&#xa;只允许：候选生成 + 叙述渲染&#xa;禁止：参与裁决&#xa;claim_candidates() 与&#xa;claim_report() 之外无 LLM" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="560" width="250" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="g3" value="失败 ≠ 缺失&#xa;failed / no_data / not_tested /&#xa;not_applicable 分开记录&#xa;→ noncomputable vs undetermined&#xa;→ 全部进 gaps，不进 support" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="850" y="560" width="250" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="g4" value="独立性按“一次实验”计&#xa;工具名 / 库名 / source 名不算见证&#xa;同一 ENCSR/GSE 经两个工具 = 1 见证&#xa;旧链只对 perturbagen/biotrigger 做去重" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="580" width="320" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="g5" value="结果对照&#xa;30 个旧 A 级候选：&#xa;necessity 30/30 support&#xa;driver 0/30&#xa;下游 DE 标记 26/30" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="560" width="195" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e900" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="a1" target="b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e901" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="a2" target="b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e902" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="b1" target="c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e903" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="b1" target="c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e904" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="b1" target="c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e905" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="c1" target="c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e906" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="c2" target="c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e907" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e908" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="c4" target="d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e909" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="c4" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e910" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="c4" target="d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e911" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="d1" target="d4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e912" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="d2" target="d4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e913" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="d3" target="d4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e914" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="d4" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e915" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;dashed=1;fontSize=10;" edge="1" parent="1" source="c4" target="e3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e916" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="e1" target="e2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e917" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="e2" target="e3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e918" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="e3" target="e4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e919" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="e4" target="e5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e920" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="e5" target="f1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e921" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="e5" target="f2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e922" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="f1" target="f2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e923" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;dashed=1;fontSize=10;" edge="1" parent="1" source="f2" target="f3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2-state-machine">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" value="7 类主张 claim_type&#xa;&#xa;driver            上游驱动者（组合）&#xa;binding           结合调控区&#xa;regulatory_prior  记录在案的带方向关系&#xa;necessity         扰动 R → 程序改变&#xa;sufficiency       激活 R → 程序改变&#xa;specificity       直接 / 上游 / isoform 特异&#xa;chain             R1→R2→P 有向链" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60" y="120" width="330" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="证据类型 → 级别（元数据）&#xa;&#xa;binding                     B&#xa;curated_target              B&#xa;perturb_necessity           A&#xa;perturb_sufficiency         A&#xa;epistasis / rescue          A&#xa;isoform_specificity         A&#xa;temporal_order              A&#xa;direct_target               B&#xa;chain                       B&#xa;expression / association /&#xa;literature                  C（仅上下文）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="420" y="120" width="380" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="单类型主张判定&#xa;&#xa;只取兼容 kind + computed + in-system&#xa;&#xa;support        support 见证 ≥1 且 conflict = 0&#xa;conflict       conflict ≥1 且 support = 0&#xa;mixed          两者都有&#xa;undetermined   有 computed 但方向不定&#xa;noncomputable  无 computed，且有 failed/no_data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="830" y="120" width="380" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" value="driver 组合规则（关键）&#xa;&#xa;触发条件 ①–④：&#xa;① polarity ≠ unknown&#xa;② necessity support ≥ 1&#xa;③ specificity 或 chain support ≥ 1&#xa;④ 并集独立见证 ≥ min_witnesses(2)&#xa;&#xa;状态映射：&#xa;①–④ 成立 且 无 oppose → support&#xa;①–④ 成立 且 有 oppose → mixed&#xa;①–④ 不成立 且 有 oppose → conflict&#xa;否则 → undetermined / noncomputable&#xa;&#xa;binding / curated / context 永不计数" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="120" width="420" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" value="gaps 词表（14，按字母排序、; 分隔、精确集合）&#xa;&#xa;no_evidence  wrong_evidence_kind  only_failed_or_no_data  partial_failed&#xa;not_significant  indeterminate_effect  not_computed_evidence&#xa;foreign_system_evidence  unknown_system_evidence&#xa;polarity_unspecified  entity_is_de&#xa;necessity_not_established  upstreamness_not_established&#xa;insufficient_independent_witnesses" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="520" width="760" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="t6" value="可复现与评价&#xa;&#xa;指纹 = 证据账本 + claims + min_witnesses + aliases（不含时间，行序无关）&#xa;冻结：plan / spec / fixtures / runner / 旧基线，sha256 记入 freeze-manifest&#xa;门槛：P1 36/36、P2 下游不升级、P4 召回非劣、P6 工程守卫&#xa;决策端点：P7 两通道可行性（真值 specificity 覆盖 ≥3/4 才可声称改进）&#xa;实测：通道 A 覆盖 0/4 → 数据受限，不声称改进；KnockTF 通道使 necessity 真值覆盖 7/17 → 11/17" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="520" width="830" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="e900" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="t1" target="t3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e901" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="t2" target="t3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e902" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="t3" target="t4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

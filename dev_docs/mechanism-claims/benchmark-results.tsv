@@ -1,0 +1,26 @@
+section	metric	old	new	unit	note
+A_ranking	hit1	6	6	profiles	
+A_ranking	hit5	10	10	profiles	
+A_ranking	hit10	13	13	profiles	
+A_ranking	pool	17	17	profiles	
+A_ranking	score_max_abs_diff	NA	0		old vs new score, per profile max
+A_ranking	rank_identical_profiles	NA	17	/17	identical ordering
+A_ranking	seconds_total	22.644	22.431	s	3-run best per profile, summed
+A_ranking	seconds_median	1.233	1.23	s	per profile
+B_downstream	hypoxia:old_supported	0	0	candidates	old 'supported' vs new driver support
+B_downstream	hypoxia:new_necessity_support	NA	9	candidates	
+B_downstream	airway:old_supported	0	0	candidates	old 'supported' vs new driver support
+B_downstream	airway:new_necessity_support	NA	7	candidates	
+B_downstream	mcf7_esr1:old_supported	0	0	candidates	old 'supported' vs new driver support
+B_downstream	mcf7_esr1:new_necessity_support	NA	2	candidates	
+B_downstream	mcf7_foxa1:old_supported	0	0	candidates	old 'supported' vs new driver support
+B_downstream	mcf7_foxa1:new_necessity_support	NA	12	candidates	
+B_downstream	seconds_total	0.039999999999992	0.113999999999976	s	
+C_end_to_end	hypoxia:candidates	NA	353	claims	
+C_end_to_end	hypoxia:e2e_seconds	NA	77.19	s	
+C_end_to_end	airway:candidates	NA	4152	claims	
+C_end_to_end	airway:e2e_seconds	NA	266.39	s	
+C_end_to_end	mcf7_esr1:candidates	NA	53	claims	
+C_end_to_end	mcf7_esr1:e2e_seconds	NA	10.26	s	
+C_end_to_end	mcf7_foxa1:candidates	NA	839	claims	
+C_end_to_end	mcf7_foxa1:e2e_seconds	NA	104.04	s	

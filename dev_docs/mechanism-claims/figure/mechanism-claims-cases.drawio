@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="hypoxia">
+    <mxGraphModel dx="1500" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t" value="缺氧 · Panc1 ｜ hypoxia vs normoxia ｜ DE 403（↑351 / ↓52）｜ 程序 32（图中 5）｜ 候选 170 ｜ necessity 支持 45 ｜ driver 支持 0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=10;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="14" width="1460" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" value="程序 program（用户富集结果，原样保留）" style="swimlane;startSize=30;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="82" width="380" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="p0" value="GO:0001666&#xa;response to hypoxia&#xa;↑ up · 32/220 (0.145) · padj 1.1e-10" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="36" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" value="GO:0071453&#xa;cellular response to oxygen&#xa;levels&#xa;↑ up · 19/141 (0.135) · padj 1.2e-05" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="126" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="GO:0001944&#xa;vasculature development&#xa;↑ up · 33/465 (0.071) · padj 0.00081" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="216" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="GO:0061621&#xa;canonical glycolysis&#xa;↑ up · 6/19 (0.316) · padj 0.0045" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="306" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="GO:1902893&#xa;regulation of miRNA&#xa;transcription&#xa;↑ up · 10/65 (0.154) · padj 0.0046" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="396" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" value="提议的调控者（生成器输出 + 调用方候选）" style="swimlane;startSize=30;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="82" width="440" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="r0" value="HIF1A ｜ 活性 rank 1 · score 13.1&#xa;DE: no ｜ necessity 5/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="30" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="ATF4 ｜ 活性 rank 2 · score 7.12&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="92" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="★ EPAS1 ｜ 活性 rank 3 · score 7.03&#xa;DE: no ｜ necessity 5/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;spacingLeft=8;fontSize=11;fontStyle=1;strokeWidth=2;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="154" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="ETV4 ｜ 活性 rank 4 · score 6.56&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="216" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="CEBPD ｜ 活性 rank 5 · score 6.47&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="278" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="NFATC3 ｜ 活性 rank 6 · score 6.34&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="340" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" value="证据与状态（claim_adjudicate）" style="swimlane;startSize=30;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="82" width="600" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ev" value="regulator   necessity       driver          gaps&#xa;--------------------------------------------------------------------------&#xa;HIF1A       support 5/5     undetermined    upstreamness not established&#xa;ATF4        undetermined 0/5undetermined    no evidence&#xa;EPAS1       support 5/5     undetermined    upstreamness not established&#xa;ETV4        undetermined 0/5undetermined    no evidence&#xa;CEBPD       undetermined 0/5undetermined    no evidence&#xa;NFATC3      undetermined 0/5undetermined    no evidence&#xa;&#xa;claims 170 ｜ states {&#x27;support&#x27;: 45, &#x27;undetermined&#x27;: 125}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;align=left;spacingLeft=8;fontFamily=Courier New;fontSize=11;" vertex="1" parent="l3">
+          <mxGeometry x="12" y="34" width="576" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="下一步判别实验（真值）&#xa;假设：establish upstream specificity of EPAS1 for GO:0001666 in species=Homo sapiens&#xa;干预：epistasis/rescue or isoform-specific perturbation of EPAS1 in species=Homo sapiens&#xa;读出：GO:0001666 program response with and without rescue of EPAS1&#xa;成立：perturbing EPAS1 in species=Homo sapiens changes the&#xa;GO:0001666 program in the activates direction&#xa;不成立：no consistent activates change in the GO:0001666 program after&#xa;perturbing EPAS1 in species=Homo sapiens&#xa;（medium；state=undetermined; gaps: upstreamness_not_established;&#xa;claim_type=driver; polarity=activates）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="880" y="436" width="600" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="lg" value="读法&#xa;实线箭头 = 生成器的作用域与打分（候选，不是证据）&#xa;橙色 ★ = 该 case 的真值调控者；necessity 有支持，但 driver 仍为 undetermined&#xa;缺失的边（虚线）= specificity / chain 证据；没有它，“扰动会动”不能升级为“上游驱动”&#xa;证据口径：legacy-A = 43 实验的候选级标签（按 program 复制）；KnockTF = 独立扰动靶集合" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;dashed=1;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="600" width="840" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e900" value="programs 作为作用域" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="l1" target="l2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e901" value="claims + ledger" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="l2" target="l3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e902" value="gaps ⇒ 判别实验" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="l3" target="nt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e903" value="缺失：specificity / chain" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;dashed=1;fontSize=10;" edge="1" parent="1" source="l2" target="l1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="airway">
+    <mxGraphModel dx="1500" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t" value="气道平滑肌 · 地塞米松 ｜ dexamethasone vs control ｜ DE 893（↑475 / ↓418）｜ 程序 86（图中 5）｜ 候选 162 ｜ necessity 支持 35 ｜ driver 支持 0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=10;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="14" width="1460" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" value="程序 program（用户富集结果，原样保留）" style="swimlane;startSize=30;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="82" width="380" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="p0" value="GO:0007411&#xa;axon guidance&#xa;↓ down · 28/182 (0.154) · padj 7.9e-06" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="36" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" value="GO:0030198&#xa;extracellular matrix&#xa;organization&#xa;↑ up · 35/269 (0.13) · padj 7.9e-06" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="126" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="GO:0032970&#xa;regulation of actin filament-&#xa;based process&#xa;↑ up · 42/368 (0.114) · padj 9.1e-06" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="216" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="GO:0008015&#xa;blood circulation&#xa;↓ down · 48/470 (0.102) · padj 2.5e-05" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="306" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="GO:0007015&#xa;actin filament organization&#xa;↑ up · 42/437 (0.096) · padj 0.0006" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="396" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" value="提议的调控者（生成器输出 + 调用方候选）" style="swimlane;startSize=30;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="82" width="440" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="r0" value="★ NR3C1 ｜ 活性 rank 1 · score 4.2&#xa;DE: no ｜ necessity 5/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;spacingLeft=8;fontSize=11;fontStyle=1;strokeWidth=2;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="30" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="CRX ｜ 活性 rank 2 · score 3.99&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="92" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="PGR ｜ 活性 rank 3 · score 3.93&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="154" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="CEBPA ｜ 活性 rank 4 · score 3.66&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="216" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="SON ｜ 活性 rank 5 · score 3.58&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="278" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="SMAD2 ｜ 活性 rank 6 · score 3.48&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="340" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" value="证据与状态（claim_adjudicate）" style="swimlane;startSize=30;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="82" width="600" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ev" value="regulator   necessity       driver          gaps&#xa;--------------------------------------------------------------------------&#xa;NR3C1       support 5/5     undetermined/co upstreamness not established&#xa;CRX         undetermined 0/5undetermined    no evidence&#xa;PGR         undetermined 0/5undetermined    no evidence&#xa;CEBPA       undetermined 0/5undetermined    no evidence&#xa;SON         undetermined 0/5undetermined    no evidence&#xa;SMAD2       undetermined 0/5undetermined    no evidence&#xa;&#xa;claims 162 ｜ states {&#x27;conflict&#x27;: 1, &#x27;support&#x27;: 35, &#x27;undetermined&#x27;: 126}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;align=left;spacingLeft=8;fontFamily=Courier New;fontSize=11;" vertex="1" parent="l3">
+          <mxGeometry x="12" y="34" width="576" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="下一步判别实验（真值）&#xa;假设：establish upstream specificity of NR3C1 for GO:0007015 in species=Homo sapiens&#xa;干预：epistasis/rescue or isoform-specific perturbation of NR3C1 in species=Homo sapiens&#xa;读出：GO:0007015 program response with and without rescue of NR3C1&#xa;成立：perturbing NR3C1 in species=Homo sapiens changes the&#xa;GO:0007015 program in the activates direction&#xa;不成立：no consistent activates change in the GO:0007015 program after&#xa;perturbing NR3C1 in species=Homo sapiens&#xa;（medium；state=undetermined; gaps: upstreamness_not_established;&#xa;claim_type=driver; polarity=activates）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="880" y="436" width="600" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="lg" value="读法&#xa;实线箭头 = 生成器的作用域与打分（候选，不是证据）&#xa;橙色 ★ = 该 case 的真值调控者；necessity 有支持，但 driver 仍为 undetermined&#xa;缺失的边（虚线）= specificity / chain 证据；没有它，“扰动会动”不能升级为“上游驱动”&#xa;证据口径：legacy-A = 43 实验的候选级标签（按 program 复制）；KnockTF = 独立扰动靶集合" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;dashed=1;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="600" width="840" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e900" value="programs 作为作用域" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="l1" target="l2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e901" value="claims + ledger" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="l2" target="l3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e902" value="gaps ⇒ 判别实验" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="l3" target="nt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e903" value="缺失：specificity / chain" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;dashed=1;fontSize=10;" edge="1" parent="1" source="l2" target="l1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="mcf7_esr1">
+    <mxGraphModel dx="1500" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t" value="MCF-7 · ESR1 敲除 ｜ ESR1 KO vs control ｜ DE 66（↑23 / ↓43）｜ 程序 4（图中 4）｜ 候选 96 ｜ necessity 支持 8 ｜ driver 支持 0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=10;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="14" width="1460" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" value="程序 program（用户富集结果，原样保留）" style="swimlane;startSize=30;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="82" width="380" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="p0" value="GO:0042445&#xa;hormone metabolic process&#xa;± mixed · 8/105 (0.076) · padj 8.1e-05" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="36" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" value="GO:0002686&#xa;negative regulation of leukocyte&#xa;migration&#xa;↓ down · 4/23 (0.174) · padj 0.0025" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="126" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="GO:0046885&#xa;regulation of hormone&#xa;biosynthetic process&#xa;↓ down · 3/15 (0.2) · padj 0.02" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="216" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="GO:0007204&#xa;positive regulation of cytosolic&#xa;calcium ion concentration&#xa;↓ down · 4/52 (0.077) · padj 0.041" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="306" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" value="提议的调控者（生成器输出 + 调用方候选）" style="swimlane;startSize=30;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="82" width="440" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="r0" value="IRF1 ｜ 活性 rank 1 · score 7.89&#xa;DE: no ｜ necessity 0/4 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="30" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="IRF9 ｜ 活性 rank 2 · score 6.02&#xa;DE: no ｜ necessity 0/4 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="92" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="IRF2 ｜ 活性 rank 3 · score 5.88&#xa;DE: no ｜ necessity 0/4 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="154" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="ELF3 ｜ 活性 rank 4 · score 5.76&#xa;DE: no ｜ necessity 0/4 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="216" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="FOXO3 ｜ 活性 rank 5 · score 5.04&#xa;DE: no ｜ necessity 0/4 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="278" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="PURA ｜ 活性 rank 6 · score 4.9&#xa;DE: no ｜ necessity 0/4 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="340" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" value="★ ESR1 ｜ 来自调用方候选（旧 GPSAdb A 标签）&#xa;DE: yes ｜ necessity 4/4 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;spacingLeft=8;fontSize=11;fontStyle=1;strokeWidth=2;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="402" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" value="证据与状态（claim_adjudicate）" style="swimlane;startSize=30;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="82" width="600" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ev" value="regulator   necessity       driver          gaps&#xa;--------------------------------------------------------------------------&#xa;IRF1        undetermined 0/4undetermined    no evidence&#xa;IRF9        undetermined 0/4undetermined    no evidence&#xa;IRF2        undetermined 0/4undetermined    no evidence&#xa;ELF3        undetermined 0/4undetermined    no evidence&#xa;FOXO3       undetermined 0/4undetermined    no evidence&#xa;PURA        undetermined 0/4undetermined    no evidence&#xa;ESR1        support 4/4     undetermined    entity is de;upstreamness not established&#xa;&#xa;claims 96 ｜ states {&#x27;support&#x27;: 8, &#x27;undetermined&#x27;: 88}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;align=left;spacingLeft=8;fontFamily=Courier New;fontSize=11;" vertex="1" parent="l3">
+          <mxGeometry x="12" y="34" width="576" height="189" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="下一步判别实验（真值）&#xa;假设：establish upstream specificity of ESR1 for GO:0002686 in species=Homo sapiens&#xa;干预：epistasis/rescue or isoform-specific perturbation of ESR1 in species=Homo sapiens&#xa;读出：GO:0002686 program response with and without rescue of ESR1&#xa;成立：perturbing ESR1 in species=Homo sapiens changes the GO:0002686&#xa;program in the activates direction&#xa;不成立：no consistent activates change in the GO:0002686 program after&#xa;perturbing ESR1 in species=Homo sapiens&#xa;（medium；state=undetermined; gaps: entity_is_de; upstreamness_not_established;&#xa;claim_type=driver; polarity=activates）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="880" y="436" width="600" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="lg" value="读法&#xa;实线箭头 = 生成器的作用域与打分（候选，不是证据）&#xa;橙色 ★ = 该 case 的真值调控者；necessity 有支持，但 driver 仍为 undetermined&#xa;缺失的边（虚线）= specificity / chain 证据；没有它，“扰动会动”不能升级为“上游驱动”&#xa;证据口径：legacy-A = 43 实验的候选级标签（按 program 复制）；KnockTF = 独立扰动靶集合" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;dashed=1;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="600" width="840" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e900" value="programs 作为作用域" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="l1" target="l2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e901" value="claims + ledger" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="l2" target="l3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e902" value="gaps ⇒ 判别实验" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="l3" target="nt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e903" value="缺失：specificity / chain" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;dashed=1;fontSize=10;" edge="1" parent="1" source="l2" target="l1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="mcf7_foxa1">
+    <mxGraphModel dx="1500" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t" value="MCF-7 · FOXA1 敲除 ｜ FOXA1 KO vs control ｜ DE 273（↑216 / ↓57）｜ 程序 74（图中 5）｜ 候选 220 ｜ necessity 支持 60 ｜ driver 支持 0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=10;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="14" width="1460" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" value="程序 program（用户富集结果，原样保留）" style="swimlane;startSize=30;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="82" width="380" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="p0" value="GO:0060326&#xa;cell chemotaxis&#xa;↑ up · 24/156 (0.154) · padj 7.7e-11" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="36" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" value="GO:0031424&#xa;keratinization&#xa;↑ up · 10/15 (0.667) · padj 7.7e-11" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="126" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="GO:0042330&#xa;taxis&#xa;↑ up · 27/234 (0.115) · padj 7.6e-10" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="216" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="GO:0006954&#xa;inflammatory response&#xa;↑ up · 32/403 (0.079) · padj 8.9e-08" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="306" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="GO:0045071&#xa;negative regulation of viral&#xa;genome replication&#xa;↑ up · 11/38 (0.289) · padj 1.1e-07" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l1">
+          <mxGeometry x="12" y="396" width="356" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" value="提议的调控者（生成器输出 + 调用方候选）" style="swimlane;startSize=30;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="82" width="440" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="r0" value="STAT1 ｜ 活性 rank 1 · score 6.32&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="30" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="ELF3 ｜ 活性 rank 2 · score 6.17&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="92" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="SP1 ｜ 活性 rank 3 · score 5.91&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="154" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="NFKB1 ｜ 活性 rank 4 · score 5.67&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="216" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="ETS1 ｜ 活性 rank 5 · score 5.59&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="278" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="JUN ｜ 活性 rank 6 · score 5.45&#xa;DE: no ｜ necessity 0/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="340" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" value="★ FOXA1 ｜ 来自调用方候选（旧 GPSAdb A 标签）&#xa;DE: no ｜ necessity 5/5 程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;spacingLeft=8;fontSize=11;fontStyle=1;strokeWidth=2;" vertex="1" parent="l2">
+          <mxGeometry x="12" y="402" width="416" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" value="证据与状态（claim_adjudicate）" style="swimlane;startSize=30;html=1;fillColor=#fafafa;strokeColor=#999999;pointerEvents=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="82" width="600" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ev" value="regulator   necessity       driver          gaps&#xa;--------------------------------------------------------------------------&#xa;STAT1       undetermined 0/5undetermined    no evidence&#xa;ELF3        undetermined 0/5undetermined    no evidence&#xa;SP1         undetermined 0/5undetermined    no evidence&#xa;NFKB1       undetermined 0/5undetermined    no evidence&#xa;ETS1        undetermined 0/5undetermined    no evidence&#xa;JUN         undetermined 0/5undetermined    no evidence&#xa;FOXA1       support 5/5     undetermined    upstreamness not established&#xa;&#xa;claims 220 ｜ states {&#x27;support&#x27;: 60, &#x27;undetermined&#x27;: 160}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;align=left;spacingLeft=8;fontFamily=Courier New;fontSize=11;" vertex="1" parent="l3">
+          <mxGeometry x="12" y="34" width="576" height="189" as="geometry" />
+        </mxCell>
+        <mxCell id="nt" value="下一步判别实验（真值）&#xa;假设：establish upstream specificity of FOXA1 for GO:0006954 in species=Homo sapiens&#xa;干预：epistasis/rescue or isoform-specific perturbation of FOXA1 in species=Homo sapiens&#xa;读出：GO:0006954 program response with and without rescue of FOXA1&#xa;成立：perturbing FOXA1 in species=Homo sapiens changes the&#xa;GO:0006954 program in the activates direction&#xa;不成立：no consistent activates change in the GO:0006954 program after&#xa;perturbing FOXA1 in species=Homo sapiens&#xa;（medium；state=undetermined; gaps: upstreamness_not_established;&#xa;claim_type=driver; polarity=activates）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="880" y="436" width="600" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="lg" value="读法&#xa;实线箭头 = 生成器的作用域与打分（候选，不是证据）&#xa;橙色 ★ = 该 case 的真值调控者；necessity 有支持，但 driver 仍为 undetermined&#xa;缺失的边（虚线）= specificity / chain 证据；没有它，“扰动会动”不能升级为“上游驱动”&#xa;证据口径：legacy-A = 43 实验的候选级标签（按 program 复制）；KnockTF = 独立扰动靶集合" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;dashed=1;align=left;spacingLeft=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="600" width="840" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e900" value="programs 作为作用域" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="l1" target="l2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e901" value="claims + ledger" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="l2" target="l3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e902" value="gaps ⇒ 判别实验" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="l3" target="nt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e903" value="缺失：specificity / chain" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;dashed=1;fontSize=10;" edge="1" parent="1" source="l2" target="l1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

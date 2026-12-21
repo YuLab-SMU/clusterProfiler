@@ -1,0 +1,49 @@
+section	metric	old	new	unit	note
+S1_space	k5:old_pool_mean	NA	5	entities	
+S1_space	k5:new_pool_mean	NA	22.2	entities	
+S1_space	k5:added_hypotheses_mean	NA	17.2	entities	extra named hypotheses retained beyond the old top-k pool
+S1_space	k5:truth_in_old	10	NA	/17	
+S1_space	k5:truth_in_new	NA	11	/17	
+S1_space	k5:truth_from_collection	NA	1	/17	truth only reachable through the collection generator
+S1_space	k10:old_pool_mean	NA	10	entities	
+S1_space	k10:new_pool_mean	NA	27.2	entities	
+S1_space	k10:added_hypotheses_mean	NA	17.2	entities	extra named hypotheses retained beyond the old top-k pool
+S1_space	k10:truth_in_old	13	NA	/17	
+S1_space	k10:truth_in_new	NA	14	/17	
+S1_space	k10:truth_from_collection	NA	1	/17	truth only reachable through the collection generator
+S1_space	k20:old_pool_mean	NA	20	entities	
+S1_space	k20:new_pool_mean	NA	37.2	entities	
+S1_space	k20:added_hypotheses_mean	NA	17.2	entities	extra named hypotheses retained beyond the old top-k pool
+S1_space	k20:truth_in_old	14	NA	/17	
+S1_space	k20:truth_in_new	NA	15	/17	
+S1_space	k20:truth_from_collection	NA	1	/17	truth only reachable through the collection generator
+S2_discrimination	legacy_A_candidates	30	30	candidates	
+S2_discrimination	flagged_downstream(DE)	0	26	candidates	old chain has no upstream/downstream flag
+S2_discrimination	truth_rows	4	4	cases	
+S2_discrimination	truth_flagged_DE	0	1	cases	ESR1 is itself a DE gene; the flag is not sufficient, hence the specificity requirement
+S2_discrimination	truth_not_flagged	0	3	cases	new can separate these from downstream contamination; old cannot separate any
+S2_discrimination	not_flagged_pool	NA	4	candidates	
+S2_discrimination	not_flagged_precision_truth	NA	0.75		share of the not-DE pool that is a true regulator
+S2_discrimination	baseline_precision_truth	NA	0.133		share of all 30 that is a true regulator
+S3_independence	pairs	20	20		
+S3_independence	old_supported	20	NA	/20	two sources, one experiment
+S3_independence	old_mean_n_sources	2	NA		
+S3_independence	new_driver_support	NA	0	/20	
+S3_independence	new_driver_witnesses_mean	NA	1		
+S3_independence	new_binding_support	NA	20	/20	
+S3_independence	new_binding_witnesses_mean	NA	1		correctly counted as one witness
+S4_information	claims	30	60		old emits one verdict row per regulator and no gap vocabulary
+S4_information	claims_with_gaps	0	60		
+S4_information	structured_next_tests	0	60		
+S4_information	distinct_gap_types	0	2		
+S4_information	failed_vs_absent_states	NA	failed=noncomputable/gaps=only_failed_or_no_data; none=undetermined/gaps=no_evidence		old chain has one 'absent' bucket that cannot tell these apart
+S5_cost	adjudicate_30_candidates_seconds	0.032	0.096	s	5 runs, best
+S5_cost	adjudicate_4152_claims_seconds	NA	5.127	s	
+S5_cost	next_tests_4152_claims_seconds	NA	9.159	s	
+S6_tradeoff	old_pass_with_truth(A/B)	7	NA	/17	old chain's verification pass for the truth candidate
+S6_tradeoff	new_driver_support_with_necessity_only	NA	0	/17	by design: necessity without specificity/chain is not a driver
+S8_old_pass	candidates	85	NA	candidates	
+S8_old_pass	pass(A/B)	37	NA	candidates	A 13 + B 24
+S8_old_pass	pass_and_truth	7	NA	candidates	
+S8_old_pass	pass_precision	0.189	NA		
+S8_old_pass	truth_recall_among_pass	0.7	NA	10 truth rows	not a corpus-wide recall

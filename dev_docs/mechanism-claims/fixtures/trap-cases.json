@@ -1,0 +1,2417 @@
+{
+  "schema_version": 1,
+  "frozen": "2026-12-20",
+  "description": "Typed-claim adjudication specification traps. Expected states and gaps are fixed before implementation.",
+  "program_members": {
+    "P1": [
+      "G1",
+      "G2",
+      "G3"
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "binding_only_driver",
+      "description": "binding cannot support a driver claim",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C01",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "binding",
+          "source": "ENCODE",
+          "dataset": "ENCSR001",
+          "witness_id": "ENCSR001",
+          "lineage": "ENCODE>ENCSR001",
+          "method": "binding",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "binds",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "undetermined",
+        "gaps": [
+          "necessity_not_established",
+          "wrong_evidence_kind"
+        ],
+        "support_witnesses": 0,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "curated_prior_only_driver",
+      "description": "curated target annotation cannot support a driver claim",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C02",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "curated_target",
+          "source": "OmniPath",
+          "dataset": "D1",
+          "witness_id": "D1",
+          "lineage": "OmniPath>D1",
+          "method": "curated_target",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "undetermined",
+        "gaps": [
+          "necessity_not_established",
+          "wrong_evidence_kind"
+        ],
+        "support_witnesses": 0,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "necessity_only_driver",
+      "description": "necessity alone does not establish upstreamness",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C03",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "undetermined",
+        "gaps": [
+          "upstreamness_not_established"
+        ],
+        "support_witnesses": 1,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "necessity_only_driver_de",
+      "description": "necessity on a DE gene is flagged and still not a driver",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C04",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": true
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "undetermined",
+        "gaps": [
+          "entity_is_de",
+          "upstreamness_not_established"
+        ],
+        "support_witnesses": 1,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "driver_full_support",
+      "description": "necessity plus specificity from two independent witnesses supports driver",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C05",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E2",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "epistasis",
+          "source": "LabStudy",
+          "dataset": "S1",
+          "witness_id": "W2",
+          "lineage": "LabStudy>S1",
+          "method": "epistasis",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 0.0001,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "support",
+        "gaps": [],
+        "support_witnesses": 2,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "driver_same_witness_only",
+      "description": "two kinds from one witness do not meet min_witnesses=2",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C06",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E2",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "epistasis",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "epistasis",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 0.0001,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "undetermined",
+        "gaps": [
+          "insufficient_independent_witnesses"
+        ],
+        "support_witnesses": 1,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "driver_same_witness_relaxed",
+      "description": "same single witness passes when min_witnesses=1",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 1
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C07",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E2",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "epistasis",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "epistasis",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 0.0001,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "support",
+        "gaps": [],
+        "support_witnesses": 1,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "driver_by_chain",
+      "description": "necessity plus a chain witness supports driver",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C08",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E2",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "chain",
+          "source": "OmniPath",
+          "dataset": "D2",
+          "witness_id": "W2",
+          "lineage": "OmniPath>D2",
+          "method": "chain",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "support",
+        "gaps": [],
+        "support_witnesses": 2,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "driver_mixed",
+      "description": "support plus opposing in-system necessity is mixed",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C09",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E2",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "epistasis",
+          "source": "LabStudy",
+          "dataset": "S1",
+          "witness_id": "W2",
+          "lineage": "LabStudy>S1",
+          "method": "epistasis",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 0.0001,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E3",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE3",
+          "witness_id": "W3",
+          "lineage": "GPSAdb>GSE3",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "represses",
+          "effect_size": null,
+          "p_value": 1e-05,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "mixed",
+        "gaps": [],
+        "support_witnesses": 2,
+        "conflict_witnesses": 1
+      }
+    },
+    {
+      "case_id": "driver_conflict_only",
+      "description": "opposing in-system necessity yields conflict",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C10",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "represses",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "conflict",
+        "gaps": [],
+        "support_witnesses": 0,
+        "conflict_witnesses": 1
+      }
+    },
+    {
+      "case_id": "driver_foreign_system",
+      "description": "foreign-system evidence cannot support an in-system claim",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C11",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "A549",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E2",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "epistasis",
+          "source": "LabStudy",
+          "dataset": "S1",
+          "witness_id": "W2",
+          "lineage": "LabStudy>S1",
+          "method": "epistasis",
+          "species": "Homo sapiens",
+          "cell_line": "A549",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 0.0001,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "undetermined",
+        "gaps": [
+          "foreign_system_evidence"
+        ],
+        "support_witnesses": 0,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "driver_unknown_system",
+      "description": "evidence with unknown cell line cannot support an in-system claim",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C12",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": null,
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E2",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "epistasis",
+          "source": "LabStudy",
+          "dataset": "S1",
+          "witness_id": "W2",
+          "lineage": "LabStudy>S1",
+          "method": "epistasis",
+          "species": "Homo sapiens",
+          "cell_line": null,
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 0.0001,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "undetermined",
+        "gaps": [
+          "unknown_system_evidence"
+        ],
+        "support_witnesses": 0,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "driver_only_failed",
+      "description": "failed retrieval is noncomputable, not no evidence",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C13",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "unknown",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "failed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "noncomputable",
+        "gaps": [
+          "only_failed_or_no_data"
+        ],
+        "support_witnesses": 0,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "driver_no_evidence",
+      "description": "no evidence records yields undetermined/no_evidence",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C14",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [],
+      "expected": {
+        "state": "undetermined",
+        "gaps": [
+          "no_evidence"
+        ],
+        "support_witnesses": 0,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "driver_nonsignificant_not_conflict",
+      "description": "a non-significant opposite-direction test is not conflict",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C15",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "represses",
+          "effect_size": null,
+          "p_value": 0.4,
+          "significant": false,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "undetermined",
+        "gaps": [
+          "necessity_not_established",
+          "not_significant"
+        ],
+        "support_witnesses": 0,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "binding_mixed",
+      "description": "two independent binding assays with opposite findings are mixed",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C16",
+        "claim_type": "binding",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "binds",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "binding",
+          "source": "ChIPAtlas",
+          "dataset": "SRX1",
+          "witness_id": "W1",
+          "lineage": "ChIPAtlas>SRX1",
+          "method": "binding",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "binds",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E2",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "binding",
+          "source": "FactorBook",
+          "dataset": "ENCSR2",
+          "witness_id": "W2",
+          "lineage": "FactorBook>ENCSR2",
+          "method": "binding",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "no_binding",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "mixed",
+        "gaps": [],
+        "support_witnesses": 1,
+        "conflict_witnesses": 1
+      }
+    },
+    {
+      "case_id": "binding_categorical_support",
+      "description": "categorical binding evidence with NA significance supports binding",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C17",
+        "claim_type": "binding",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "binds",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "binding",
+          "source": "UniBind",
+          "dataset": "D1",
+          "witness_id": "W1",
+          "lineage": "UniBind>D1",
+          "method": "binding",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "binds",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "support",
+        "gaps": [],
+        "support_witnesses": 1,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "necessity_conflict",
+      "description": "opposite significant necessity direction is conflict",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C18",
+        "claim_type": "necessity",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "represses",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "conflict",
+        "gaps": [],
+        "support_witnesses": 0,
+        "conflict_witnesses": 1
+      }
+    },
+    {
+      "case_id": "witness_dedupe_sources",
+      "description": "two sources sharing one witness count as one witness",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C19",
+        "claim_type": "necessity",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "D1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>D1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E2",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "biotrigger",
+          "dataset": "D1",
+          "witness_id": "W1",
+          "lineage": "biotrigger>D1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "support",
+        "gaps": [],
+        "support_witnesses": 1,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "driver_alias_match",
+      "description": "alias map matches HIF2A evidence to EPAS1 claim",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "aliases": {
+          "HIF2A": "EPAS1"
+        }
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C20",
+        "claim_type": "driver",
+        "entity": "EPAS1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "HIF2A",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E2",
+          "entity": "HIF2A",
+          "program_id": "P1",
+          "evidence_kind": "epistasis",
+          "source": "LabStudy",
+          "dataset": "S1",
+          "witness_id": "W2",
+          "lineage": "LabStudy>S1",
+          "method": "epistasis",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 0.0001,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "support",
+        "gaps": [],
+        "support_witnesses": 2,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "context_only_driver",
+      "description": "literature/association context cannot support driver",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C21",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "literature",
+          "source": "EuropePMC",
+          "dataset": "PMID:1",
+          "witness_id": "PMID:1",
+          "lineage": "EuropePMC>PMID:1",
+          "method": "literature",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": null,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "undetermined",
+        "gaps": [
+          "necessity_not_established",
+          "wrong_evidence_kind"
+        ],
+        "support_witnesses": 0,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "driver_is_de_full_support",
+      "description": "entity_is_de is flagged but does not veto full support",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C22",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": true
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E2",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "epistasis",
+          "source": "LabStudy",
+          "dataset": "S1",
+          "witness_id": "W2",
+          "lineage": "LabStudy>S1",
+          "method": "epistasis",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 0.0001,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "support",
+        "gaps": [
+          "entity_is_de"
+        ],
+        "support_witnesses": 2,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "binding_same_witness_two_sources",
+      "description": "same physical dataset accessed through two tools/sources counts as one witness",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "claim_id": "C23",
+        "claim_type": "binding",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "binds",
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "binding",
+          "source": "ChIPAtlas",
+          "dataset": "ENCSR1",
+          "witness_id": "ENCSR1",
+          "lineage": "ChIPAtlas>ENCODE>ENCSR1",
+          "method": "ChIP-seq",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "binds",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E2",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "binding",
+          "source": "FactorBook",
+          "dataset": "ENCSR1",
+          "witness_id": "ENCSR1",
+          "lineage": "FactorBook>ENCODE>ENCSR1",
+          "method": "ChIP-seq",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "binds",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "support",
+        "gaps": [],
+        "support_witnesses": 1,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "regulatory_prior_support",
+      "description": "curated_target evidence supports a regulatory_prior claim",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "claim_id": "C24",
+        "claim_type": "regulatory_prior",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false,
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "curated_target",
+          "source": "OmniPath",
+          "dataset": "D1",
+          "witness_id": "W1",
+          "lineage": "OmniPath>D1",
+          "method": "curated_target",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "support",
+        "gaps": [],
+        "support_witnesses": 1,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "sufficiency_support",
+      "description": "perturb_sufficiency evidence supports a sufficiency claim",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "claim_id": "C25",
+        "claim_type": "sufficiency",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false,
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_sufficiency",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_sufficiency",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "support",
+        "gaps": [],
+        "support_witnesses": 1,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "specificity_support",
+      "description": "rescue evidence supports a specificity claim",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "claim_id": "C26",
+        "claim_type": "specificity",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false,
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "rescue",
+          "source": "LabStudy",
+          "dataset": "S1",
+          "witness_id": "W1",
+          "lineage": "LabStudy>S1",
+          "method": "rescue",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 0.0001,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "support",
+        "gaps": [],
+        "support_witnesses": 1,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "chain_support",
+      "description": "chain evidence supports a chain claim",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "claim_id": "C27",
+        "claim_type": "chain",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false,
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "chain",
+          "source": "OmniPath",
+          "dataset": "D2",
+          "witness_id": "W2",
+          "lineage": "OmniPath>D2",
+          "method": "chain",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "support",
+        "gaps": [],
+        "support_witnesses": 1,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "driver_same_witness_support_oppose",
+      "description": "one witness with both support and oppose records yields mixed",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 1
+      },
+      "claim": {
+        "claim_id": "C28",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false,
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E2",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "epistasis",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "epistasis",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 0.0001,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E3",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "represses",
+          "effect_size": null,
+          "p_value": 1e-05,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "mixed",
+        "gaps": [],
+        "support_witnesses": 1,
+        "conflict_witnesses": 1
+      }
+    },
+    {
+      "case_id": "not_tested_only",
+      "description": "not_tested evidence is undetermined and reported as not computed",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "claim_id": "C29",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false,
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "unknown",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "not_tested",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "undetermined",
+        "gaps": [
+          "not_computed_evidence"
+        ],
+        "support_witnesses": 0,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "partial_failed_gap",
+      "description": "computed support plus a failed record reports partial_failed",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "claim_id": "C30",
+        "claim_type": "necessity",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false,
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        },
+        {
+          "evidence_id": "E2",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE2",
+          "witness_id": "W2",
+          "lineage": "GPSAdb>GSE2",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "unknown",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "failed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "support",
+        "gaps": [
+          "partial_failed"
+        ],
+        "support_witnesses": 1,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "indeterminate_effect",
+      "description": "computed evidence with unknown effect is indeterminate",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "claim_id": "C31",
+        "claim_type": "necessity",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false,
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "unknown",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "undetermined",
+        "gaps": [
+          "indeterminate_effect"
+        ],
+        "support_witnesses": 0,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "polarity_unspecified",
+      "description": "unknown claim polarity cannot support or conflict",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "claim_id": "C32",
+        "claim_type": "necessity",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "unknown",
+        "entity_is_de": false,
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "undetermined",
+        "gaps": [
+          "polarity_unspecified"
+        ],
+        "support_witnesses": 0,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "nonstat_false_opposes",
+      "description": "significant FALSE on a non-statistical kind counts as oppose",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 1
+      },
+      "claim": {
+        "claim_id": "C33",
+        "claim_type": "binding",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "binds",
+        "entity_is_de": false,
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "binding",
+          "source": "ChIPAtlas",
+          "dataset": "SRX1",
+          "witness_id": "W1",
+          "lineage": "ChIPAtlas>SRX1",
+          "method": "binding",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "binds",
+          "effect_size": null,
+          "p_value": null,
+          "significant": false,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "conflict",
+        "gaps": [],
+        "support_witnesses": 0,
+        "conflict_witnesses": 1
+      }
+    },
+    {
+      "case_id": "claim_system_unspecified",
+      "description": "claim specifying no system fields matches computed evidence",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "claim_id": "C34",
+        "claim_type": "necessity",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "entity_is_de": false,
+        "species": null,
+        "cell_line": null,
+        "tissue": null,
+        "condition": null
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "activates",
+          "effect_size": null,
+          "p_value": 1e-06,
+          "significant": true,
+          "status": "computed",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "support",
+        "gaps": [],
+        "support_witnesses": 1,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "no_data_only",
+      "description": "no_data evidence is noncomputable and not no_evidence",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "claim_id": "C35",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "unknown",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "no_data",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "noncomputable",
+        "gaps": [
+          "only_failed_or_no_data"
+        ],
+        "support_witnesses": 0,
+        "conflict_witnesses": 0
+      }
+    },
+    {
+      "case_id": "not_applicable_only",
+      "description": "not_applicable evidence is undetermined/not computed",
+      "question": {
+        "contrast": "fixture contrast",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null
+      },
+      "adjudicate_params": {
+        "min_witnesses": 2
+      },
+      "claim": {
+        "claim_id": "C36",
+        "claim_type": "driver",
+        "entity": "R1",
+        "program_id": "P1",
+        "polarity": "activates",
+        "species": "Homo sapiens",
+        "cell_line": "MCF-7",
+        "tissue": null,
+        "condition": null,
+        "entity_is_de": false
+      },
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "entity": "R1",
+          "program_id": "P1",
+          "evidence_kind": "perturb_necessity",
+          "source": "GPSAdb",
+          "dataset": "GSE1",
+          "witness_id": "W1",
+          "lineage": "GPSAdb>GSE1",
+          "method": "perturb_necessity",
+          "species": "Homo sapiens",
+          "cell_line": "MCF-7",
+          "tissue": null,
+          "condition": null,
+          "effect": "unknown",
+          "effect_size": null,
+          "p_value": null,
+          "significant": null,
+          "status": "not_applicable",
+          "notes": null,
+          "provenance": "evaluation fixture"
+        }
+      ],
+      "expected": {
+        "state": "undetermined",
+        "gaps": [
+          "not_computed_evidence"
+        ],
+        "support_witnesses": 0,
+        "conflict_witnesses": 0
+      }
+    }
+  ],
+  "witness_system_cases": [
+    "binding_mixed",
+    "binding_categorical_support",
+    "witness_dedupe_sources",
+    "binding_same_witness_two_sources",
+    "driver_same_witness_only",
+    "driver_same_witness_relaxed",
+    "driver_full_support",
+    "driver_mixed",
+    "driver_by_chain",
+    "necessity_conflict",
+    "driver_foreign_system",
+    "driver_unknown_system"
+  ]
+}

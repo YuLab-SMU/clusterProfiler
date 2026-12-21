@@ -1,0 +1,1546 @@
+{
+  "timestamp": "2026-12-21T10:20:26+0800",
+  "manifest_sha256": "d138934855a445332d8c979ba8b79018d3469fb3ea1d6e7830a9c456b342d40e",
+  "manifest_bytes": 4044,
+  "frozen_self_ok": true,
+  "freezes": [
+    {
+      "file": "dev_docs/mechanism-claims/plan.md",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "dev_docs/mechanism-claims/evaluation-spec.md",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "dev_docs/mechanism-claims/review-v1.md",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "dev_docs/mechanism-claims/review-v2.md",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "dev_docs/mechanism-claims/AMENDMENTS.md",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "dev_docs/mechanism-claims/fixtures/trap-cases.json",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "dev_docs/mechanism-claims/fixtures/downstream-cases.tsv",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "dev_docs/mechanism-claims/fixtures/downstream-summary.tsv",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "dev_docs/mechanism-claims/fixtures/derive-downstream.R",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "dev_docs/mechanism-claims/eval/run-eval.R",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "dev_docs/mechanism-accuracy.md",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../adjudicate-interpret/results/43_propose_verify_summary.tsv",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../adjudicate-interpret/results/audit-benchmark-4215/inputs/profiles.rds",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../adjudicate-interpret/results/audit-benchmark-4215/inputs/metadata.tsv",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../adjudicate-interpret/results/audit-benchmark-4215/inputs/collectri_net.tsv",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../adjudicate-interpret/results/audit-benchmark-4215/inputs/p6_discover_verify.tsv",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../adjudicate-interpret/results/audit-benchmark-4215/outputs/ranks.tsv",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../adjudicate-interpret/results/audit-benchmark-4215/outputs/metrics.tsv",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../adjudicate-interpret/results/audit-benchmark-4215/outputs/full_rankings.tsv",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../adjudicate-interpret/results/mechanism-paired-4215/replay/rows.tsv",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../adjudicate-interpret/results/p4/knocktf_drivers_meta.tsv",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../adjudicate-interpret/results/p4/knocktf_drivers_profiles.tsv",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../adjudicate-interpret/data/hif_res.tsv",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../adjudicate-interpret/data/airway_de_table.tsv",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../adjudicate-interpret/data/GSE246363_counts.tsv.gz",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    },
+    {
+      "file": "../biomedical-knowledge-mining-book/cache/c3.tft.v2026.2.Hs.symbols.gmt",
+      "exists": true,
+      "bytes_ok": true,
+      "sha_ok": true
+    }
+  ],
+  "gates": {
+    "P1": true,
+    "P2": true,
+    "P4": true,
+    "P6": true
+  },
+  "p1": {
+    "total": 36,
+    "passed": 36,
+    "rows": [
+      {
+        "case_id": "binding_only_driver",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "necessity_not_established;wrong_evidence_kind",
+        "expected_gaps": "necessity_not_established;wrong_evidence_kind",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "binding_only_driver"
+      },
+      {
+        "case_id": "curated_prior_only_driver",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "necessity_not_established;wrong_evidence_kind",
+        "expected_gaps": "necessity_not_established;wrong_evidence_kind",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "curated_prior_only_driver"
+      },
+      {
+        "case_id": "necessity_only_driver",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "upstreamness_not_established",
+        "expected_gaps": "upstreamness_not_established",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "necessity_only_driver"
+      },
+      {
+        "case_id": "necessity_only_driver_de",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "entity_is_de;upstreamness_not_established",
+        "expected_gaps": "entity_is_de;upstreamness_not_established",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "necessity_only_driver_de"
+      },
+      {
+        "case_id": "driver_full_support",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 2,
+        "expected_support_witnesses": 2,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_full_support"
+      },
+      {
+        "case_id": "driver_same_witness_only",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "insufficient_independent_witnesses",
+        "expected_gaps": "insufficient_independent_witnesses",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_same_witness_only"
+      },
+      {
+        "case_id": "driver_same_witness_relaxed",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_same_witness_relaxed"
+      },
+      {
+        "case_id": "driver_by_chain",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 2,
+        "expected_support_witnesses": 2,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_by_chain"
+      },
+      {
+        "case_id": "driver_mixed",
+        "passed": true,
+        "state": "mixed",
+        "expected_state": "mixed",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 2,
+        "expected_support_witnesses": 2,
+        "conflict_witnesses": 1,
+        "expected_conflict_witnesses": 1,
+        "_row": "driver_mixed"
+      },
+      {
+        "case_id": "driver_conflict_only",
+        "passed": true,
+        "state": "conflict",
+        "expected_state": "conflict",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 1,
+        "expected_conflict_witnesses": 1,
+        "_row": "driver_conflict_only"
+      },
+      {
+        "case_id": "driver_foreign_system",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "foreign_system_evidence",
+        "expected_gaps": "foreign_system_evidence",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_foreign_system"
+      },
+      {
+        "case_id": "driver_unknown_system",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "unknown_system_evidence",
+        "expected_gaps": "unknown_system_evidence",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_unknown_system"
+      },
+      {
+        "case_id": "driver_only_failed",
+        "passed": true,
+        "state": "noncomputable",
+        "expected_state": "noncomputable",
+        "gaps": "only_failed_or_no_data",
+        "expected_gaps": "only_failed_or_no_data",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_only_failed"
+      },
+      {
+        "case_id": "driver_no_evidence",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "no_evidence",
+        "expected_gaps": "no_evidence",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_no_evidence"
+      },
+      {
+        "case_id": "driver_nonsignificant_not_conflict",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "necessity_not_established;not_significant",
+        "expected_gaps": "necessity_not_established;not_significant",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_nonsignificant_not_conflict"
+      },
+      {
+        "case_id": "binding_mixed",
+        "passed": true,
+        "state": "mixed",
+        "expected_state": "mixed",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 1,
+        "expected_conflict_witnesses": 1,
+        "_row": "binding_mixed"
+      },
+      {
+        "case_id": "binding_categorical_support",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "binding_categorical_support"
+      },
+      {
+        "case_id": "necessity_conflict",
+        "passed": true,
+        "state": "conflict",
+        "expected_state": "conflict",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 1,
+        "expected_conflict_witnesses": 1,
+        "_row": "necessity_conflict"
+      },
+      {
+        "case_id": "witness_dedupe_sources",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "witness_dedupe_sources"
+      },
+      {
+        "case_id": "driver_alias_match",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 2,
+        "expected_support_witnesses": 2,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_alias_match"
+      },
+      {
+        "case_id": "context_only_driver",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "necessity_not_established;wrong_evidence_kind",
+        "expected_gaps": "necessity_not_established;wrong_evidence_kind",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "context_only_driver"
+      },
+      {
+        "case_id": "driver_is_de_full_support",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "entity_is_de",
+        "expected_gaps": "entity_is_de",
+        "support_witnesses": 2,
+        "expected_support_witnesses": 2,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_is_de_full_support"
+      },
+      {
+        "case_id": "binding_same_witness_two_sources",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "binding_same_witness_two_sources"
+      },
+      {
+        "case_id": "regulatory_prior_support",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "regulatory_prior_support"
+      },
+      {
+        "case_id": "sufficiency_support",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "sufficiency_support"
+      },
+      {
+        "case_id": "specificity_support",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "specificity_support"
+      },
+      {
+        "case_id": "chain_support",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "chain_support"
+      },
+      {
+        "case_id": "driver_same_witness_support_oppose",
+        "passed": true,
+        "state": "mixed",
+        "expected_state": "mixed",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 1,
+        "expected_conflict_witnesses": 1,
+        "_row": "driver_same_witness_support_oppose"
+      },
+      {
+        "case_id": "not_tested_only",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "not_computed_evidence",
+        "expected_gaps": "not_computed_evidence",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "not_tested_only"
+      },
+      {
+        "case_id": "partial_failed_gap",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "partial_failed",
+        "expected_gaps": "partial_failed",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "partial_failed_gap"
+      },
+      {
+        "case_id": "indeterminate_effect",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "indeterminate_effect",
+        "expected_gaps": "indeterminate_effect",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "indeterminate_effect"
+      },
+      {
+        "case_id": "polarity_unspecified",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "polarity_unspecified",
+        "expected_gaps": "polarity_unspecified",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "polarity_unspecified"
+      },
+      {
+        "case_id": "nonstat_false_opposes",
+        "passed": true,
+        "state": "conflict",
+        "expected_state": "conflict",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 1,
+        "expected_conflict_witnesses": 1,
+        "_row": "nonstat_false_opposes"
+      },
+      {
+        "case_id": "claim_system_unspecified",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "claim_system_unspecified"
+      },
+      {
+        "case_id": "no_data_only",
+        "passed": true,
+        "state": "noncomputable",
+        "expected_state": "noncomputable",
+        "gaps": "only_failed_or_no_data",
+        "expected_gaps": "only_failed_or_no_data",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "no_data_only"
+      },
+      {
+        "case_id": "not_applicable_only",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "not_computed_evidence",
+        "expected_gaps": "not_computed_evidence",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "not_applicable_only"
+      }
+    ]
+  },
+  "p2": {
+    "metrics": {
+      "legacy_a_driver_support_rate": 0,
+      "legacy_a_driver_support_rate_de": 0,
+      "legacy_a_necessity_support_rate": 1,
+      "driver_state_all_undetermined": true,
+      "legacy_a_gap_completeness": true,
+      "truth_necessity_retention": 1
+    },
+    "rows": [
+      {
+        "case": "hypoxia",
+        "candidate": "ATF3",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "hypoxia",
+        "candidate": "CITED2",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "hypoxia",
+        "candidate": "EGR1",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "hypoxia",
+        "candidate": "HIF1A",
+        "entity_is_de": false,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": false
+      },
+      {
+        "case": "hypoxia",
+        "candidate": "HIF2A",
+        "entity_is_de": false,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": false
+      },
+      {
+        "case": "hypoxia",
+        "candidate": "KLF4",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "hypoxia",
+        "candidate": "NOTCH3",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "hypoxia",
+        "candidate": "PDGFB",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "hypoxia",
+        "candidate": "PDK1",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "airway",
+        "candidate": "ATF3",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "airway",
+        "candidate": "CITED2",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "airway",
+        "candidate": "FOXO1",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "airway",
+        "candidate": "FOXO3",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "airway",
+        "candidate": "GR",
+        "entity_is_de": false,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": false
+      },
+      {
+        "case": "airway",
+        "candidate": "PPARG",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "airway",
+        "candidate": "SOX4",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "mcf7_esr1",
+        "candidate": "ESR1",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "mcf7_esr1",
+        "candidate": "PGR",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "mcf7_foxa1",
+        "candidate": "ATF3",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "mcf7_foxa1",
+        "candidate": "CCL5",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "mcf7_foxa1",
+        "candidate": "CD36",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "mcf7_foxa1",
+        "candidate": "CXCL8",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "mcf7_foxa1",
+        "candidate": "EPHA2",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "mcf7_foxa1",
+        "candidate": "FOXA1",
+        "entity_is_de": false,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": false
+      },
+      {
+        "case": "mcf7_foxa1",
+        "candidate": "IFITM1",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "mcf7_foxa1",
+        "candidate": "IL6",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "mcf7_foxa1",
+        "candidate": "JUNB",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "mcf7_foxa1",
+        "candidate": "NOX1",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "mcf7_foxa1",
+        "candidate": "OASL",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      },
+      {
+        "case": "mcf7_foxa1",
+        "candidate": "RSAD2",
+        "entity_is_de": true,
+        "necessity_state": "support",
+        "driver_state": "undetermined",
+        "driver_gaps": "entity_is_de;upstreamness_not_established",
+        "has_upstream_gap": true,
+        "has_de_gap": true
+      }
+    ],
+    "truth": [
+      {
+        "case": "hypoxia",
+        "n_matched": 1,
+        "ok": true
+      },
+      {
+        "case": "airway",
+        "n_matched": 1,
+        "ok": true
+      },
+      {
+        "case": "mcf7_esr1",
+        "n_matched": 1,
+        "ok": true
+      },
+      {
+        "case": "mcf7_foxa1",
+        "n_matched": 1,
+        "ok": true
+      }
+    ],
+    "old_head2head": [
+      {
+        "case": "hypoxia",
+        "verdict": "single_source",
+        "_row": "hypoxia.1"
+      },
+      {
+        "case": "hypoxia",
+        "verdict": "single_source",
+        "_row": "hypoxia.2"
+      },
+      {
+        "case": "hypoxia",
+        "verdict": "single_source",
+        "_row": "hypoxia.3"
+      },
+      {
+        "case": "hypoxia",
+        "verdict": "single_source",
+        "_row": "hypoxia.4"
+      },
+      {
+        "case": "hypoxia",
+        "verdict": "single_source",
+        "_row": "hypoxia.5"
+      },
+      {
+        "case": "hypoxia",
+        "verdict": "single_source",
+        "_row": "hypoxia.6"
+      },
+      {
+        "case": "hypoxia",
+        "verdict": "single_source",
+        "_row": "hypoxia.7"
+      },
+      {
+        "case": "hypoxia",
+        "verdict": "single_source",
+        "_row": "hypoxia.8"
+      },
+      {
+        "case": "hypoxia",
+        "verdict": "single_source",
+        "_row": "hypoxia.9"
+      },
+      {
+        "case": "airway",
+        "verdict": "single_source",
+        "_row": "airway.1"
+      },
+      {
+        "case": "airway",
+        "verdict": "single_source",
+        "_row": "airway.2"
+      },
+      {
+        "case": "airway",
+        "verdict": "single_source",
+        "_row": "airway.3"
+      },
+      {
+        "case": "airway",
+        "verdict": "single_source",
+        "_row": "airway.4"
+      },
+      {
+        "case": "airway",
+        "verdict": "single_source",
+        "_row": "airway.5"
+      },
+      {
+        "case": "airway",
+        "verdict": "single_source",
+        "_row": "airway.6"
+      },
+      {
+        "case": "airway",
+        "verdict": "single_source",
+        "_row": "airway.7"
+      },
+      {
+        "case": "mcf7_esr1",
+        "verdict": "single_source",
+        "_row": "mcf7_esr1.1"
+      },
+      {
+        "case": "mcf7_esr1",
+        "verdict": "single_source",
+        "_row": "mcf7_esr1.2"
+      },
+      {
+        "case": "mcf7_foxa1",
+        "verdict": "single_source",
+        "_row": "mcf7_foxa1.1"
+      },
+      {
+        "case": "mcf7_foxa1",
+        "verdict": "single_source",
+        "_row": "mcf7_foxa1.2"
+      },
+      {
+        "case": "mcf7_foxa1",
+        "verdict": "single_source",
+        "_row": "mcf7_foxa1.3"
+      },
+      {
+        "case": "mcf7_foxa1",
+        "verdict": "single_source",
+        "_row": "mcf7_foxa1.4"
+      },
+      {
+        "case": "mcf7_foxa1",
+        "verdict": "single_source",
+        "_row": "mcf7_foxa1.5"
+      },
+      {
+        "case": "mcf7_foxa1",
+        "verdict": "single_source",
+        "_row": "mcf7_foxa1.6"
+      },
+      {
+        "case": "mcf7_foxa1",
+        "verdict": "single_source",
+        "_row": "mcf7_foxa1.7"
+      },
+      {
+        "case": "mcf7_foxa1",
+        "verdict": "single_source",
+        "_row": "mcf7_foxa1.8"
+      },
+      {
+        "case": "mcf7_foxa1",
+        "verdict": "single_source",
+        "_row": "mcf7_foxa1.9"
+      },
+      {
+        "case": "mcf7_foxa1",
+        "verdict": "single_source",
+        "_row": "mcf7_foxa1.10"
+      },
+      {
+        "case": "mcf7_foxa1",
+        "verdict": "single_source",
+        "_row": "mcf7_foxa1.11"
+      },
+      {
+        "case": "mcf7_foxa1",
+        "verdict": "single_source",
+        "_row": "mcf7_foxa1.12"
+      }
+    ]
+  },
+  "p3": {
+    "total": 12,
+    "passed": 12,
+    "rows": [
+      {
+        "case_id": "driver_full_support",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 2,
+        "expected_support_witnesses": 2,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_full_support"
+      },
+      {
+        "case_id": "driver_same_witness_only",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "insufficient_independent_witnesses",
+        "expected_gaps": "insufficient_independent_witnesses",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_same_witness_only"
+      },
+      {
+        "case_id": "driver_same_witness_relaxed",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_same_witness_relaxed"
+      },
+      {
+        "case_id": "driver_by_chain",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 2,
+        "expected_support_witnesses": 2,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_by_chain"
+      },
+      {
+        "case_id": "driver_mixed",
+        "passed": true,
+        "state": "mixed",
+        "expected_state": "mixed",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 2,
+        "expected_support_witnesses": 2,
+        "conflict_witnesses": 1,
+        "expected_conflict_witnesses": 1,
+        "_row": "driver_mixed"
+      },
+      {
+        "case_id": "driver_foreign_system",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "foreign_system_evidence",
+        "expected_gaps": "foreign_system_evidence",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_foreign_system"
+      },
+      {
+        "case_id": "driver_unknown_system",
+        "passed": true,
+        "state": "undetermined",
+        "expected_state": "undetermined",
+        "gaps": "unknown_system_evidence",
+        "expected_gaps": "unknown_system_evidence",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "driver_unknown_system"
+      },
+      {
+        "case_id": "binding_mixed",
+        "passed": true,
+        "state": "mixed",
+        "expected_state": "mixed",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 1,
+        "expected_conflict_witnesses": 1,
+        "_row": "binding_mixed"
+      },
+      {
+        "case_id": "binding_categorical_support",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "binding_categorical_support"
+      },
+      {
+        "case_id": "necessity_conflict",
+        "passed": true,
+        "state": "conflict",
+        "expected_state": "conflict",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 0,
+        "expected_support_witnesses": 0,
+        "conflict_witnesses": 1,
+        "expected_conflict_witnesses": 1,
+        "_row": "necessity_conflict"
+      },
+      {
+        "case_id": "witness_dedupe_sources",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "witness_dedupe_sources"
+      },
+      {
+        "case_id": "binding_same_witness_two_sources",
+        "passed": true,
+        "state": "support",
+        "expected_state": "support",
+        "gaps": "",
+        "expected_gaps": "",
+        "support_witnesses": 1,
+        "expected_support_witnesses": 1,
+        "conflict_witnesses": 0,
+        "expected_conflict_witnesses": 0,
+        "_row": "binding_same_witness_two_sources"
+      }
+    ]
+  },
+  "p4": {
+    "metrics": {
+      "hit1": 6,
+      "hit5": 10,
+      "hit10": 13,
+      "pool": 17
+    },
+    "rows": [
+      {
+        "dataset": "1 缺氧 GSE319526",
+        "expected": "HIF1A",
+        "found": true,
+        "rank": 1,
+        "hit1": true,
+        "hit5": true,
+        "hit10": true
+      },
+      {
+        "dataset": "2 airway 地塞米松",
+        "expected": "NR3C1",
+        "found": true,
+        "rank": 1,
+        "hit1": true,
+        "hit5": true,
+        "hit10": true
+      },
+      {
+        "dataset": "3 MCF-7 ESR1 敲除",
+        "expected": "ESR1",
+        "found": true,
+        "rank": 639,
+        "hit1": false,
+        "hit5": false,
+        "hit10": false
+      },
+      {
+        "dataset": "4 GSE286890 地塞米松",
+        "expected": "NR3C1",
+        "found": true,
+        "rank": 1,
+        "hit1": true,
+        "hit5": true,
+        "hit10": true
+      },
+      {
+        "dataset": "5 GSE311462 雌二醇",
+        "expected": "ESR1",
+        "found": true,
+        "rank": 10,
+        "hit1": false,
+        "hit5": false,
+        "hit10": true
+      },
+      {
+        "dataset": "6 GSE275316 舒拉芬",
+        "expected": "NFE2L2",
+        "found": true,
+        "rank": 20,
+        "hit1": false,
+        "hit5": false,
+        "hit10": false
+      },
+      {
+        "dataset": "7 GSE286515 DHT",
+        "expected": "AR",
+        "found": true,
+        "rank": 2,
+        "hit1": false,
+        "hit5": true,
+        "hit10": true
+      },
+      {
+        "dataset": "8 GSE285498 依托泊苷",
+        "expected": "TP53",
+        "found": true,
+        "rank": 1,
+        "hit1": true,
+        "hit5": true,
+        "hit10": true
+      },
+      {
+        "dataset": "9 GSE348245 IL-6",
+        "expected": "STAT3",
+        "found": true,
+        "rank": 247,
+        "hit1": false,
+        "hit5": false,
+        "hit10": false
+      },
+      {
+        "dataset": "10 GSE315572 骨化三醇",
+        "expected": "VDR",
+        "found": true,
+        "rank": 151,
+        "hit1": false,
+        "hit5": false,
+        "hit10": false
+      },
+      {
+        "dataset": "11 GSE276150 香烟提取物",
+        "expected": "AHR",
+        "found": true,
+        "rank": 2,
+        "hit1": false,
+        "hit5": true,
+        "hit10": true
+      },
+      {
+        "dataset": "12 Oci-AML3 毒胡萝卜素 24h",
+        "expected": "XBP1",
+        "found": true,
+        "rank": 3,
+        "hit1": false,
+        "hit5": true,
+        "hit10": true
+      },
+      {
+        "dataset": "13 HEK293T 毒胡萝卜素 24h",
+        "expected": "XBP1",
+        "found": true,
+        "rank": 7,
+        "hit1": false,
+        "hit5": false,
+        "hit10": true
+      },
+      {
+        "dataset": "13b Oci-AML3 毒胡萝卜素 4h",
+        "expected": "XBP1",
+        "found": true,
+        "rank": 3,
+        "hit1": false,
+        "hit5": true,
+        "hit10": true
+      },
+      {
+        "dataset": "14 PDAC-CAF IFN-gamma",
+        "expected": "STAT1",
+        "found": true,
+        "rank": 1,
+        "hit1": true,
+        "hit5": true,
+        "hit10": true
+      },
+      {
+        "dataset": "15 PDAC-CAF LPS",
+        "expected": "RELA",
+        "found": true,
+        "rank": 7,
+        "hit1": false,
+        "hit5": false,
+        "hit10": true
+      },
+      {
+        "dataset": "16 A549 TGF-beta1",
+        "expected": "SMAD3",
+        "found": true,
+        "rank": 1,
+        "hit1": true,
+        "hit5": true,
+        "hit10": true
+      }
+    ]
+  },
+  "p5": {
+    "ran": true,
+    "error": null,
+    "rows_before": 390,
+    "rows_after": 50,
+    "profiles_before": 15,
+    "profiles_after": 11,
+    "profiles_lost": ["3 MCF-7 ESR1 敲除", "8 GSE285498 依托泊苷", "10 GSE315572 骨化三醇", "14 PDAC-CAF IFN-gamma"],
+    "n_claim_keys": 47,
+    "n_claims": 94,
+    "n_evidence": 50,
+    "necessity_agreement": 1,
+    "driver_support": 0,
+    "expected_states": [
+      {
+        "exp_states": "conflict",
+        "Freq": 10
+      },
+      {
+        "exp_states": "support",
+        "Freq": 37
+      }
+    ]
+  },
+  "p6": {
+    "freeze_integrity": true,
+    "frozen_self_anchor": true,
+    "manifest_sha256": "d138934855a445332d8c979ba8b79018d3469fb3ea1d6e7830a9c456b342d40e",
+    "manifest_bytes": 4044,
+    "api_resolution": true,
+    "exported_ok": true,
+    "docs_ok": true,
+    "load_all": true,
+    "git_ok": true,
+    "new_files_exist": true,
+    "ast_parse_ok": true,
+    "isolation_ok": true,
+    "isolation_violations": [],
+    "offline_static_ok": true,
+    "offline_details": [],
+    "determinism_ok": true,
+    "determinism_details": [],
+    "next_tests_ok": true,
+    "report_ok": true,
+    "next_tests_details": [],
+    "report_details": [],
+    "new_tests": {
+      "ok": true,
+      "files": "test-mechanism-claims.R",
+      "results": [
+        {
+          "ok": true,
+          "failed": 0,
+          "errors": 0
+        }
+      ]
+    },
+    "new_tests_ok": true,
+    "legacy_tests_ok": true,
+    "legacy_details": [],
+    "old_files_untouched": true,
+    "old_files_details": [],
+    "legacy_test_files_untouched": true,
+    "legacy_test_files_details": [],
+    "old_exports_ok": true,
+    "make_check": "pending (required before merge/replace proposal; not run in this evaluation)"
+  },
+  "p7": {
+    "gmt_present": true,
+    "gtrd_entities": 504,
+    "candidates": 30,
+    "channelA_candidates": 0,
+    "truth_rows": 4,
+    "channelA_significant_rows": 0,
+    "channelA_truth": 0,
+    "driver_support_truth": 0,
+    "downstream_candidates": 26,
+    "non_de_candidates": 4,
+    "driver_support_downstream": 0,
+    "false_support_rate": 0,
+    "knocktf_present": true,
+    "knocktf_tfs": 13,
+    "knocktf_truth_covered": 16,
+    "knocktf_truth_significant": 8,
+    "coverage_pass": false,
+    "false_support_pass": true,
+    "claim_improvement_allowed": false,
+    "decision": "data-limited: specificity coverage below the pre-registered floor; no improvement claim",
+    "ran": true
+  },
+  "overall": true
+}

@@ -1,0 +1,356 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="3180" viewBox="0 0 1500 3180">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#666"/></marker></defs>
+<rect width="1500" height="3180" fill="#ffffff"/>
+<g transform="translate(0,20)">
+<text x="24" y="8" font-family="sans-serif" font-size="13" font-weight="bold" fill="#555">hypoxia</text>
+<path d="M 400 332.0 H 410.0 V 332.0 H 420" fill="none" stroke="#666" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="640.0" y="326.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">programs 作为作用域</text>
+<path d="M 860 332.0 H 870.0 V 252.0 H 880" fill="none" stroke="#666" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="1180.0" y="246.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">claims + ledger</text>
+<path d="M 1180.0 422 V 429.0 H 1180.0 V 436" fill="none" stroke="#666" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="1180.0" y="514.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">gaps ⇒ 判别实验</text>
+<path d="M 420 332.0 H 410.0 V 332.0 H 400" fill="none" stroke="#666" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="210.0" y="326.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">缺失：specificity / chain</text>
+<rect x="20" y="14" width="1460" height="46" rx="0" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="30" y="24.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">缺氧 · Panc1 ｜ hypoxia vs normoxia ｜ DE 403（↑351 / ↓52）｜ 程序 32（图中 5）｜ 候选 170 ｜ necessity 支持 45 ｜ driver 支持 0</text>
+<rect x="20" y="82" width="380" height="500" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2"/>
+<text x="30" y="116.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">程序 program（用户富集结果，原样保留）</text>
+<rect x="32" y="118" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="128.0" font-family="sans-serif" font-size="11" fill="#222">GO:0001666</text>
+<text x="42" y="142.5" font-family="sans-serif" font-size="11" fill="#222">response to hypoxia</text>
+<text x="42" y="157.0" font-family="sans-serif" font-size="11" fill="#222">↑ up · 32/220 (0.145) · padj 1.1e-10</text>
+<rect x="32" y="208" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="218.0" font-family="sans-serif" font-size="11" fill="#222">GO:0071453</text>
+<text x="42" y="232.5" font-family="sans-serif" font-size="11" fill="#222">cellular response to oxygen</text>
+<text x="42" y="247.0" font-family="sans-serif" font-size="11" fill="#222">levels</text>
+<text x="42" y="261.5" font-family="sans-serif" font-size="11" fill="#222">↑ up · 19/141 (0.135) · padj 1.2e-05</text>
+<rect x="32" y="298" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="308.0" font-family="sans-serif" font-size="11" fill="#222">GO:0001944</text>
+<text x="42" y="322.5" font-family="sans-serif" font-size="11" fill="#222">vasculature development</text>
+<text x="42" y="337.0" font-family="sans-serif" font-size="11" fill="#222">↑ up · 33/465 (0.071) · padj 0.00081</text>
+<rect x="32" y="388" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="398.0" font-family="sans-serif" font-size="11" fill="#222">GO:0061621</text>
+<text x="42" y="412.5" font-family="sans-serif" font-size="11" fill="#222">canonical glycolysis</text>
+<text x="42" y="427.0" font-family="sans-serif" font-size="11" fill="#222">↑ up · 6/19 (0.316) · padj 0.0045</text>
+<rect x="32" y="478" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="488.0" font-family="sans-serif" font-size="11" fill="#222">GO:1902893</text>
+<text x="42" y="502.5" font-family="sans-serif" font-size="11" fill="#222">regulation of miRNA</text>
+<text x="42" y="517.0" font-family="sans-serif" font-size="11" fill="#222">transcription</text>
+<text x="42" y="531.5" font-family="sans-serif" font-size="11" fill="#222">↑ up · 10/65 (0.154) · padj 0.0046</text>
+<rect x="420" y="82" width="440" height="500" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2"/>
+<text x="430" y="116.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">提议的调控者（生成器输出 + 调用方候选）</text>
+<rect x="432" y="112" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="122.0" font-family="sans-serif" font-size="11" fill="#222">HIF1A ｜ 活性 rank 1 · score 13.1</text>
+<text x="442" y="136.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 5/5 程序</text>
+<rect x="432" y="174" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="184.0" font-family="sans-serif" font-size="11" fill="#222">ATF4 ｜ 活性 rank 2 · score 7.12</text>
+<text x="442" y="198.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="432" y="236" width="416" height="54" rx="6" fill="#ffe6cc" stroke="#d79b00" stroke-width="2"/>
+<text x="442" y="246.0" font-family="sans-serif" font-size="11" font-weight="bold" fill="#222">★ EPAS1 ｜ 活性 rank 3 · score 7.03</text>
+<text x="442" y="260.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 5/5 程序</text>
+<rect x="432" y="298" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="308.0" font-family="sans-serif" font-size="11" fill="#222">ETV4 ｜ 活性 rank 4 · score 6.56</text>
+<text x="442" y="322.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="432" y="360" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="370.0" font-family="sans-serif" font-size="11" fill="#222">CEBPD ｜ 活性 rank 5 · score 6.47</text>
+<text x="442" y="384.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="432" y="422" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="432.0" font-family="sans-serif" font-size="11" fill="#222">NFATC3 ｜ 活性 rank 6 · score 6.34</text>
+<text x="442" y="446.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="880" y="82" width="600" height="340" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2"/>
+<text x="890" y="116.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">证据与状态（claim_adjudicate）</text>
+<rect x="892" y="116" width="576" height="174" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2"/>
+<text x="902" y="126.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">regulator   necessity       driver          gaps</text>
+<text x="902" y="140.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">--------------------------------------------------------------------------</text>
+<text x="902" y="154.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">HIF1A       support 5/5     undetermined    upstreamness not established</text>
+<text x="902" y="168.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">ATF4        undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="182.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">EPAS1       support 5/5     undetermined    upstreamness not established</text>
+<text x="902" y="196.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">ETV4        undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="210.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">CEBPD       undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="224.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">NFATC3      undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="238.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222"></text>
+<text x="902" y="252.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">claims 170 ｜ states {&#x27;support&#x27;: 45, &#x27;undetermined&#x27;: 125}</text>
+<rect x="880" y="436" width="600" height="168" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="890" y="446.0" font-family="sans-serif" font-size="11" fill="#222">下一步判别实验（真值）</text>
+<text x="890" y="460.5" font-family="sans-serif" font-size="11" fill="#222">假设：establish upstream specificity of EPAS1 for GO:0001666 in species=Homo sapiens</text>
+<text x="890" y="475.0" font-family="sans-serif" font-size="11" fill="#222">干预：epistasis/rescue or isoform-specific perturbation of EPAS1 in species=Homo sapiens</text>
+<text x="890" y="489.5" font-family="sans-serif" font-size="11" fill="#222">读出：GO:0001666 program response with and without rescue of EPAS1</text>
+<text x="890" y="504.0" font-family="sans-serif" font-size="11" fill="#222">成立：perturbing EPAS1 in species=Homo sapiens changes the</text>
+<text x="890" y="518.5" font-family="sans-serif" font-size="11" fill="#222">GO:0001666 program in the activates direction</text>
+<text x="890" y="533.0" font-family="sans-serif" font-size="11" fill="#222">不成立：no consistent activates change in the GO:0001666 program after</text>
+<text x="890" y="547.5" font-family="sans-serif" font-size="11" fill="#222">perturbing EPAS1 in species=Homo sapiens</text>
+<text x="890" y="562.0" font-family="sans-serif" font-size="11" fill="#222">（medium；state=undetermined; gaps: upstreamness_not_established;</text>
+<text x="890" y="576.5" font-family="sans-serif" font-size="11" fill="#222">claim_type=driver; polarity=activates）</text>
+<rect x="20" y="600" width="840" height="130" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="30" y="610.0" font-family="sans-serif" font-size="10.5" fill="#222">读法</text>
+<text x="30" y="624.0" font-family="sans-serif" font-size="10.5" fill="#222">实线箭头 = 生成器的作用域与打分（候选，不是证据）</text>
+<text x="30" y="638.0" font-family="sans-serif" font-size="10.5" fill="#222">橙色 ★ = 该 case 的真值调控者；necessity 有支持，但 driver 仍为 undetermined</text>
+<text x="30" y="652.0" font-family="sans-serif" font-size="10.5" fill="#222">缺失的边（虚线）= specificity / chain 证据；没有它，“扰动会动”不能升级为“上游驱动”</text>
+<text x="30" y="666.0" font-family="sans-serif" font-size="10.5" fill="#222">证据口径：legacy-A = 43 实验的候选级标签（按 program 复制）；KnockTF = 独立扰动靶集合</text>
+</g>
+<g transform="translate(0,810)">
+<text x="24" y="8" font-family="sans-serif" font-size="13" font-weight="bold" fill="#555">airway</text>
+<path d="M 400 332.0 H 410.0 V 332.0 H 420" fill="none" stroke="#666" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="640.0" y="326.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">programs 作为作用域</text>
+<path d="M 860 332.0 H 870.0 V 252.0 H 880" fill="none" stroke="#666" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="1180.0" y="246.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">claims + ledger</text>
+<path d="M 1180.0 422 V 429.0 H 1180.0 V 436" fill="none" stroke="#666" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="1180.0" y="514.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">gaps ⇒ 判别实验</text>
+<path d="M 420 332.0 H 410.0 V 332.0 H 400" fill="none" stroke="#666" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="210.0" y="326.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">缺失：specificity / chain</text>
+<rect x="20" y="14" width="1460" height="46" rx="0" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="30" y="24.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">气道平滑肌 · 地塞米松 ｜ dexamethasone vs control ｜ DE 893（↑475 / ↓418）｜ 程序 86（图中 5）｜ 候选 162 ｜ necessity 支持 35 ｜ driver 支持 0</text>
+<rect x="20" y="82" width="380" height="500" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2"/>
+<text x="30" y="116.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">程序 program（用户富集结果，原样保留）</text>
+<rect x="32" y="118" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="128.0" font-family="sans-serif" font-size="11" fill="#222">GO:0007411</text>
+<text x="42" y="142.5" font-family="sans-serif" font-size="11" fill="#222">axon guidance</text>
+<text x="42" y="157.0" font-family="sans-serif" font-size="11" fill="#222">↓ down · 28/182 (0.154) · padj 7.9e-06</text>
+<rect x="32" y="208" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="218.0" font-family="sans-serif" font-size="11" fill="#222">GO:0030198</text>
+<text x="42" y="232.5" font-family="sans-serif" font-size="11" fill="#222">extracellular matrix</text>
+<text x="42" y="247.0" font-family="sans-serif" font-size="11" fill="#222">organization</text>
+<text x="42" y="261.5" font-family="sans-serif" font-size="11" fill="#222">↑ up · 35/269 (0.13) · padj 7.9e-06</text>
+<rect x="32" y="298" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="308.0" font-family="sans-serif" font-size="11" fill="#222">GO:0032970</text>
+<text x="42" y="322.5" font-family="sans-serif" font-size="11" fill="#222">regulation of actin filament-</text>
+<text x="42" y="337.0" font-family="sans-serif" font-size="11" fill="#222">based process</text>
+<text x="42" y="351.5" font-family="sans-serif" font-size="11" fill="#222">↑ up · 42/368 (0.114) · padj 9.1e-06</text>
+<rect x="32" y="388" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="398.0" font-family="sans-serif" font-size="11" fill="#222">GO:0008015</text>
+<text x="42" y="412.5" font-family="sans-serif" font-size="11" fill="#222">blood circulation</text>
+<text x="42" y="427.0" font-family="sans-serif" font-size="11" fill="#222">↓ down · 48/470 (0.102) · padj 2.5e-05</text>
+<rect x="32" y="478" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="488.0" font-family="sans-serif" font-size="11" fill="#222">GO:0007015</text>
+<text x="42" y="502.5" font-family="sans-serif" font-size="11" fill="#222">actin filament organization</text>
+<text x="42" y="517.0" font-family="sans-serif" font-size="11" fill="#222">↑ up · 42/437 (0.096) · padj 0.0006</text>
+<rect x="420" y="82" width="440" height="500" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2"/>
+<text x="430" y="116.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">提议的调控者（生成器输出 + 调用方候选）</text>
+<rect x="432" y="112" width="416" height="54" rx="6" fill="#ffe6cc" stroke="#d79b00" stroke-width="2"/>
+<text x="442" y="122.0" font-family="sans-serif" font-size="11" font-weight="bold" fill="#222">★ NR3C1 ｜ 活性 rank 1 · score 4.2</text>
+<text x="442" y="136.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 5/5 程序</text>
+<rect x="432" y="174" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="184.0" font-family="sans-serif" font-size="11" fill="#222">CRX ｜ 活性 rank 2 · score 3.99</text>
+<text x="442" y="198.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="432" y="236" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="246.0" font-family="sans-serif" font-size="11" fill="#222">PGR ｜ 活性 rank 3 · score 3.93</text>
+<text x="442" y="260.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="432" y="298" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="308.0" font-family="sans-serif" font-size="11" fill="#222">CEBPA ｜ 活性 rank 4 · score 3.66</text>
+<text x="442" y="322.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="432" y="360" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="370.0" font-family="sans-serif" font-size="11" fill="#222">SON ｜ 活性 rank 5 · score 3.58</text>
+<text x="442" y="384.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="432" y="422" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="432.0" font-family="sans-serif" font-size="11" fill="#222">SMAD2 ｜ 活性 rank 6 · score 3.48</text>
+<text x="442" y="446.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="880" y="82" width="600" height="340" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2"/>
+<text x="890" y="116.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">证据与状态（claim_adjudicate）</text>
+<rect x="892" y="116" width="576" height="174" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2"/>
+<text x="902" y="126.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">regulator   necessity       driver          gaps</text>
+<text x="902" y="140.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">--------------------------------------------------------------------------</text>
+<text x="902" y="154.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">NR3C1       support 5/5     undetermined/co upstreamness not established</text>
+<text x="902" y="168.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">CRX         undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="182.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">PGR         undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="196.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">CEBPA       undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="210.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">SON         undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="224.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">SMAD2       undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="238.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222"></text>
+<text x="902" y="252.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">claims 162 ｜ states {&#x27;conflict&#x27;: 1, &#x27;support&#x27;: 35, &#x27;undetermined&#x27;: 126}</text>
+<rect x="880" y="436" width="600" height="168" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="890" y="446.0" font-family="sans-serif" font-size="11" fill="#222">下一步判别实验（真值）</text>
+<text x="890" y="460.5" font-family="sans-serif" font-size="11" fill="#222">假设：establish upstream specificity of NR3C1 for GO:0007015 in species=Homo sapiens</text>
+<text x="890" y="475.0" font-family="sans-serif" font-size="11" fill="#222">干预：epistasis/rescue or isoform-specific perturbation of NR3C1 in species=Homo sapiens</text>
+<text x="890" y="489.5" font-family="sans-serif" font-size="11" fill="#222">读出：GO:0007015 program response with and without rescue of NR3C1</text>
+<text x="890" y="504.0" font-family="sans-serif" font-size="11" fill="#222">成立：perturbing NR3C1 in species=Homo sapiens changes the</text>
+<text x="890" y="518.5" font-family="sans-serif" font-size="11" fill="#222">GO:0007015 program in the activates direction</text>
+<text x="890" y="533.0" font-family="sans-serif" font-size="11" fill="#222">不成立：no consistent activates change in the GO:0007015 program after</text>
+<text x="890" y="547.5" font-family="sans-serif" font-size="11" fill="#222">perturbing NR3C1 in species=Homo sapiens</text>
+<text x="890" y="562.0" font-family="sans-serif" font-size="11" fill="#222">（medium；state=undetermined; gaps: upstreamness_not_established;</text>
+<text x="890" y="576.5" font-family="sans-serif" font-size="11" fill="#222">claim_type=driver; polarity=activates）</text>
+<rect x="20" y="600" width="840" height="130" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="30" y="610.0" font-family="sans-serif" font-size="10.5" fill="#222">读法</text>
+<text x="30" y="624.0" font-family="sans-serif" font-size="10.5" fill="#222">实线箭头 = 生成器的作用域与打分（候选，不是证据）</text>
+<text x="30" y="638.0" font-family="sans-serif" font-size="10.5" fill="#222">橙色 ★ = 该 case 的真值调控者；necessity 有支持，但 driver 仍为 undetermined</text>
+<text x="30" y="652.0" font-family="sans-serif" font-size="10.5" fill="#222">缺失的边（虚线）= specificity / chain 证据；没有它，“扰动会动”不能升级为“上游驱动”</text>
+<text x="30" y="666.0" font-family="sans-serif" font-size="10.5" fill="#222">证据口径：legacy-A = 43 实验的候选级标签（按 program 复制）；KnockTF = 独立扰动靶集合</text>
+</g>
+<g transform="translate(0,1600)">
+<text x="24" y="8" font-family="sans-serif" font-size="13" font-weight="bold" fill="#555">mcf7_esr1</text>
+<path d="M 400 332.0 H 410.0 V 332.0 H 420" fill="none" stroke="#666" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="640.0" y="326.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">programs 作为作用域</text>
+<path d="M 860 332.0 H 870.0 V 252.0 H 880" fill="none" stroke="#666" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="1180.0" y="246.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">claims + ledger</text>
+<path d="M 1180.0 422 V 429.0 H 1180.0 V 436" fill="none" stroke="#666" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="1180.0" y="514.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">gaps ⇒ 判别实验</text>
+<path d="M 420 332.0 H 410.0 V 332.0 H 400" fill="none" stroke="#666" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="210.0" y="326.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">缺失：specificity / chain</text>
+<rect x="20" y="14" width="1460" height="46" rx="0" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="30" y="24.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">MCF-7 · ESR1 敲除 ｜ ESR1 KO vs control ｜ DE 66（↑23 / ↓43）｜ 程序 4（图中 4）｜ 候选 96 ｜ necessity 支持 8 ｜ driver 支持 0</text>
+<rect x="20" y="82" width="380" height="500" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2"/>
+<text x="30" y="116.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">程序 program（用户富集结果，原样保留）</text>
+<rect x="32" y="118" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="128.0" font-family="sans-serif" font-size="11" fill="#222">GO:0042445</text>
+<text x="42" y="142.5" font-family="sans-serif" font-size="11" fill="#222">hormone metabolic process</text>
+<text x="42" y="157.0" font-family="sans-serif" font-size="11" fill="#222">± mixed · 8/105 (0.076) · padj 8.1e-05</text>
+<rect x="32" y="208" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="218.0" font-family="sans-serif" font-size="11" fill="#222">GO:0002686</text>
+<text x="42" y="232.5" font-family="sans-serif" font-size="11" fill="#222">negative regulation of leukocyte</text>
+<text x="42" y="247.0" font-family="sans-serif" font-size="11" fill="#222">migration</text>
+<text x="42" y="261.5" font-family="sans-serif" font-size="11" fill="#222">↓ down · 4/23 (0.174) · padj 0.0025</text>
+<rect x="32" y="298" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="308.0" font-family="sans-serif" font-size="11" fill="#222">GO:0046885</text>
+<text x="42" y="322.5" font-family="sans-serif" font-size="11" fill="#222">regulation of hormone</text>
+<text x="42" y="337.0" font-family="sans-serif" font-size="11" fill="#222">biosynthetic process</text>
+<text x="42" y="351.5" font-family="sans-serif" font-size="11" fill="#222">↓ down · 3/15 (0.2) · padj 0.02</text>
+<rect x="32" y="388" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="398.0" font-family="sans-serif" font-size="11" fill="#222">GO:0007204</text>
+<text x="42" y="412.5" font-family="sans-serif" font-size="11" fill="#222">positive regulation of cytosolic</text>
+<text x="42" y="427.0" font-family="sans-serif" font-size="11" fill="#222">calcium ion concentration</text>
+<text x="42" y="441.5" font-family="sans-serif" font-size="11" fill="#222">↓ down · 4/52 (0.077) · padj 0.041</text>
+<rect x="420" y="82" width="440" height="500" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2"/>
+<text x="430" y="116.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">提议的调控者（生成器输出 + 调用方候选）</text>
+<rect x="432" y="112" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="122.0" font-family="sans-serif" font-size="11" fill="#222">IRF1 ｜ 活性 rank 1 · score 7.89</text>
+<text x="442" y="136.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/4 程序</text>
+<rect x="432" y="174" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="184.0" font-family="sans-serif" font-size="11" fill="#222">IRF9 ｜ 活性 rank 2 · score 6.02</text>
+<text x="442" y="198.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/4 程序</text>
+<rect x="432" y="236" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="246.0" font-family="sans-serif" font-size="11" fill="#222">IRF2 ｜ 活性 rank 3 · score 5.88</text>
+<text x="442" y="260.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/4 程序</text>
+<rect x="432" y="298" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="308.0" font-family="sans-serif" font-size="11" fill="#222">ELF3 ｜ 活性 rank 4 · score 5.76</text>
+<text x="442" y="322.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/4 程序</text>
+<rect x="432" y="360" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="370.0" font-family="sans-serif" font-size="11" fill="#222">FOXO3 ｜ 活性 rank 5 · score 5.04</text>
+<text x="442" y="384.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/4 程序</text>
+<rect x="432" y="422" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="432.0" font-family="sans-serif" font-size="11" fill="#222">PURA ｜ 活性 rank 6 · score 4.9</text>
+<text x="442" y="446.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/4 程序</text>
+<rect x="432" y="484" width="416" height="54" rx="6" fill="#ffe6cc" stroke="#d79b00" stroke-width="2"/>
+<text x="442" y="494.0" font-family="sans-serif" font-size="11" font-weight="bold" fill="#222">★ ESR1 ｜ 来自调用方候选（旧 GPSAdb A 标签）</text>
+<text x="442" y="508.5" font-family="sans-serif" font-size="11" fill="#222">DE: yes ｜ necessity 4/4 程序</text>
+<rect x="880" y="82" width="600" height="340" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2"/>
+<text x="890" y="116.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">证据与状态（claim_adjudicate）</text>
+<rect x="892" y="116" width="576" height="189" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2"/>
+<text x="902" y="126.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">regulator   necessity       driver          gaps</text>
+<text x="902" y="140.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">--------------------------------------------------------------------------</text>
+<text x="902" y="154.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">IRF1        undetermined 0/4undetermined    no evidence</text>
+<text x="902" y="168.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">IRF9        undetermined 0/4undetermined    no evidence</text>
+<text x="902" y="182.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">IRF2        undetermined 0/4undetermined    no evidence</text>
+<text x="902" y="196.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">ELF3        undetermined 0/4undetermined    no evidence</text>
+<text x="902" y="210.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">FOXO3       undetermined 0/4undetermined    no evidence</text>
+<text x="902" y="224.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">PURA        undetermined 0/4undetermined    no evidence</text>
+<text x="902" y="238.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">ESR1        support 4/4     undetermined    entity is de;upstreamness not established</text>
+<text x="902" y="252.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222"></text>
+<text x="902" y="266.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">claims 96 ｜ states {&#x27;support&#x27;: 8, &#x27;undetermined&#x27;: 88}</text>
+<rect x="880" y="436" width="600" height="168" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="890" y="446.0" font-family="sans-serif" font-size="11" fill="#222">下一步判别实验（真值）</text>
+<text x="890" y="460.5" font-family="sans-serif" font-size="11" fill="#222">假设：establish upstream specificity of ESR1 for GO:0002686 in species=Homo sapiens</text>
+<text x="890" y="475.0" font-family="sans-serif" font-size="11" fill="#222">干预：epistasis/rescue or isoform-specific perturbation of ESR1 in species=Homo sapiens</text>
+<text x="890" y="489.5" font-family="sans-serif" font-size="11" fill="#222">读出：GO:0002686 program response with and without rescue of ESR1</text>
+<text x="890" y="504.0" font-family="sans-serif" font-size="11" fill="#222">成立：perturbing ESR1 in species=Homo sapiens changes the GO:0002686</text>
+<text x="890" y="518.5" font-family="sans-serif" font-size="11" fill="#222">program in the activates direction</text>
+<text x="890" y="533.0" font-family="sans-serif" font-size="11" fill="#222">不成立：no consistent activates change in the GO:0002686 program after</text>
+<text x="890" y="547.5" font-family="sans-serif" font-size="11" fill="#222">perturbing ESR1 in species=Homo sapiens</text>
+<text x="890" y="562.0" font-family="sans-serif" font-size="11" fill="#222">（medium；state=undetermined; gaps: entity_is_de; upstreamness_not_established;</text>
+<text x="890" y="576.5" font-family="sans-serif" font-size="11" fill="#222">claim_type=driver; polarity=activates）</text>
+<rect x="20" y="600" width="840" height="130" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="30" y="610.0" font-family="sans-serif" font-size="10.5" fill="#222">读法</text>
+<text x="30" y="624.0" font-family="sans-serif" font-size="10.5" fill="#222">实线箭头 = 生成器的作用域与打分（候选，不是证据）</text>
+<text x="30" y="638.0" font-family="sans-serif" font-size="10.5" fill="#222">橙色 ★ = 该 case 的真值调控者；necessity 有支持，但 driver 仍为 undetermined</text>
+<text x="30" y="652.0" font-family="sans-serif" font-size="10.5" fill="#222">缺失的边（虚线）= specificity / chain 证据；没有它，“扰动会动”不能升级为“上游驱动”</text>
+<text x="30" y="666.0" font-family="sans-serif" font-size="10.5" fill="#222">证据口径：legacy-A = 43 实验的候选级标签（按 program 复制）；KnockTF = 独立扰动靶集合</text>
+</g>
+<g transform="translate(0,2390)">
+<text x="24" y="8" font-family="sans-serif" font-size="13" font-weight="bold" fill="#555">mcf7_foxa1</text>
+<path d="M 400 332.0 H 410.0 V 332.0 H 420" fill="none" stroke="#666" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="640.0" y="326.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">programs 作为作用域</text>
+<path d="M 860 332.0 H 870.0 V 252.0 H 880" fill="none" stroke="#666" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="1180.0" y="246.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">claims + ledger</text>
+<path d="M 1180.0 422 V 429.0 H 1180.0 V 436" fill="none" stroke="#666" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="1180.0" y="514.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">gaps ⇒ 判别实验</text>
+<path d="M 420 332.0 H 410.0 V 332.0 H 400" fill="none" stroke="#666" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="210.0" y="326.0" font-family="sans-serif" font-size="10" fill="#555" text-anchor="end">缺失：specificity / chain</text>
+<rect x="20" y="14" width="1460" height="46" rx="0" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="30" y="24.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">MCF-7 · FOXA1 敲除 ｜ FOXA1 KO vs control ｜ DE 273（↑216 / ↓57）｜ 程序 74（图中 5）｜ 候选 220 ｜ necessity 支持 60 ｜ driver 支持 0</text>
+<rect x="20" y="82" width="380" height="500" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2"/>
+<text x="30" y="116.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">程序 program（用户富集结果，原样保留）</text>
+<rect x="32" y="118" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="128.0" font-family="sans-serif" font-size="11" fill="#222">GO:0060326</text>
+<text x="42" y="142.5" font-family="sans-serif" font-size="11" fill="#222">cell chemotaxis</text>
+<text x="42" y="157.0" font-family="sans-serif" font-size="11" fill="#222">↑ up · 24/156 (0.154) · padj 7.7e-11</text>
+<rect x="32" y="208" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="218.0" font-family="sans-serif" font-size="11" fill="#222">GO:0031424</text>
+<text x="42" y="232.5" font-family="sans-serif" font-size="11" fill="#222">keratinization</text>
+<text x="42" y="247.0" font-family="sans-serif" font-size="11" fill="#222">↑ up · 10/15 (0.667) · padj 7.7e-11</text>
+<rect x="32" y="298" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="308.0" font-family="sans-serif" font-size="11" fill="#222">GO:0042330</text>
+<text x="42" y="322.5" font-family="sans-serif" font-size="11" fill="#222">taxis</text>
+<text x="42" y="337.0" font-family="sans-serif" font-size="11" fill="#222">↑ up · 27/234 (0.115) · padj 7.6e-10</text>
+<rect x="32" y="388" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="398.0" font-family="sans-serif" font-size="11" fill="#222">GO:0006954</text>
+<text x="42" y="412.5" font-family="sans-serif" font-size="11" fill="#222">inflammatory response</text>
+<text x="42" y="427.0" font-family="sans-serif" font-size="11" fill="#222">↑ up · 32/403 (0.079) · padj 8.9e-08</text>
+<rect x="32" y="478" width="356" height="80" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="42" y="488.0" font-family="sans-serif" font-size="11" fill="#222">GO:0045071</text>
+<text x="42" y="502.5" font-family="sans-serif" font-size="11" fill="#222">negative regulation of viral</text>
+<text x="42" y="517.0" font-family="sans-serif" font-size="11" fill="#222">genome replication</text>
+<text x="42" y="531.5" font-family="sans-serif" font-size="11" fill="#222">↑ up · 11/38 (0.289) · padj 1.1e-07</text>
+<rect x="420" y="82" width="440" height="500" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2"/>
+<text x="430" y="116.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">提议的调控者（生成器输出 + 调用方候选）</text>
+<rect x="432" y="112" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="122.0" font-family="sans-serif" font-size="11" fill="#222">STAT1 ｜ 活性 rank 1 · score 6.32</text>
+<text x="442" y="136.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="432" y="174" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="184.0" font-family="sans-serif" font-size="11" fill="#222">ELF3 ｜ 活性 rank 2 · score 6.17</text>
+<text x="442" y="198.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="432" y="236" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="246.0" font-family="sans-serif" font-size="11" fill="#222">SP1 ｜ 活性 rank 3 · score 5.91</text>
+<text x="442" y="260.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="432" y="298" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="308.0" font-family="sans-serif" font-size="11" fill="#222">NFKB1 ｜ 活性 rank 4 · score 5.67</text>
+<text x="442" y="322.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="432" y="360" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="370.0" font-family="sans-serif" font-size="11" fill="#222">ETS1 ｜ 活性 rank 5 · score 5.59</text>
+<text x="442" y="384.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="432" y="422" width="416" height="54" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="442" y="432.0" font-family="sans-serif" font-size="11" fill="#222">JUN ｜ 活性 rank 6 · score 5.45</text>
+<text x="442" y="446.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 0/5 程序</text>
+<rect x="432" y="484" width="416" height="54" rx="6" fill="#ffe6cc" stroke="#d79b00" stroke-width="2"/>
+<text x="442" y="494.0" font-family="sans-serif" font-size="11" font-weight="bold" fill="#222">★ FOXA1 ｜ 来自调用方候选（旧 GPSAdb A 标签）</text>
+<text x="442" y="508.5" font-family="sans-serif" font-size="11" fill="#222">DE: no ｜ necessity 5/5 程序</text>
+<rect x="880" y="82" width="600" height="340" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2"/>
+<text x="890" y="116.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">证据与状态（claim_adjudicate）</text>
+<rect x="892" y="116" width="576" height="189" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2"/>
+<text x="902" y="126.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">regulator   necessity       driver          gaps</text>
+<text x="902" y="140.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">--------------------------------------------------------------------------</text>
+<text x="902" y="154.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">STAT1       undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="168.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">ELF3        undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="182.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">SP1         undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="196.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">NFKB1       undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="210.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">ETS1        undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="224.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">JUN         undetermined 0/5undetermined    no evidence</text>
+<text x="902" y="238.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">FOXA1       support 5/5     undetermined    upstreamness not established</text>
+<text x="902" y="252.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222"></text>
+<text x="902" y="266.0" font-family="&quot;Courier New&quot;, monospace" font-size="10.5" fill="#222">claims 220 ｜ states {&#x27;support&#x27;: 60, &#x27;undetermined&#x27;: 160}</text>
+<rect x="880" y="436" width="600" height="168" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="890" y="446.0" font-family="sans-serif" font-size="11" fill="#222">下一步判别实验（真值）</text>
+<text x="890" y="460.5" font-family="sans-serif" font-size="11" fill="#222">假设：establish upstream specificity of FOXA1 for GO:0006954 in species=Homo sapiens</text>
+<text x="890" y="475.0" font-family="sans-serif" font-size="11" fill="#222">干预：epistasis/rescue or isoform-specific perturbation of FOXA1 in species=Homo sapiens</text>
+<text x="890" y="489.5" font-family="sans-serif" font-size="11" fill="#222">读出：GO:0006954 program response with and without rescue of FOXA1</text>
+<text x="890" y="504.0" font-family="sans-serif" font-size="11" fill="#222">成立：perturbing FOXA1 in species=Homo sapiens changes the</text>
+<text x="890" y="518.5" font-family="sans-serif" font-size="11" fill="#222">GO:0006954 program in the activates direction</text>
+<text x="890" y="533.0" font-family="sans-serif" font-size="11" fill="#222">不成立：no consistent activates change in the GO:0006954 program after</text>
+<text x="890" y="547.5" font-family="sans-serif" font-size="11" fill="#222">perturbing FOXA1 in species=Homo sapiens</text>
+<text x="890" y="562.0" font-family="sans-serif" font-size="11" fill="#222">（medium；state=undetermined; gaps: upstreamness_not_established;</text>
+<text x="890" y="576.5" font-family="sans-serif" font-size="11" fill="#222">claim_type=driver; polarity=activates）</text>
+<rect x="20" y="600" width="840" height="130" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="30" y="610.0" font-family="sans-serif" font-size="10.5" fill="#222">读法</text>
+<text x="30" y="624.0" font-family="sans-serif" font-size="10.5" fill="#222">实线箭头 = 生成器的作用域与打分（候选，不是证据）</text>
+<text x="30" y="638.0" font-family="sans-serif" font-size="10.5" fill="#222">橙色 ★ = 该 case 的真值调控者；necessity 有支持，但 driver 仍为 undetermined</text>
+<text x="30" y="652.0" font-family="sans-serif" font-size="10.5" fill="#222">缺失的边（虚线）= specificity / chain 证据；没有它，“扰动会动”不能升级为“上游驱动”</text>
+<text x="30" y="666.0" font-family="sans-serif" font-size="10.5" fill="#222">证据口径：legacy-A = 43 实验的候选级标签（按 program 复制）；KnockTF = 独立扰动靶集合</text>
+</g>
+</svg>

@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1510" viewBox="0 0 1720 1510">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#666"/></marker></defs>
+<rect width="1720" height="1510" fill="#ffffff"/>
+<g transform="translate(0,10)">
+<text x="20" y="28" font-family="sans-serif" font-size="20" font-weight="bold" fill="#222">1-pipeline</text>
+<path d="M 250 159.0 H 275.0 V 215.0 H 300" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 250 257.0 H 275.0 V 215.0 H 300" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 515 215.0 H 547.5 V 173.0 H 580" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 515 215.0 H 547.5 V 253.0 H 580" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 515 215.0 H 547.5 V 333.0 H 580" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 685.0 204 V 317.0 H 685.0 V 430" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 685.0 284 V 357.0 H 685.0 V 430" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 685.0 364 V 397.0 H 685.0 V 430" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 685.0 430 V 317.0 H 975.0 V 204" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 810 485.0 H 840.0 V 253.0 H 870" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 810 485.0 H 840.0 V 333.0 H 870" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 975.0 204 V 317.0 H 975.0 V 430" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 975.0 284 V 357.0 H 975.0 V 430" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 975.0 364 V 397.0 H 975.0 V 430" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 975.0 430 V 311.0 H 1300.0 V 192" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 810 485.0 H 985.0 V 290.0 H 1160" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)" />
+<path d="M 1300.0 192 V 197.0 H 1300.0 V 202" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 1300.0 254 V 259.0 H 1300.0 V 264" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 1300.0 316 V 321.0 H 1300.0 V 326" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 1300.0 378 V 388.0 H 1300.0 V 398" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 1300.0 398 V 299.0 H 1597.5 V 200" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 1440 463.0 H 1470.0 V 258.0 H 1500" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 1597.5 200 V 208.0 H 1597.5 V 216" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 1597.5 300 V 308.0 H 1597.5 V 316" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)" />
+<rect x="60" y="120" width="190" height="78" rx="0" fill="#f5f5f5" stroke="#666666" stroke-width="1.2" />
+<text x="70" y="147.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">富集结果</text>
+<text x="70" y="163.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">enrichResult / gseaResult</text>
+<text x="70" y="179.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">(阈值原样保留)</text>
+<rect x="60" y="218" width="190" height="78" rx="0" fill="#f5f5f5" stroke="#666666" stroke-width="1.2" />
+<text x="70" y="245.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">signed 统计量</text>
+<text x="70" y="261.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">gene → log2FC / t</text>
+<text x="70" y="277.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">(全测量向量)</text>
+<rect x="300" y="140" width="215" height="150" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+<text x="310" y="179.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">claim_programs()</text>
+<text x="310" y="195.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">claimProgramSet</text>
+<text x="310" y="211.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">program_id / term</text>
+<text x="310" y="227.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">direction (up/down/mixed)</text>
+<text x="310" y="243.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">members / leading_edge</text>
+<text x="310" y="259.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">support_fraction = n_input/n_members</text>
+<rect x="560" y="96" width="250" height="320" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2" />
+<text x="570" y="133" font-family="sans-serif" font-size="13" font-weight="bold" fill="#222">候选生成（只生成，不裁决）</text>
+<rect x="580" y="142" width="210" height="62" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" />
+<text x="590" y="169.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">集合 ORA</text>
+<text x="590" y="185.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">claim_generate_collection()</text>
+<rect x="580" y="222" width="210" height="62" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" />
+<text x="590" y="249.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">profile 活性</text>
+<text x="590" y="265.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">claim_generate_activity()</text>
+<rect x="580" y="302" width="210" height="62" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" />
+<text x="590" y="329.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">调用方自带</text>
+<text x="590" y="345.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">文献 / LLM / 网络路径</text>
+<rect x="560" y="430" width="250" height="110" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+<text x="570" y="457.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">claim_candidates()</text>
+<text x="570" y="473.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">claimSet</text>
+<text x="570" y="489.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">claim_type / entity</text>
+<text x="570" y="505.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">program_id / polarity</text>
+<text x="570" y="521.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">entity_is_de + generator 溯源</text>
+<rect x="850" y="96" width="250" height="320" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2" />
+<text x="860" y="133" font-family="sans-serif" font-size="13" font-weight="bold" fill="#222">证据适配器</text>
+<rect x="870" y="142" width="210" height="62" rx="6" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2" />
+<text x="880" y="169.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">claim_adapter_sets()</text>
+<text x="880" y="185.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">集合表 → direct_target</text>
+<rect x="870" y="222" width="210" height="62" rx="6" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2" />
+<text x="880" y="249.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">claim_adapter_table()</text>
+<text x="880" y="265.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">已有账本 → 证据</text>
+<rect x="870" y="302" width="210" height="62" rx="6" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2" />
+<text x="880" y="329.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">自定义适配器</text>
+<text x="880" y="345.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">(失败必须落成 failed 行)</text>
+<rect x="850" y="430" width="250" height="130" rx="6" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2" />
+<text x="860" y="459.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">claim_collect()</text>
+<text x="860" y="475.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">claimEvidence 账本</text>
+<text x="860" y="491.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">witness_id / lineage</text>
+<text x="860" y="507.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">system (4 字段)</text>
+<text x="860" y="523.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">effect / significant</text>
+<text x="860" y="539.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">status: 5 态</text>
+<rect x="1140" y="96" width="320" height="462" rx="0" fill="#fafafa" stroke="#999999" stroke-width="1.2" />
+<text x="1150" y="133" font-family="sans-serif" font-size="13" font-weight="bold" fill="#222">裁决 claim_adjudicate()</text>
+<rect x="1160" y="140" width="280" height="52" rx="6" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+<text x="1170" y="170.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">① 系统三态：foreign &gt; unknown &gt; in_system</text>
+<rect x="1160" y="202" width="280" height="52" rx="6" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+<text x="1170" y="232.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">② 见证折叠：同一 witness_id 只算一次</text>
+<rect x="1160" y="264" width="280" height="52" rx="6" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+<text x="1170" y="294.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">③ 类型兼容：claim_type × evidence_kind</text>
+<rect x="1160" y="326" width="280" height="52" rx="6" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+<text x="1170" y="348.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">④ 关系判定：support / oppose / indeterminate</text>
+<text x="1170" y="364.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">(显著性 + 极性)</text>
+<rect x="1160" y="398" width="280" height="130" rx="6" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+<text x="1170" y="435.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">⑤ 状态：support / conflict / mixed /</text>
+<text x="1170" y="451.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">undetermined / noncomputable</text>
+<text x="1170" y="467.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">⑥ driver 组合规则：</text>
+<text x="1170" y="483.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">necessity + (specificity|chain)</text>
+<text x="1170" y="499.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">+ ≥2 独立见证</text>
+<rect x="1500" y="130" width="195" height="70" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+<text x="1510" y="153.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">claim_next_tests()</text>
+<text x="1510" y="169.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">干预 / 系统 / 读出</text>
+<text x="1510" y="185.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">成立与不成立预期</text>
+<rect x="1500" y="216" width="195" height="84" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" />
+<text x="1510" y="238.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">claim_report()</text>
+<text x="1510" y="254.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">states + gaps</text>
+<text x="1510" y="270.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">+ evidence_summary</text>
+<text x="1510" y="286.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">+ provenance</text>
+<rect x="1500" y="316" width="195" height="120" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2" stroke-dasharray="5 4" />
+<text x="1510" y="340.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">冻结评价</text>
+<text x="1510" y="356.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">P1 36/36 语义陷阱</text>
+<text x="1510" y="372.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">P2 旧 A 标签降级</text>
+<text x="1510" y="388.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">P4 17-profile 非劣</text>
+<text x="1510" y="404.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">P6 工程/冻结守卫</text>
+<text x="1510" y="420.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">P7 两通道可行性(决策)</text>
+<rect x="60" y="560" width="430" height="150" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2" stroke-dasharray="5 4" />
+<text x="70" y="607.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">图例</text>
+<text x="70" y="623.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">蓝=核心对象  绿=候选生成  橙=证据通道</text>
+<text x="70" y="639.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">紫=裁决  黄=输出  灰=输入</text>
+<text x="70" y="655.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">旧链对照：evidence() → adjudicate()</text>
+<text x="70" y="671.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">候选级 A 标签被当成“核验通过”</text>
+<rect x="560" y="560" width="250" height="130" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2" stroke-dasharray="5 4" />
+<text x="570" y="597.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">LLM 边界（虚线）</text>
+<text x="570" y="613.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">只允许：候选生成 + 叙述渲染</text>
+<text x="570" y="629.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">禁止：参与裁决</text>
+<text x="570" y="645.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">claim_candidates() 与</text>
+<text x="570" y="661.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">claim_report() 之外无 LLM</text>
+<rect x="850" y="560" width="250" height="130" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2" stroke-dasharray="5 4" />
+<text x="860" y="597.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">失败 ≠ 缺失</text>
+<text x="860" y="613.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">failed / no_data / not_tested /</text>
+<text x="860" y="629.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">not_applicable 分开记录</text>
+<text x="860" y="645.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">→ noncomputable vs undetermined</text>
+<text x="860" y="661.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">→ 全部进 gaps，不进 support</text>
+<rect x="1140" y="580" width="320" height="130" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2" stroke-dasharray="5 4" />
+<text x="1150" y="625.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">独立性按“一次实验”计</text>
+<text x="1150" y="641.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">工具名 / 库名 / source 名不算见证</text>
+<text x="1150" y="657.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">同一 ENCSR/GSE 经两个工具 = 1 见证</text>
+<text x="1150" y="673.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">旧链只对 perturbagen/biotrigger 做去重</text>
+<rect x="1500" y="560" width="195" height="130" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2" stroke-dasharray="5 4" />
+<text x="1510" y="597.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">结果对照</text>
+<text x="1510" y="613.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">30 个旧 A 级候选：</text>
+<text x="1510" y="629.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">necessity 30/30 support</text>
+<text x="1510" y="645.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">driver 0/30</text>
+<text x="1510" y="661.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">下游 DE 标记 26/30</text>
+</g>
+<g transform="translate(0,760)">
+<text x="20" y="28" font-family="sans-serif" font-size="20" font-weight="bold" fill="#222">2-state-machine</text>
+<path d="M 390 270.0 H 610.0 V 270.0 H 830" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 800 270.0 H 815.0 V 270.0 H 830" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<path d="M 1210 270.0 H 1225.0 V 310.0 H 1240" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)" />
+<rect x="60" y="120" width="330" height="300" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" />
+<text x="70" y="210.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">7 类主张 claim_type</text>
+<text x="70" y="226.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222"></text>
+<text x="70" y="242.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">driver            上游驱动者（组合）</text>
+<text x="70" y="258.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">binding           结合调控区</text>
+<text x="70" y="274.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">regulatory_prior  记录在案的带方向关系</text>
+<text x="70" y="290.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">necessity         扰动 R → 程序改变</text>
+<text x="70" y="306.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">sufficiency       激活 R → 程序改变</text>
+<text x="70" y="322.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">specificity       直接 / 上游 / isoform 特异</text>
+<text x="70" y="338.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">chain             R1→R2→P 有向链</text>
+<rect x="420" y="120" width="380" height="300" rx="6" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2" />
+<text x="430" y="178.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">证据类型 → 级别（元数据）</text>
+<text x="430" y="194.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222"></text>
+<text x="430" y="210.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">binding                     B</text>
+<text x="430" y="226.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">curated_target              B</text>
+<text x="430" y="242.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">perturb_necessity           A</text>
+<text x="430" y="258.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">perturb_sufficiency         A</text>
+<text x="430" y="274.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">epistasis / rescue          A</text>
+<text x="430" y="290.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">isoform_specificity         A</text>
+<text x="430" y="306.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">temporal_order              A</text>
+<text x="430" y="322.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">direct_target               B</text>
+<text x="430" y="338.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">chain                       B</text>
+<text x="430" y="354.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">expression / association /</text>
+<text x="430" y="370.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">literature                  C（仅上下文）</text>
+<rect x="830" y="120" width="380" height="300" rx="6" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+<text x="840" y="210.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">单类型主张判定</text>
+<text x="840" y="226.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222"></text>
+<text x="840" y="242.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">只取兼容 kind + computed + in-system</text>
+<text x="840" y="258.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222"></text>
+<text x="840" y="274.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">support        support 见证 ≥1 且 conflict = 0</text>
+<text x="840" y="290.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">conflict       conflict ≥1 且 support = 0</text>
+<text x="840" y="306.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">mixed          两者都有</text>
+<text x="840" y="322.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">undetermined   有 computed 但方向不定</text>
+<text x="840" y="338.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">noncomputable  无 computed，且有 failed/no_data</text>
+<rect x="1240" y="120" width="420" height="380" rx="6" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" />
+<text x="1250" y="202.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">driver 组合规则（关键）</text>
+<text x="1250" y="218.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222"></text>
+<text x="1250" y="234.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">触发条件 ①–④：</text>
+<text x="1250" y="250.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">① polarity ≠ unknown</text>
+<text x="1250" y="266.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">② necessity support ≥ 1</text>
+<text x="1250" y="282.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">③ specificity 或 chain support ≥ 1</text>
+<text x="1250" y="298.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">④ 并集独立见证 ≥ min_witnesses(2)</text>
+<text x="1250" y="314.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222"></text>
+<text x="1250" y="330.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">状态映射：</text>
+<text x="1250" y="346.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">①–④ 成立 且 无 oppose → support</text>
+<text x="1250" y="362.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">①–④ 成立 且 有 oppose → mixed</text>
+<text x="1250" y="378.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">①–④ 不成立 且 有 oppose → conflict</text>
+<text x="1250" y="394.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">否则 → undetermined / noncomputable</text>
+<text x="1250" y="410.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222"></text>
+<text x="1250" y="426.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">binding / curated / context 永不计数</text>
+<rect x="60" y="520" width="760" height="220" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2" stroke-dasharray="5 4" />
+<text x="70" y="578.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">gaps 词表（14，按字母排序、; 分隔、精确集合）</text>
+<text x="70" y="594.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222"></text>
+<text x="70" y="610.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">no_evidence  wrong_evidence_kind  only_failed_or_no_data  partial_failed</text>
+<text x="70" y="626.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">not_significant  indeterminate_effect  not_computed_evidence</text>
+<text x="70" y="642.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">foreign_system_evidence  unknown_system_evidence</text>
+<text x="70" y="658.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">polarity_unspecified  entity_is_de</text>
+<text x="70" y="674.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">necessity_not_established  upstreamness_not_established</text>
+<text x="70" y="690.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">insufficient_independent_witnesses</text>
+<rect x="830" y="520" width="830" height="220" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1.2" stroke-dasharray="5 4" />
+<text x="840" y="586.0" font-family="sans-serif" font-size="12" font-weight="bold" fill="#222">可复现与评价</text>
+<text x="840" y="602.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222"></text>
+<text x="840" y="618.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">指纹 = 证据账本 + claims + min_witnesses + aliases（不含时间，行序无关）</text>
+<text x="840" y="634.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">冻结：plan / spec / fixtures / runner / 旧基线，sha256 记入 freeze-manifest</text>
+<text x="840" y="650.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">门槛：P1 36/36、P2 下游不升级、P4 召回非劣、P6 工程守卫</text>
+<text x="840" y="666.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">决策端点：P7 两通道可行性（真值 specificity 覆盖 ≥3/4 才可声称改进）</text>
+<text x="840" y="682.0" font-family="sans-serif" font-size="12" font-weight="normal" fill="#222">实测：通道 A 覆盖 0/4 → 数据受限，不声称改进；KnockTF 通道使 necessity 真值覆盖 7/17 → 11/17</text>
+</g>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2f6f9f"/></marker></defs>
+<rect width="1920" height="1080" fill="#ffffff"/>
+<rect x="0" y="0" width="1920" height="150" rx="0" fill="#f2f4f6" stroke="#f2f4f6" stroke-width="0"/>
+<text x="80" y="70" font-family="sans-serif" font-size="40" font-weight="bold" fill="#1f2933" text-anchor="start">airway 实例：从 305 个 term 到一条可执行的实验</text>
+<text x="80" y="115" font-family="sans-serif" font-size="20" font-weight="normal" fill="#5b6670" text-anchor="start">气道平滑肌 + 地塞米松 vs control ｜ 真值 NR3C1 / GR ｜ claims-first 机制解读（离线可复现，总墙钟 49 s）</text>
+<rect x="80" y="200" width="268" height="250" rx="10" fill="#f2f4f6" stroke="#9aa5b1" stroke-width="1.4"/>
+<text x="102" y="242" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1f2933" text-anchor="start">输入</text>
+<text x="102" y="278" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">universe 34,436</text>
+<text x="102" y="302" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">DE 893（↑475 / ↓418）</text>
+<text x="102" y="326" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">活性打分用全测量向量</text>
+<path d="M 354 325.0 H 374" stroke="#2f6f9f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="380" y="200" width="268" height="250" rx="10" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.4"/>
+<text x="402" y="242" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1f2933" text-anchor="start">① 程序</text>
+<text x="402" y="278" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">305 BP term</text>
+<text x="402" y="302" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">→ reduce_redundancy</text>
+<text x="402" y="326" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">→ 86 程序</text>
+<text x="402" y="350" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">（成员支持 0.10–0.15）</text>
+<path d="M 654 325.0 H 674" stroke="#2f6f9f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="680" y="200" width="268" height="250" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="1.4"/>
+<text x="702" y="242" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1f2933" text-anchor="start">② 候选</text>
+<text x="702" y="278" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">活性 50 · 调用方 35</text>
+<text x="702" y="302" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">集合 3</text>
+<text x="702" y="326" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">→ 162 claims</text>
+<text x="702" y="350" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">（82 driver / 80 necessity）</text>
+<path d="M 954 325.0 H 974" stroke="#2f6f9f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="980" y="200" width="268" height="250" rx="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.4"/>
+<text x="1002" y="242" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1f2933" text-anchor="start">③ 证据</text>
+<text x="1002" y="278" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">40 行 computed</text>
+<text x="1002" y="302" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">2 个见证：</text>
+<text x="1002" y="326" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">GPSAdb 标签 + KnockTF</text>
+<text x="1002" y="350" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">（p = 4.9e-4）</text>
+<path d="M 1254 325.0 H 1274" stroke="#2f6f9f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1280" y="200" width="268" height="250" rx="10" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.4"/>
+<text x="1302" y="242" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1f2933" text-anchor="start">④ 裁决</text>
+<text x="1302" y="278" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">necessity 35 support</text>
+<text x="1302" y="302" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">driver 0 support</text>
+<text x="1302" y="326" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">1 conflict / 81 undetermined</text>
+<path d="M 1554 325.0 H 1574" stroke="#2f6f9f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1580" y="200" width="268" height="250" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="1.4"/>
+<text x="1602" y="242" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1f2933" text-anchor="start">⑤ 输出</text>
+<text x="1602" y="278" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">gap =</text>
+<text x="1602" y="302" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">upstreamness_not_established</text>
+<text x="1602" y="326" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">→ 一条判别实验</text>
+<rect x="80" y="500" width="1100" height="330" rx="10" fill="#ffffff" stroke="#c7ced6" stroke-width="1.4"/>
+<text x="106" y="542" font-family="sans-serif" font-size="22" font-weight="bold" fill="#1f2933" text-anchor="start">裁决结果：162 条 claim</text>
+<text x="106" y="582" font-family="sans-serif" font-size="17" font-weight="normal" fill="#1f2933" text-anchor="start">necessity  80 条 → 35 support（7 个候选 × 5 个程序，每个 2 个独立见证）</text>
+<text x="106" y="612" font-family="sans-serif" font-size="17" font-weight="normal" fill="#1f2933" text-anchor="start">driver     82 条 → 0 support、1 conflict、81 undetermined</text>
+<text x="106" y="642" font-family="sans-serif" font-size="17" font-weight="normal" fill="#1f2933" text-anchor="start">账本       40 行 computed；failed / no_data / not_tested 全为 0</text>
+<text x="106" y="696" font-family="sans-serif" font-size="17" font-weight="normal" fill="#5b6670" text-anchor="start">为什么 driver 不是 support：触发条件缺 ③（specificity / chain）</text>
+<text x="106" y="732" font-family="&quot;JetBrains Mono&quot;,&quot;Courier New&quot;,monospace" font-size="19" font-weight="bold" fill="#a15c00" text-anchor="start">gaps = upstreamness_not_established</text>
+<text x="106" y="772" font-family="sans-serif" font-size="15" font-weight="normal" fill="#5b6670" text-anchor="start">唯一那条 conflict 来自占位方向（旧 A 标签未保存方向），不作生物学反证</text>
+<rect x="1210" y="500" width="630" height="330" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="1.4"/>
+<text x="1234" y="540" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1f2933" text-anchor="start">next test（自动生成）</text>
+<text x="1234" y="578" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">establish upstream specificity of</text>
+<text x="1234" y="603" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">NR3C1 for GO:0007015</text>
+<text x="1234" y="628" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start"></text>
+<text x="1234" y="653" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">干预：epistasis / rescue 或 isoform</text>
+<text x="1234" y="678" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">      特异扰动 NR3C1</text>
+<text x="1234" y="703" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">读出：该程序在有/无 rescue 时的响应</text>
+<text x="1234" y="728" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">成立：程序按 activates 方向改变</text>
+<text x="1234" y="753" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">不成立：无一致改变</text>
+<rect x="80" y="860" width="1760" height="130" rx="10" fill="#f2f4f6" stroke="#f2f4f6" stroke-width="1.4"/>
+<text x="104" y="900" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1f2933" text-anchor="start">与旧链的差别</text>
+<text x="104" y="932" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">排序相同：NR3C1 活性 rank 1，score 4.200（旧 4.195）；前五名 NR3C1 / CRX / PGR / CEBPA / SON 完全一致</text>
+<text x="104" y="958" font-family="sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">结论不同：旧链给一个 B（“通过核验”，全语料 pass 精度 0.189）；新链给出 necessity support + driver undetermined + gap + 可执行实验</text>
+<text x="80" y="1035" font-family="sans-serif" font-size="13" font-weight="normal" fill="#8a949e" text-anchor="start">数据：airway_de_table.tsv ｜ 复跑：Rscript dev_docs/mechanism-claims/report-airway-numbers.R ｜ 图：dev_docs/mechanism-claims/figure/mechanism-claims-cases.png（第 2 页）</text>
+</svg>
