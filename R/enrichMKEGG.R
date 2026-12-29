@@ -7,7 +7,8 @@
 #' annotation (see \code{gson_KEGG()}) when KEGG is unreachable.
 #'
 #' @inheritParams enrichKEGG
-#' @return A \code{enrichResult} instance.
+#' @return An \code{enrichResult} instance carrying \code{GSON} release and
+#'   access metadata accessible via \code{\link{gson_metadata}}.
 #' @export
 enrichMKEGG <- function(gene,
                         organism = 'hsa',

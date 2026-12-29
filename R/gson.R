@@ -241,10 +241,12 @@ gson_GO_local <- function(data,
       m_idx <- match(direct_go, names(anc_by_go))
       has_anc <- !is.na(m_idx)
       if (any(has_anc)) {
-          row_anc_list <- anc_by_go[m_idx[has_anc]]
+          anc_rows <- which(has_anc)
+          anc_rows <- anc_rows[order(m_idx[anc_rows])]
+          row_anc_list <- anc_by_go[m_idx[anc_rows]]
           row_anc_lens <- lengths(row_anc_list)
           exp_gsid <- as.character(unlist(row_anc_list, use.names = FALSE))
-          exp_gene <- rep(direct_gene[has_anc], row_anc_lens)
+          exp_gene <- rep(direct_gene[anc_rows], row_anc_lens)
           all_gsid <- c(direct_go, exp_gsid)
           all_gene <- c(direct_gene, exp_gene)
       } else {
@@ -463,6 +465,8 @@ kegg_release = function(db){
     )
     "unknown"
   })
-  assign(cache_key, release, envir = KEGG_Env)
+  if (!is.na(release) && nzchar(release) && !identical(release, "unknown")) {
+    assign(cache_key, release, envir = KEGG_Env)
+  }
   return(release)
 }

@@ -1,11 +1,11 @@
 # clusterProfiler 4.23.1.005
 
-+ `enrichResultList` and `gseaResultList` returned by `enricher()`/`GSEA()` with a `GSONList` now have `as.data.frame()` methods (with a `DB` column and schema-union binding) and are supported in `compareCluster()` (#650) (2026-12-28)
-+ `compareCluster()` now strips `NA` gene IDs/scores cleanly, preserves empty cluster factor levels, warns and drops rows with `NA` grouping values, preserves exact multi-variable grouping values (including values containing dots) and original `order()`-based cluster ordering, and replaces regex `extract_params()` with AST-based extraction (#479) (2026-12-28)
-+ `compareCluster()` namespace dispatch now includes `enricher`, `enrichWP`, `enrichMKEGG`, `gseMKEGG`, `enrichPC`, and `gsePC`; `add_GO_Ontology()` now handles 0-row result tables safely (2026-12-28)
-+ `enrichKEGG()`, `enrichMKEGG()`, `gseKEGG()`, and `gseMKEGG()` attach annotation provenance via a separate `gson_metadata` attribute without conflicting with `provenance()` from `interpret()` (#417) (2026-12-28)
-+ `download_KEGG()` fixes the `neec_idconv` typo and keys the cached `idconv` table by species; `gson_KEGG()` sets `gsname = KEGG_Type`; `kegg_release()` caches results per database and falls back to `"unknown"` with a warning on network error (2026-12-28)
-+ Prebuilt GSON reuse across `compareCluster()` clusters for `TERM2GENE`, vectorized `gson_GO_local()` ancestor expansion, and single-pass `kegg_rest()` tab parsing reduce runtime and peak memory substantially (2026-12-28)
++ `enrichResultList` and `gseaResultList` returned by `enricher()`/`GSEA()` with a `GSONList` now have `as.data.frame()` methods (with a `DB` column and `dplyr::bind_rows()` schema-union binding) and are supported in `compareCluster()` (#650) (2026-12-29)
++ `compareCluster()` evaluates formula RHS terms via `stats::model.frame()` (supporting computed grouping expressions such as `substr()`, `factor()`, `cut()`, `ifelse()`, as well as `Entrez ~ 1`), strips `NA` gene IDs/scores cleanly, preserves empty cluster factor levels, warns and drops rows with `NA` grouping values, preserves exact multi-variable grouping values containing dots and `order()`-based cluster ordering, and replaces regex `extract_params()` with AST-based extraction (#479) (2026-12-29)
++ `compareCluster()` namespace dispatch and `@param fun` documentation now cover all built-in wrappers (`enricher`, `enrichWP`, `enrichMKEGG`, `gseMKEGG`, `enrichPC`, `gsePC`, etc.); `add_GO_Ontology()` handles 0-row result tables safely (2026-12-29)
++ `enrichKEGG()`, `enrichMKEGG()`, `gseKEGG()`, and `gseMKEGG()` attach `GSON` release and access metadata accessible via `gson_metadata()` (`attr(x, "gson_metadata")`) without conflicting with `provenance()` from `interpret()` (#417) (2026-12-29)
++ `download_KEGG()` fixes the `neec_idconv` typo and keys the cached `idconv` table by species; `gson_KEGG()` sets `gsname = KEGG_Type`; `kegg_release()` caches successful release strings per database and falls back to `"unknown"` with a warning (without caching transient failures) on error (2026-12-29)
++ Prebuilt GSON reuse across `compareCluster()` clusters for `TERM2GENE`, vectorized `gson_GO_local()` ancestor expansion (preserving `go_id`-sorted ancestor row order), and single-pass `kegg_rest()` tab parsing reduce runtime and peak memory substantially (2026-12-29)
 
 # clusterProfiler 4.23.1.004
 

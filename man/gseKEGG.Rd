@@ -72,10 +72,16 @@ permutation engine uses its own RNG seeded with this value; see
 \item{...}{other parameters passed to \code{enrichit::gsea_gson()}}
 }
 \value{
-gseaResult object
+A \code{gseaResult} object. When \code{use_internal_data = FALSE} or
+  a \code{GSON} object is supplied, the underlying \code{GSON} release and
+  access date are recorded in \code{attr(x, "gson_metadata")} and can be
+  inspected with \code{\link{gson_metadata}}.
 }
 \description{
 Gene Set Enrichment Analysis of KEGG
+}
+\seealso{
+[gson_metadata]
 }
 \author{
 Yu Guangchuang

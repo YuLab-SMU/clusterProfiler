@@ -40,7 +40,8 @@ allows the analysis to run without contacting KEGG}
 \item{qvalueCutoff}{qvalue cutoff on enrichment tests to report as significant.  Tests must pass i) \code{pvalueCutoff} on unadjusted pvalues, ii) \code{pvalueCutoff} on adjusted pvalues and iii) \code{qvalueCutoff} on qvalues to be reported.}
 }
 \value{
-A \code{enrichResult} instance.
+An \code{enrichResult} instance carrying \code{GSON} release and
+  access metadata accessible via \code{\link{gson_metadata}}.
 }
 \description{
 As with \code{enrichKEGG()}, \code{organism} may be a species code or a

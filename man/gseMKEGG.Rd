@@ -69,10 +69,14 @@ permutation engine uses its own RNG seeded with this value; see
 \item{...}{other parameters passed to \code{enrichit::gsea_gson()}}
 }
 \value{
-gseaResult object
+A \code{gseaResult} object carrying \code{GSON} release and access
+  metadata accessible via \code{\link{gson_metadata}}.
 }
 \description{
 Gene Set Enrichment Analysis of KEGG Module
+}
+\seealso{
+[gson_metadata]
 }
 \author{
 Yu Guangchuang

@@ -121,7 +121,9 @@ gseGO <- function(geneList,
 #'   \code{enrichit::gsea()} for details.
 #' @param ... other parameters passed to \code{enrichit::gsea_gson()}
 #' @export
-#' @return gseaResult object
+#' @return A \code{gseaResult} object carrying \code{GSON} release and access
+#'   metadata accessible via \code{\link{gson_metadata}}.
+#' @seealso [gson_metadata]
 #' @author Yu Guangchuang
 gseMKEGG <- function(geneList,
                      organism          = 'hsa',
@@ -197,7 +199,11 @@ gseMKEGG <- function(geneList,
 #' @inheritParams gseMKEGG
 #' @param use_internal_data logical, use KEGG.db or latest online KEGG data
 #' @export
-#' @return gseaResult object
+#' @return A \code{gseaResult} object. When \code{use_internal_data = FALSE} or
+#'   a \code{GSON} object is supplied, the underlying \code{GSON} release and
+#'   access date are recorded in \code{attr(x, "gson_metadata")} and can be
+#'   inspected with \code{\link{gson_metadata}}.
+#' @seealso [gson_metadata]
 #' @author Yu Guangchuang
 gseKEGG <- function(geneList,
                     organism          = 'hsa',

@@ -271,7 +271,8 @@ test_that("KEGG wrappers attach gson_metadata without colliding with interpret p
     gm <- gseMKEGG(stats_vec, organism = kg, minGSSize = 5, maxGSSize = 50, pvalueCutoff = 1, eps = 0, seed = 42, verbose = FALSE)
 
     for (obj in list(ek, em, gk, gm)) {
-        meta <- attr(obj, "gson_metadata")
+        meta <- gson_metadata(obj)
+        expect_identical(meta, attr(obj, "gson_metadata"))
         expect_type(meta, "list")
         expect_identical(meta$species, "hsa")
         expect_identical(meta$version, "Release 112.0")
@@ -281,9 +282,9 @@ test_that("KEGG wrappers attach gson_metadata without colliding with interpret p
     }
 })
 
-test_that("kegg_release caches per db and returns 'unknown' with warning on error", {
+test_that("kegg_release warns and does not cache 'unknown' on transient error, then caches on retry", {
     kegg_env <- clusterProfiler:::get_KEGG_Env()
-    fake_db <- "nonexistent_test_db_xyz"
+    fake_db <- "transient_test_db_xyz"
     cache_key <- paste0("kegg_release_", fake_db)
     if (exists(cache_key, envir = kegg_env, inherits = FALSE)) {
         rm(list = cache_key, envir = kegg_env)
@@ -292,7 +293,186 @@ test_that("kegg_release caches per db and returns 'unknown' with warning on erro
         if (exists(cache_key, envir = kegg_env, inherits = FALSE)) rm(list = cache_key, envir = kegg_env)
     }, add = TRUE)
 
-    # Pre-populate cache to confirm cache hit works offline without warning
-    assign(cache_key, "Release 999.0", envir = kegg_env)
-    expect_identical(clusterProfiler:::kegg_release(fake_db), "Release 999.0")
+    # 1. Simulate network error via mocked yread: returns "unknown", warns, does NOT cache
+    testthat::local_mocked_bindings(
+        yread = function(url, ...) stop("simulated connection timeout"),
+        .package = "yulab.utils"
+    )
+    expect_warning(
+        rel_err <- clusterProfiler:::kegg_release(fake_db),
+        "simulated connection timeout"
+    )
+    expect_identical(rel_err, "unknown")
+    expect_false(exists(cache_key, envir = kegg_env, inherits = FALSE))
+
+    # 2. Empty response without Release line: returns "unknown" without caching
+    testthat::local_mocked_bindings(
+        yread = function(url, ...) c("pathway   KEGG Pathway Database"),
+        .package = "yulab.utils"
+    )
+    expect_identical(clusterProfiler:::kegg_release(fake_db), "unknown")
+    expect_false(exists(cache_key, envir = kegg_env, inherits = FALSE))
+
+    # 3. Subsequent successful response is cached and reused without calling yread again
+    calls <- 0L
+    testthat::local_mocked_bindings(
+        yread = function(url, ...) {
+            calls <<- calls + 1L
+            c("pathway          KEGG Pathway Database", "path             Release 112.0+/12-29, Dec 26")
+        },
+        .package = "yulab.utils"
+    )
+    rel_ok1 <- clusterProfiler:::kegg_release(fake_db)
+    rel_ok2 <- clusterProfiler:::kegg_release(fake_db)
+    expect_identical(rel_ok1, "Release 112.0+/12-29, Dec 26")
+    expect_identical(rel_ok2, rel_ok1)
+    expect_identical(calls, 1L)
+    expect_true(exists(cache_key, envir = kegg_env, inherits = FALSE))
 })
+
+test_that("compareCluster evaluates computed formula RHS terms and supports Entrez ~ 1", {
+    df <- data.frame(
+        Entrez = c("G1", "G2", "G3", "G4", "G5", "G6"),
+        logFC = c(2.5, 1.8, -1.2, -2.4, 0.5, -0.5),
+        Group = c("A", "A", "B", "B", "A", "B"),
+        Batch = c("x1", "x2", "x1", "x2", "x1", "x2"),
+        stringsAsFactors = FALSE
+    )
+    t2g <- data.frame(
+        t = c("T1", "T1", "T2", "T2", rep("T3", 10), rep("T4", 10)),
+        g = c("G1", "G2", "G3", "G4", paste0("G", 5:14), paste0("G", 6:15)),
+        stringsAsFactors = FALSE
+    )
+    univ <- paste0("G", 1:30)
+
+    # Computed grouping expression substr(Batch, 1, 1) collapses x1/x2 -> x
+    cc_comp <- compareCluster(
+        Entrez ~ Group + substr(Batch, 1, 1),
+        data = df,
+        fun = "enricher",
+        TERM2GENE = t2g,
+        universe = univ,
+        minGSSize = 1,
+        pvalueCutoff = 1,
+        qvalueCutoff = 1
+    )
+    expect_s4_class(cc_comp, "compareClusterResult")
+    expect_identical(names(cc_comp@geneClusters), c("A.x", "B.x"))
+    expect_identical(levels(cc_comp@compareClusterResult$Cluster), c("A.x", "B.x"))
+    expect_true("substr(Batch, 1, 1)" %in% colnames(cc_comp@compareClusterResult))
+    expect_identical(unique(cc_comp@compareClusterResult[["substr(Batch, 1, 1)"]]), "x")
+
+    # factor() with explicit reverse levels on RHS
+    cc_fac <- compareCluster(
+        Entrez ~ factor(Group, levels = c("B", "A")),
+        data = df,
+        fun = "enricher",
+        TERM2GENE = t2g,
+        universe = univ,
+        minGSSize = 1,
+        pvalueCutoff = 1,
+        qvalueCutoff = 1
+    )
+    expect_identical(levels(cc_fac@compareClusterResult$Cluster), c("B", "A"))
+
+    # Entrez ~ 1 (no grouping variable) produces a single cluster named "1"
+    cc_one <- compareCluster(
+        Entrez ~ 1,
+        data = df,
+        fun = "enricher",
+        TERM2GENE = t2g,
+        universe = univ,
+        minGSSize = 1,
+        pvalueCutoff = 1,
+        qvalueCutoff = 1
+    )
+    expect_s4_class(cc_one, "compareClusterResult")
+    expect_identical(names(cc_one@geneClusters), "1")
+    expect_identical(levels(cc_one@compareClusterResult$Cluster), "1")
+    expect_true(all(c("T1", "T2") %in% cc_one@compareClusterResult$ID))
+})
+
+test_that("gson_GO_local expands un-input ancestors for BP and ALL and pins deterministic row order", {
+    skip_if_not_installed("GO.db")
+
+    # GO:0006915 (apoptotic process, BP) has BP ancestors (e.g. GO:0008219, GO:0009987, GO:0008150)
+    # GO:0005737 (cytoplasm, CC) has CC ancestors (e.g. GO:0005575, GO:0110165) not present in input
+    annot <- data.frame(
+        gene_id = c("G1", "G2", "G3"),
+        go_id = c("GO:0006915", "GO:0006915", "GO:0005737"),
+        stringsAsFactors = FALSE
+    )
+
+    g_bp <- gson_GO_local(annot, species = "test_sp", ont = "BP")
+    expect_s4_class(g_bp, "GSON")
+    expect_true("GO:0008150" %in% g_bp@gsid2gene$gsid)
+    expect_false("GO:0005737" %in% g_bp@gsid2gene$gsid)
+    expect_false("all" %in% g_bp@gsid2gene$gsid)
+    expect_identical(anyDuplicated(paste(g_bp@gsid2gene$gsid, g_bp@gsid2gene$gene, sep = "\037")), 0L)
+    # Direct rows appear first in input order
+    expect_identical(g_bp@gsid2gene$gsid[1:2], c("GO:0006915", "GO:0006915"))
+    expect_identical(g_bp@gsid2gene$gene[1:2], c("G1", "G2"))
+
+    g_all <- gson_GO_local(annot, species = "test_sp", ont = "ALL")
+    expect_s4_class(g_all, "GSON")
+    expect_true(all(c("GO:0008150", "GO:0005575") %in% g_all@gsid2gene$gsid))
+    expect_false("all" %in% g_all@gsid2gene$gsid)
+    expect_identical(anyDuplicated(paste(g_all@gsid2gene$gsid, g_all@gsid2gene$gene, sep = "\037")), 0L)
+    # Direct rows (1..3) come first, followed by ancestor rows ordered by sorted parent go_id (GO:0005737 before GO:0006915)
+    expect_identical(g_all@gsid2gene$gsid[1:3], c("GO:0006915", "GO:0006915", "GO:0005737"))
+    expect_identical(g_all@gsid2gene$gene[1:3], c("G1", "G2", "G3"))
+    expect_identical(g_all@gsid2gene$gene[4], "G3")
+    expect_true(all(g_all@gsid2gene$gsid %in% g_all@gsid2name$gsid))
+})
+
+test_that("as.data.frame.enrichResultList handles heterogeneous columns and factor levels cleanly", {
+    r1 <- methods::new(
+        "enrichResult",
+        result = data.frame(
+            ID = "T1",
+            Description = "Term 1",
+            GeneRatio = "2/2",
+            BgRatio = "2/10",
+            pvalue = 0.01,
+            p.adjust = 0.01,
+            qvalue = 0.01,
+            geneID = "G1/G2",
+            Count = 2L,
+            tag = factor("alpha", levels = c("alpha", "beta")),
+            extra_only_1 = 42L,
+            stringsAsFactors = FALSE
+        ),
+        pvalueCutoff = 1,
+        pAdjustMethod = "BH",
+        qvalueCutoff = 1
+    )
+    r2 <- methods::new(
+        "enrichResult",
+        result = data.frame(
+            ID = "T2",
+            Description = "Term 2",
+            GeneRatio = "2/2",
+            BgRatio = "2/10",
+            pvalue = 0.02,
+            p.adjust = 0.02,
+            qvalue = 0.02,
+            geneID = "G3/G4",
+            Count = 2L,
+            tag = factor("gamma", levels = c("gamma")),
+            extra_only_2 = "ok",
+            stringsAsFactors = FALSE
+        ),
+        pvalueCutoff = 1,
+        pAdjustMethod = "BH",
+        qvalueCutoff = 1
+    )
+    el <- structure(list(DB_A = r1, DB_B = r2), class = "enrichResultList")
+    df <- as.data.frame(el)
+    expect_s3_class(df, "data.frame")
+    expect_identical(nrow(df), 2L)
+    expect_identical(levels(df$DB), c("DB_A", "DB_B"))
+    expect_identical(as.character(df$tag), c("alpha", "gamma"))
+    expect_identical(df$extra_only_1, c(42L, NA_integer_))
+    expect_identical(df$extra_only_2, c(NA_character_, "ok"))
+})
+

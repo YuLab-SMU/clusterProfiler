@@ -13,13 +13,16 @@
 #' @param maxGSSize maximal size of genes annotated for testing
 #' @inheritParams enricher
 #' @param use_internal_data logical, use KEGG.db or latest online KEGG data
-#' @return A \code{enrichResult} instance.
+#' @return An \code{enrichResult} instance. When \code{use_internal_data = FALSE}
+#'   or a \code{GSON} object is supplied, the underlying \code{GSON} release and
+#'   access date are recorded in \code{attr(x, "gson_metadata")} and can be
+#'   inspected with \code{\link{gson_metadata}}.
 #' @export
 #' @importMethodsFrom AnnotationDbi mappedkeys
 #' @importMethodsFrom AnnotationDbi mget
 #' @importClassesFrom methods data.frame
 #' @author Guangchuang Yu \url{https://yulab-smu.top}
-#' @seealso [enrichResult-class], [compareCluster]
+#' @seealso [enrichResult-class], [compareCluster], [gson_metadata]
 #' @keywords manip
 #' @examples
 #' \dontrun{

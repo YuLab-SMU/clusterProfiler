@@ -8,65 +8,6 @@ as.data.frame.groupGOResult <- function(x, ...) {
     as.data.frame(x@result, ...)
 }
 
-.bind_df_list_union <- function(dfs) {
-    if (length(dfs) == 0L) {
-        return(data.frame(stringsAsFactors = FALSE))
-    }
-    valid <- vapply(dfs, function(d) is.data.frame(d), logical(1))
-    dfs_v <- dfs[valid]
-    if (length(dfs_v) == 0L) {
-        return(data.frame(stringsAsFactors = FALSE))
-    }
-    nrows <- vapply(dfs_v, nrow, integer(1))
-    dfs_nz <- dfs_v[nrows > 0L]
-    if (length(dfs_nz) == 0L) {
-        return(dfs_v[[1L]][0L, , drop = FALSE])
-    }
-    all_cols <- unique(unlist(lapply(dfs_nz, colnames), use.names = FALSE))
-    templates <- vector("list", length(all_cols))
-    names(templates) <- all_cols
-    col_is_char <- logical(length(all_cols))
-    names(col_is_char) <- all_cols
-    for (col in all_cols) {
-        for (d in dfs_nz) {
-            if (col %in% colnames(d)) {
-                v <- d[[col]]
-                if (is.null(templates[[col]])) {
-                    templates[[col]] <- v
-                }
-                if (is.character(v)) {
-                    col_is_char[[col]] <- TRUE
-                }
-            }
-        }
-    }
-    normalized <- lapply(dfs_nz, function(d) {
-        nr <- nrow(d)
-        missing_cols <- setdiff(all_cols, colnames(d))
-        if (length(missing_cols) > 0L) {
-            for (mc in missing_cols) {
-                tmpl <- templates[[mc]]
-                if (is.factor(tmpl) || col_is_char[[mc]]) {
-                    d[[mc]] <- rep(NA_character_, nr)
-                } else {
-                    d[[mc]] <- tmpl[rep(NA_integer_, nr)]
-                }
-            }
-        }
-        d <- d[, all_cols, drop = FALSE]
-        for (col in all_cols) {
-            if (col_is_char[[col]] && is.factor(d[[col]])) {
-                d[[col]] <- as.character(d[[col]])
-            }
-        }
-        rownames(d) <- NULL
-        d
-    })
-    out <- do.call(rbind, normalized)
-    rownames(out) <- NULL
-    out
-}
-
 .result_list_to_df <- function(x, ...) {
     if (length(x) == 0L) {
         return(data.frame(stringsAsFactors = FALSE))
@@ -89,15 +30,28 @@ as.data.frame.groupGOResult <- function(x, ...) {
         if (nrow(df) == 0L) {
             return(NULL)
         }
-        df <- cbind(DB = rep(nms[[i]], nrow(df)), df, stringsAsFactors = FALSE)
-        df
+        cbind(DB = rep(nms[[i]], nrow(df)), df, stringsAsFactors = FALSE)
     })
-    out <- .bind_df_list_union(dfs)
+    out <- as.data.frame(dplyr::bind_rows(dfs), stringsAsFactors = FALSE)
     if (nrow(out) > 0L && "DB" %in% colnames(out)) {
         lvls <- unique(nms)
         out$DB <- factor(out$DB, levels = lvls)
     }
     out
+}
+
+#' Extract GSON annotation metadata attached to an enrichment result
+#'
+#' Returns the annotation metadata list (`gsname`, `species`, `version`,
+#' `accessed_date`, `keytype`, `info`) recorded from the underlying `GSON`
+#' object on results returned by [enrichKEGG()], [enrichMKEGG()], [gseKEGG()],
+#' and [gseMKEGG()], or `NULL` if no `GSON` metadata is attached.
+#'
+#' @param x An enrichment result object (e.g. `enrichResult` or `gseaResult`).
+#' @return A named list of `GSON` metadata fields, or `NULL`.
+#' @export
+gson_metadata <- function(x) {
+    attr(x, "gson_metadata", exact = TRUE)
 }
 
 #' @method as.data.frame enrichResultList

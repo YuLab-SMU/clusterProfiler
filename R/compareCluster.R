@@ -6,18 +6,19 @@
 #'
 #' @param geneClusters a list of entrez gene id. Alternatively, a formula of type \code{Entrez~group}
 #' or a formula of type \code{Entrez | logFC ~ group} for "gseGO", "gseKEGG" and "GSEA".
-#' @param fun One of "groupGO", "enrichGO", "enrichKEGG", "enrichDO" or "enrichPathway" .
+#' @param fun One of "groupGO", "enrichGO", "enrichKEGG", "enrichMKEGG", "enricher",
+#' "enrichWP", "enrichPC", "enrichDO", "enrichDGN", "enrichDGNv", "enrichNCG",
+#' "enrichPathway", "enrichMeSH", "gseGO", "gseKEGG", "gseMKEGG", "GSEA",
+#' "gseWP", "gsePC", "gseDO", "gseNCG", "gseDGN", "gsePathway", or "gseMeSH".
 #' Users can also supply their own function.
 #' @param data if geneClusters is a formula, the data from which the clusters must be extracted.
 #' @param source_from If using a custom function in "fun", provide the source package as
 #' a string here. Otherwise, the function will be obtained from the global environment.
 #' @param ...  Other arguments.
-#' @return A \code{clusterProfResult} instance.
+#' @return A \code{compareClusterResult} instance.
 #' @importFrom methods new
-#' @importFrom stats formula
-#' @importFrom plyr llply
-#' @importFrom plyr ldply
-#' @importFrom plyr dlply
+#' @importFrom stats formula as.formula model.frame na.pass complete.cases setNames
+#' @importFrom dplyr bind_rows
 #' @importFrom utils modifyList
 #' @importFrom rlang %||%
 #' @importClassesFrom enrichit compareClusterResult
@@ -136,7 +137,6 @@ compareCluster <- function(
         }
     }
 
-    grouping.formula <- NULL
     groupVarName <- NULL
     group_meta <- NULL
 
@@ -145,72 +145,123 @@ compareCluster <- function(
         if (!is.data.frame(data)) {
             stop('no data provided with formula for compareCluster')
         } else {
-            all_vars <- all.vars(geneClusters)
-            genes.var <- all_vars[1L]
-            n.var <- length(all_vars)
-            # For formulas like x~y+z
-            grouping.formula <- gsub(
-                '^.*~',
-                '~',
-                paste(deparse(geneClusters), collapse = " ")
-            )
-            groupVarName <- all.vars(formula(grouping.formula))
-            n.group.var <- length(groupVarName)
-            if (!((n.var - n.group.var) %in% c(1L, 2L))) {
+            if (!identical(geneClusters[[1L]], as.name("~")) || length(geneClusters) != 3L) {
                 stop(
                     'only Entrez~group or Entrez|logFC~group type formula is supported'
                 )
             }
-            grp_df <- data[, groupVarName, drop = FALSE]
-            complete_grp <- stats::complete.cases(grp_df)
-            if (any(!complete_grp)) {
-                warning(
+            lhs <- geneClusters[[2L]]
+            if (is.symbol(lhs)) {
+                is_gsea_formula <- FALSE
+                genes.var <- as.character(lhs)
+                fc.var <- NULL
+            } else if (
+                is.call(lhs) &&
+                    identical(lhs[[1L]], as.name("|")) &&
+                    length(lhs) == 3L &&
+                    is.symbol(lhs[[2L]]) &&
+                    is.symbol(lhs[[3L]])
+            ) {
+                is_gsea_formula <- TRUE
+                genes.var <- as.character(lhs[[2L]])
+                fc.var <- as.character(lhs[[3L]])
+            } else {
+                stop(
+                    'only Entrez~group or Entrez|logFC~group type formula is supported'
+                )
+            }
+            req_lhs <- c(genes.var, fc.var)
+            miss_lhs <- setdiff(req_lhs, colnames(data))
+            if (length(miss_lhs) > 0L) {
+                stop(
                     sprintf(
-                        "Dropping %d row(s) with NA in grouping variable(s) (%s).",
-                        sum(!complete_grp),
-                        paste(groupVarName, collapse = ", ")
+                        "Column(s) not found in `data`: %s",
+                        paste(miss_lhs, collapse = ", ")
                     ),
                     call. = FALSE
                 )
-                data <- data[complete_grp, , drop = FALSE]
-                grp_df <- data[, groupVarName, drop = FALSE]
             }
-            # Order unique grouping combinations with order() to match plyr::dlply
-            # semantics (respects factor levels, numeric order, first var slowest),
-            # while mapping exact group values via internal keys rather than splitting
-            # display labels on "." (which breaks values containing dots).
-            internal_sep <- "\037"
-            combos <- unique(grp_df)
-            combos <- combos[do.call(order, unname(as.list(combos))), , drop = FALSE]
-            grp_chr <- lapply(grp_df, as.character)
-            combo_chr <- lapply(combos, as.character)
-            internal_key <- if (n.group.var == 1L) {
-                grp_chr[[1L]]
-            } else {
-                do.call(paste, c(grp_chr, list(sep = internal_sep)))
-            }
-            combo_keys <- if (n.group.var == 1L) {
-                combo_chr[[1L]]
-            } else {
-                do.call(paste, c(combo_chr, list(sep = internal_sep)))
-            }
-            idx_list <- split(
-                seq_len(nrow(data)),
-                factor(internal_key, levels = combo_keys)
+
+            # Evaluate the formula RHS via stats::model.frame so computed grouping
+            # expressions (substr(), factor(), cut(), ifelse(), ...) and ~ 1 work
+            # identically to the historical plyr::dlply() interface.
+            rhs_env <- environment(geneClusters) %||% parent.frame()
+            rhs_formula <- stats::as.formula(call("~", geneClusters[[3L]]), env = rhs_env)
+            grp_df <- stats::model.frame(
+                rhs_formula,
+                data = data,
+                na.action = stats::na.pass,
+                drop.unused.levels = FALSE
             )
-            if (n.group.var == 1L) {
-                disp_names <- combo_keys
-            } else {
-                disp_names <- do.call(paste, c(combo_chr, list(sep = ".")))
-                if (anyDuplicated(disp_names)) {
-                    disp_names <- make.unique(disp_names, sep = "_")
+            groupVarName <- colnames(grp_df)
+            n.group.var <- ncol(grp_df)
+
+            if (n.group.var == 0L) {
+                if (nrow(data) == 0L) {
+                    idx_list <- list()
+                    disp_names <- character(0L)
+                } else {
+                    idx_list <- list("1" = seq_len(nrow(data)))
+                    disp_names <- "1"
                 }
-                group_meta <- as.data.frame(combo_chr, stringsAsFactors = FALSE)
-                names(group_meta) <- groupVarName
-                group_meta$.cluster_id <- disp_names
+            } else {
+                complete_grp <- stats::complete.cases(grp_df)
+                if (any(!complete_grp)) {
+                    warning(
+                        sprintf(
+                            "Dropping %d row(s) with NA in grouping variable(s) (%s).",
+                            sum(!complete_grp),
+                            paste(groupVarName, collapse = ", ")
+                        ),
+                        call. = FALSE
+                    )
+                    data <- data[complete_grp, , drop = FALSE]
+                    grp_df <- grp_df[complete_grp, , drop = FALSE]
+                }
+                if (nrow(data) == 0L) {
+                    idx_list <- list()
+                    disp_names <- character(0L)
+                } else {
+                    # Order unique grouping combinations with order() to match plyr::dlply
+                    # semantics (respects factor levels, numeric order, first var slowest),
+                    # while mapping exact group values via internal keys rather than splitting
+                    # display labels on "." (which breaks values containing dots).
+                    internal_sep <- "\037"
+                    combos <- unique(grp_df)
+                    combos <- combos[do.call(order, unname(as.list(combos))), , drop = FALSE]
+                    grp_chr <- lapply(grp_df, as.character)
+                    combo_chr <- lapply(combos, as.character)
+                    internal_key <- if (n.group.var == 1L) {
+                        grp_chr[[1L]]
+                    } else {
+                        do.call(paste, c(grp_chr, list(sep = internal_sep)))
+                    }
+                    combo_keys <- if (n.group.var == 1L) {
+                        combo_chr[[1L]]
+                    } else {
+                        do.call(paste, c(combo_chr, list(sep = internal_sep)))
+                    }
+                    idx_list <- split(
+                        seq_len(nrow(data)),
+                        factor(internal_key, levels = combo_keys)
+                    )
+                    if (n.group.var == 1L) {
+                        disp_names <- combo_keys
+                    } else {
+                        disp_names <- do.call(paste, c(combo_chr, list(sep = ".")))
+                        if (anyDuplicated(disp_names)) {
+                            disp_names <- make.unique(disp_names, sep = "_")
+                        }
+                        group_meta <- as.data.frame(
+                            combo_chr,
+                            stringsAsFactors = FALSE,
+                            check.names = FALSE
+                        )
+                        names(group_meta) <- groupVarName
+                        group_meta$.cluster_id <- disp_names
+                    }
+                }
             }
-            is_gsea_formula <- (n.var - n.group.var) == 2L
-            fc.var <- if (is_gsea_formula) all_vars[2L] else NULL
             geneClusters <- stats::setNames(
                 lapply(idx_list, function(ri) {
                     if (!is_gsea_formula) {
@@ -292,7 +343,7 @@ compareCluster <- function(
             NULL
         }
     })
-    clProf.df <- .bind_df_list_union(clProf)
+    clProf.df <- as.data.frame(dplyr::bind_rows(clProf), stringsAsFactors = FALSE)
 
     if (nrow(clProf.df) == 0L) {
         warning(
@@ -305,10 +356,11 @@ compareCluster <- function(
 
     if (!is.null(group_meta) && length(groupVarName) > 1L) {
         m_idx <- match(as.character(clProf.df$Cluster), group_meta$.cluster_id)
-        for (gv in groupVarName) {
+        grp_cols <- setdiff(groupVarName, "Cluster")
+        for (gv in grp_cols) {
             clProf.df[[gv]] <- group_meta[[gv]][m_idx]
         }
-        i <- which(colnames(clProf.df) %in% groupVarName)
+        i <- which(colnames(clProf.df) %in% grp_cols)
         j <- setdiff(seq_len(ncol(clProf.df)), c(1L, i))
         clProf.df <- clProf.df[, c(1L, i, j), drop = FALSE]
     }
