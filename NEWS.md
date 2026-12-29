@@ -1,3 +1,12 @@
+# clusterProfiler 4.23.1.005
+
++ `enrichResultList` and `gseaResultList` returned by `enricher()`/`GSEA()` with a `GSONList` now have `as.data.frame()` methods (with a `DB` column and schema-union binding) and are supported in `compareCluster()` (#650) (2026-12-28)
++ `compareCluster()` now strips `NA` gene IDs/scores cleanly, preserves empty cluster factor levels, warns and drops rows with `NA` grouping values, preserves exact multi-variable grouping values (including values containing dots) and original `order()`-based cluster ordering, and replaces regex `extract_params()` with AST-based extraction (#479) (2026-12-28)
++ `compareCluster()` namespace dispatch now includes `enricher`, `enrichWP`, `enrichMKEGG`, `gseMKEGG`, `enrichPC`, and `gsePC`; `add_GO_Ontology()` now handles 0-row result tables safely (2026-12-28)
++ `enrichKEGG()`, `enrichMKEGG()`, `gseKEGG()`, and `gseMKEGG()` attach annotation provenance via a separate `gson_metadata` attribute without conflicting with `provenance()` from `interpret()` (#417) (2026-12-28)
++ `download_KEGG()` fixes the `neec_idconv` typo and keys the cached `idconv` table by species; `gson_KEGG()` sets `gsname = KEGG_Type`; `kegg_release()` caches results per database and falls back to `"unknown"` with a warning on network error (2026-12-28)
++ Prebuilt GSON reuse across `compareCluster()` clusters for `TERM2GENE`, vectorized `gson_GO_local()` ancestor expansion, and single-pass `kegg_rest()` tab parsing reduce runtime and peak memory substantially (2026-12-28)
+
 # clusterProfiler 4.23.1.004
 
 + `enrichGO()` with a non-ENTREZID `keyType` now runs in one canonical gene space (Entrez where a mapping exists, the native ID otherwise): the default background includes annotated native-only loci and no longer changes when the input contains an unmappable ID, `ont = "ALL"` always returns `@ontology = "GOALL"` with the `ONTOLOGY` column, and ACCNUM inputs are still processed through Entrez without expanding GO annotations to accessions (#836) (2026-12-21, Mon)

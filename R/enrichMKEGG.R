@@ -48,6 +48,7 @@ enrichMKEGG <- function(gene,
     ## a GSON knows its own keytype; a species name does not, and reporting
     ## "UNKNOWN" there is what this function has always done
     res@keytype <- if (inherits(organism, "GSON")) keyType else "UNKNOWN"
+    res <- .attach_gson_metadata(res, KEGG_DATA)
     
     return(res)
 }

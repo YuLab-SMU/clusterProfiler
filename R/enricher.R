@@ -1,3 +1,32 @@
+.build_gson_from_term2gene <- function(TERM2GENE, TERM2NAME = NA) {
+    gsid2gene <- as.data.frame(TERM2GENE, stringsAsFactors = FALSE)
+    if (ncol(gsid2gene) < 2L) {
+        stop("TERM2GENE must have at least 2 columns (term and gene).")
+    }
+    gsid2gene <- gsid2gene[, 1:2, drop = FALSE]
+    colnames(gsid2gene) <- c("gsid", "gene")
+    gsid2gene$gsid <- as.character(gsid2gene$gsid)
+    gsid2gene$gene <- as.character(gsid2gene$gene)
+
+    if (missing(TERM2NAME) || is.null(TERM2NAME) || (length(TERM2NAME) == 1L && is.na(TERM2NAME)) || (is.atomic(TERM2NAME) && all(is.na(TERM2NAME)))) {
+        uniq_gsid <- unique(gsid2gene$gsid)
+        gsid2name <- data.frame(gsid = uniq_gsid, name = uniq_gsid, stringsAsFactors = FALSE)
+    } else {
+        gsid2name <- as.data.frame(TERM2NAME, stringsAsFactors = FALSE)[, 1:2, drop = FALSE]
+        colnames(gsid2name) <- c("gsid", "name")
+        gsid2name$gsid <- as.character(gsid2name$gsid)
+        gsid2name$name <- as.character(gsid2name$name)
+    }
+
+    gson::gson(gsid2gene = gsid2gene,
+               gsid2name = gsid2name,
+               species = "unknown",
+               gsname = "unknown",
+               version = "unknown",
+               accessed_date = as.character(Sys.Date()),
+               keytype = "unknown")
+}
+
 #' A universal enrichment analyzer
 #'
 #'
@@ -39,29 +68,15 @@ enricher <- function(gene,
                       qvalueCutoff = qvalueCutoff,
                       gson = USER_DATA)
         })
+        if (!is.null(names(gson))) {
+            names(res) <- names(gson)
+        }
         class(res) <- "enrichResultList"
         return(res)
     }
 
     if (is.null(gson)) {
-        # USER_DATA <- build_Anno(TERM2GENE, TERM2NAME)
-        gsid2gene <- TERM2GENE
-        colnames(gsid2gene) <- c("gsid", "gene")
-        
-        if (missing(TERM2NAME) || is.null(TERM2NAME) || all(is.na(TERM2NAME))) {
-            gsid2name <- data.frame(gsid=unique(gsid2gene$gsid), name=unique(gsid2gene$gsid))
-        } else {
-            gsid2name <- TERM2NAME
-            colnames(gsid2name) <- c("gsid", "name")
-        }
-        
-        USER_DATA <- gson::gson(gsid2gene = gsid2gene,
-                                gsid2name = gsid2name,
-                                species = "unknown",
-                                gsname = "unknown",
-                                version = "unknown",
-                                accessed_date = as.character(Sys.Date()),
-                                keytype = "unknown")
+        USER_DATA <- .build_gson_from_term2gene(TERM2GENE, TERM2NAME)
     } else {
         if (!inherits(gson,  "GSON")) {
             stop("gson shoud be a GSON or GSONList object")
@@ -153,28 +168,14 @@ GSEA <- function(geneList,
                           ...)
         })
         
+        if (!is.null(names(gson))) {
+            names(res) <- names(gson)
+        }
         class(res) <- "gseaResultList"
         return(res)
     }
     if (is.null(gson)) {
-        # USER_DATA <- build_Anno(TERM2GENE, TERM2NAME)
-        gsid2gene <- TERM2GENE
-        colnames(gsid2gene) <- c("gsid", "gene")
-        
-        if (missing(TERM2NAME) || is.null(TERM2NAME) || all(is.na(TERM2NAME))) {
-            gsid2name <- data.frame(gsid=unique(gsid2gene$gsid), name=unique(gsid2gene$gsid))
-        } else {
-            gsid2name <- TERM2NAME
-            colnames(gsid2name) <- c("gsid", "name")
-        }
-        
-        USER_DATA <- gson::gson(gsid2gene = gsid2gene,
-                                gsid2name = gsid2name,
-                                species = "unknown",
-                                gsname = "unknown",
-                                version = "unknown",
-                                accessed_date = as.character(Sys.Date()),
-                                keytype = "unknown")
+        USER_DATA <- .build_gson_from_term2gene(TERM2GENE, TERM2NAME)
     } else {
         if (!inherits(gson,  "GSON")) {
             stop("gson shoud be a GSON or GSONList object")

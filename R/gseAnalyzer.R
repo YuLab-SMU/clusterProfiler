@@ -181,6 +181,7 @@ gseMKEGG <- function(geneList,
     ## a GSON knows its own keytype; a species name does not, and reporting
     ## "UNKNOWN" there is what this function has always done
     res@keytype <- if (inherits(organism, "GSON")) keyType else "UNKNOWN"
+    res <- .attach_gson_metadata(res, KEGG_DATA)
 
     ## no `append_kegg_category()` here: kegg_category_data() only carries
     ## pathway IDs (01100, ...), never module IDs, so the call set MKEGG first
@@ -266,6 +267,7 @@ gseKEGG <- function(geneList,
     res@setType <- "KEGG"
     #res@keytype <- "UNKNOWN"
     res@keytype <- keyType
+    res <- .attach_gson_metadata(res, KEGG_DATA)
 
     ## enrichKEGG() reports the KEGG BRITE classification, and a GSEA result
     ## over the same pathways should as well: the same reader applies the same

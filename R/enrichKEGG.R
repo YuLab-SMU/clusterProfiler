@@ -79,8 +79,24 @@ enrichKEGG <- function(
     res@organism <- species
     res@keytype <- keyType
 
+    res <- .attach_gson_metadata(res, KEGG_DATA)
     res <- append_kegg_category(res)
     return(res)
+}
+
+.attach_gson_metadata <- function(res, gson_obj) {
+    if (is.null(res) || !inherits(gson_obj, "GSON")) {
+        return(res)
+    }
+    avail <- methods::slotNames(gson_obj)
+    fields <- c("gsname", "species", "version", "accessed_date", "keytype", "info")
+    keep <- intersect(fields, avail)
+    meta <- stats::setNames(
+        lapply(keep, function(s) methods::slot(gson_obj, s)),
+        keep
+    )
+    attr(res, "gson_metadata") <- meta
+    res
 }
 
 get_KEGG_Env <- function() {
@@ -150,21 +166,24 @@ download_KEGG <- function(species, keggType = "KEGG", keyType = "kegg") {
         if (
             use_cached &&
                 exists("key", envir = KEGG_Env, inherits = FALSE) &&
-                exists("idconv", envir = KEGG_Env, inherits = FALSE)
+                exists("idconv", envir = KEGG_Env, inherits = FALSE) &&
+                exists("idconv_species", envir = KEGG_Env, inherits = FALSE)
         ) {
             key <- get("key", envir = KEGG_Env)
-            if (key == keyType) {
+            idconv_sp <- get("idconv_species", envir = KEGG_Env)
+            if (identical(key, keyType) && identical(idconv_sp, species)) {
                 idconv <- get("idconv", envir = KEGG_Env)
             } else {
                 need_idconv <- TRUE
             }
         } else {
-            neec_idconv <- TRUE
+            need_idconv <- TRUE
         }
 
         if (need_idconv || is.null(idconv)) {
             idconv <- KEGG_convert("kegg", keyType, species)
             assign("key", keyType, envir = KEGG_Env)
+            assign("idconv_species", species, envir = KEGG_Env)
             assign("idconv", idconv, envir = KEGG_Env)
         }
         colnames(KEGGPATHID2EXTID) <- c("from", "kegg")

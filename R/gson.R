@@ -19,7 +19,7 @@ gson_KEGG <- function(species, KEGG_Type="KEGG", keyType="kegg") {
     gson(gsid2gene = gsid2gene, 
         gsid2name = gsid2name,
         species = species,
-        gsname = "KEGG",
+        gsname = KEGG_Type,
         version = version,
         accessed_date = as.character(Sys.Date()),
         keytype = keyType)
@@ -221,48 +221,60 @@ gson_GO_local <- function(data,
   # Clean up NA results
   ancestor_list <- ancestor_list[!is.na(ancestor_list)]
   
-  # Expand data to include ancestors
-  # Map gene -> direct GO -> ancestor GOs
-  
-  # Create a mapping table: direct_go -> ancestor_go
-  if (length(ancestor_list) > 0) {
-      anc_df <- utils::stack(ancestor_list)
-      colnames(anc_df) <- c("ancestor_go", "go_id")
-      
-      # Merge with original data to get gene -> ancestor links
-      # data: gene_id, go_id
-      # anc_df: go_id, ancestor_go
-      
-      # Join
-      merged <- merge(data[, c("gene_id", "go_id")], anc_df, by="go_id", all.x=TRUE)
-      
-      # Prepare gsid2gene with both direct and ancestor GOs
-      # Direct: gene_id, go_id
-      df_direct <- data[, c("go_id", "gene_id")]
-      colnames(df_direct) <- c("gsid", "gene")
-      
-      # Ancestor: gene_id, ancestor_go
-      df_anc <- merged[!is.na(merged$ancestor_go), c("ancestor_go", "gene_id")]
-      colnames(df_anc) <- c("gsid", "gene")
-      
-      gsid2gene <- rbind(df_direct, df_anc)
+  # Expand data to include ancestors without merge()
+  direct_go <- as.character(data$go_id)
+  direct_gene <- as.character(data$gene_id)
+
+  if (length(ancestor_list) > 0L) {
+      anc_lens <- lengths(ancestor_list)
+      anc_names <- names(ancestor_list)
+      anc_go_vec <- as.character(unlist(ancestor_list, use.names = FALSE))
+      anc_key_vec <- rep(anc_names, anc_lens)
+
+      # Keep only valid non-NA ancestors that aren't "all"
+      keep_anc <- !is.na(anc_go_vec) & anc_go_vec != "all"
+      anc_go_vec <- anc_go_vec[keep_anc]
+      anc_key_vec <- anc_key_vec[keep_anc]
+
+      # Map each input row's go_id to its contiguous range of ancestors via split+match
+      anc_by_go <- split(anc_go_vec, anc_key_vec)
+      m_idx <- match(direct_go, names(anc_by_go))
+      has_anc <- !is.na(m_idx)
+      if (any(has_anc)) {
+          row_anc_list <- anc_by_go[m_idx[has_anc]]
+          row_anc_lens <- lengths(row_anc_list)
+          exp_gsid <- as.character(unlist(row_anc_list, use.names = FALSE))
+          exp_gene <- rep(direct_gene[has_anc], row_anc_lens)
+          all_gsid <- c(direct_go, exp_gsid)
+          all_gene <- c(direct_gene, exp_gene)
+      } else {
+          all_gsid <- direct_go
+          all_gene <- direct_gene
+      }
   } else {
-      # No ancestors found or needed
-      gsid2gene <- data[, c("go_id", "gene_id")]
-      colnames(gsid2gene) <- c("gsid", "gene")
+      all_gsid <- direct_go
+      all_gene <- direct_gene
   }
 
-  # Add ontology info
-  gsid2gene$ontology <- goterms[gsid2gene$gsid]
-  
-  gsid2gene <- gsid2gene %>%
-    dplyr::filter(.data$gsid != "all") %>%
-    unique()
-
-  if (ont != "ALL"){
-    gsid2gene <- gsid2gene %>%
-      dplyr::filter(.data$ontology == ont)
+  # Filter out "all" (and ontology if ont != "ALL") before deduplicating
+  all_ont <- unname(as.character(goterms[all_gsid]))
+  keep <- !is.na(all_gsid) & all_gsid != "all"
+  if (ont != "ALL") {
+      keep <- keep & !is.na(all_ont) & all_ont == ont
   }
+  all_gsid <- all_gsid[keep]
+  all_gene <- all_gene[keep]
+  all_ont <- all_ont[keep]
+
+  # Fast collision-free deduplication using separator-safe factor/paste key
+  uniq_key <- paste(all_gsid, all_gene, sep = "\037")
+  not_dup <- !duplicated(uniq_key)
+  gsid2gene <- data.frame(
+      gsid = all_gsid[not_dup],
+      gene = all_gene[not_dup],
+      ontology = all_ont[not_dup],
+      stringsAsFactors = FALSE
+  )
 
   # gsid2name
   uniq_gsid <- unique(gsid2gene$gsid) %>% as.character()
@@ -430,8 +442,27 @@ remove_db_prefix = function(x){
 }
 
 kegg_release = function(db){
-  url = paste0("https://rest.kegg.jp/info/", db)
-  y = readLines(url)
-  release <- sub("\\w+\\s+", "", y[grep('Release', y)])
+  KEGG_Env <- get_KEGG_Env()
+  cache_key <- paste0("kegg_release_", db)
+  if (exists(cache_key, envir = KEGG_Env, inherits = FALSE)) {
+    return(get(cache_key, envir = KEGG_Env, inherits = FALSE))
+  }
+  url <- paste0("https://rest.kegg.jp/info/", db)
+  release <- tryCatch({
+    y <- yulab.utils::yread(url)
+    rel <- sub("\\w+\\s+", "", y[grep('Release', y)])
+    if (length(rel) == 0L || is.na(rel[1L]) || !nzchar(rel[1L])) {
+      "unknown"
+    } else {
+      rel[1L]
+    }
+  }, error = function(e) {
+    warning(
+      sprintf("Failed to retrieve KEGG release version for '%s': %s", db, conditionMessage(e)),
+      call. = FALSE
+    )
+    "unknown"
+  })
+  assign(cache_key, release, envir = KEGG_Env)
   return(release)
 }
