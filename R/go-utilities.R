@@ -254,7 +254,12 @@ add_GO_Ontology <- function(obj, GO_DATA) {
         stop("GO_DATA must be an environment, GSON object, or character vector")
     }
     
-    df <- cbind(ONTOLOGY=GO2ONT[df$ID], df)
+    ont_col <- if (nrow(df) == 0L) {
+        character(0L)
+    } else {
+        unname(as.character(GO2ONT[as.character(df$ID)]))
+    }
+    df <- cbind(ONTOLOGY = ont_col, df, stringsAsFactors = FALSE)
     obj@result <- df
     return(obj)
 }

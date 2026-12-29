@@ -7,7 +7,8 @@
 #' annotation (see \code{gson_KEGG()}) when KEGG is unreachable.
 #'
 #' @inheritParams enrichKEGG
-#' @return A \code{enrichResult} instance.
+#' @return An \code{enrichResult} instance carrying \code{GSON} release and
+#'   access metadata accessible via \code{\link{gson_metadata}}.
 #' @export
 enrichMKEGG <- function(gene,
                         organism = 'hsa',
@@ -48,6 +49,7 @@ enrichMKEGG <- function(gene,
     ## a GSON knows its own keytype; a species name does not, and reporting
     ## "UNKNOWN" there is what this function has always done
     res@keytype <- if (inherits(organism, "GSON")) keyType else "UNKNOWN"
+    res <- .attach_gson_metadata(res, KEGG_DATA)
     
     return(res)
 }

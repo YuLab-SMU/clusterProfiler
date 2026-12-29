@@ -16,7 +16,10 @@ compareCluster(
 \item{geneClusters}{a list of entrez gene id. Alternatively, a formula of type \code{Entrez~group}
 or a formula of type \code{Entrez | logFC ~ group} for "gseGO", "gseKEGG" and "GSEA".}
 
-\item{fun}{One of "groupGO", "enrichGO", "enrichKEGG", "enrichDO" or "enrichPathway" .
+\item{fun}{One of "groupGO", "enrichGO", "enrichKEGG", "enrichMKEGG", "enricher",
+"enrichWP", "enrichPC", "enrichDO", "enrichDGN", "enrichDGNv", "enrichNCG",
+"enrichPathway", "enrichMeSH", "gseGO", "gseKEGG", "gseMKEGG", "GSEA",
+"gseWP", "gsePC", "gseDO", "gseNCG", "gseDGN", "gsePathway", or "gseMeSH".
 Users can also supply their own function.}
 
 \item{data}{if geneClusters is a formula, the data from which the clusters must be extracted.}
@@ -27,7 +30,7 @@ a string here. Otherwise, the function will be obtained from the global environm
 \item{...}{Other arguments.}
 }
 \value{
-A \code{clusterProfResult} instance.
+A \code{compareClusterResult} instance.
 }
 \description{
 Given a list of gene set, this function will compute profiles of each gene

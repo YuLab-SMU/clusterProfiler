@@ -6,18 +6,19 @@
 #'
 #' @param geneClusters a list of entrez gene id. Alternatively, a formula of type \code{Entrez~group}
 #' or a formula of type \code{Entrez | logFC ~ group} for "gseGO", "gseKEGG" and "GSEA".
-#' @param fun One of "groupGO", "enrichGO", "enrichKEGG", "enrichDO" or "enrichPathway" .
+#' @param fun One of "groupGO", "enrichGO", "enrichKEGG", "enrichMKEGG", "enricher",
+#' "enrichWP", "enrichPC", "enrichDO", "enrichDGN", "enrichDGNv", "enrichNCG",
+#' "enrichPathway", "enrichMeSH", "gseGO", "gseKEGG", "gseMKEGG", "GSEA",
+#' "gseWP", "gsePC", "gseDO", "gseNCG", "gseDGN", "gsePathway", or "gseMeSH".
 #' Users can also supply their own function.
 #' @param data if geneClusters is a formula, the data from which the clusters must be extracted.
 #' @param source_from If using a custom function in "fun", provide the source package as
 #' a string here. Otherwise, the function will be obtained from the global environment.
 #' @param ...  Other arguments.
-#' @return A \code{clusterProfResult} instance.
+#' @return A \code{compareClusterResult} instance.
 #' @importFrom methods new
-#' @importFrom stats formula
-#' @importFrom plyr llply
-#' @importFrom plyr ldply
-#' @importFrom plyr dlply
+#' @importFrom stats formula as.formula model.frame na.pass complete.cases setNames
+#' @importFrom dplyr bind_rows
 #' @importFrom utils modifyList
 #' @importFrom rlang %||%
 #' @importClassesFrom enrichit compareClusterResult
@@ -72,6 +73,7 @@ compareCluster <- function(
         )
     }
 
+    fun_chr <- if (is.character(fun) && length(fun) == 1L) fun else NULL
     if (is.character(fun)) {
         if (
             fun %in%
@@ -79,10 +81,16 @@ compareCluster <- function(
                     "groupGO",
                     "enrichGO",
                     "enrichKEGG",
+                    "enrichMKEGG",
+                    "enricher",
+                    "enrichWP",
+                    "enrichPC",
                     "gseGO",
                     "gseKEGG",
+                    "gseMKEGG",
                     "GSEA",
-                    "gseWP"
+                    "gseWP",
+                    "gsePC"
                 )
         ) {
             fun <- utils::getFromNamespace(fun, "clusterProfiler")
@@ -129,84 +137,234 @@ compareCluster <- function(
         }
     }
 
+    groupVarName <- NULL
+    group_meta <- NULL
+
     # Use formula interface for compareCluster
     if (typeof(geneClusters) == 'language') {
         if (!is.data.frame(data)) {
             stop('no data provided with formula for compareCluster')
         } else {
-            genes.var = all.vars(geneClusters)[1]
-            n.var = length(all.vars(geneClusters))
-            # For formulas like x~y+z
-            grouping.formula = gsub(
-                '^.*~',
-                '~',
-                as.character(as.expression(geneClusters))
+            if (!identical(geneClusters[[1L]], as.name("~")) || length(geneClusters) != 3L) {
+                stop(
+                    'only Entrez~group or Entrez|logFC~group type formula is supported'
+                )
+            }
+            lhs <- geneClusters[[2L]]
+            if (is.symbol(lhs)) {
+                is_gsea_formula <- FALSE
+                genes.var <- as.character(lhs)
+                fc.var <- NULL
+            } else if (
+                is.call(lhs) &&
+                    identical(lhs[[1L]], as.name("|")) &&
+                    length(lhs) == 3L &&
+                    is.symbol(lhs[[2L]]) &&
+                    is.symbol(lhs[[3L]])
+            ) {
+                is_gsea_formula <- TRUE
+                genes.var <- as.character(lhs[[2L]])
+                fc.var <- as.character(lhs[[3L]])
+            } else {
+                stop(
+                    'only Entrez~group or Entrez|logFC~group type formula is supported'
+                )
+            }
+            req_lhs <- c(genes.var, fc.var)
+            miss_lhs <- setdiff(req_lhs, colnames(data))
+            if (length(miss_lhs) > 0L) {
+                stop(
+                    sprintf(
+                        "Column(s) not found in `data`: %s",
+                        paste(miss_lhs, collapse = ", ")
+                    ),
+                    call. = FALSE
+                )
+            }
+
+            # Evaluate the formula RHS via stats::model.frame so computed grouping
+            # expressions (substr(), factor(), cut(), ifelse(), ...) and ~ 1 work
+            # identically to the historical plyr::dlply() interface.
+            rhs_env <- environment(geneClusters) %||% parent.frame()
+            rhs_formula <- stats::as.formula(call("~", geneClusters[[3L]]), env = rhs_env)
+            grp_df <- stats::model.frame(
+                rhs_formula,
+                data = data,
+                na.action = stats::na.pass,
+                drop.unused.levels = FALSE
             )
-            n.group.var = length(all.vars(formula(grouping.formula)))
-            geneClusters = dlply(
-                .data = data,
-                formula(grouping.formula),
-                .fun = function(x) {
-                    if ((n.var - n.group.var) == 1) {
-                        as.character(x[[genes.var]])
-                    } else if ((n.var - n.group.var) == 2) {
-                        fc.var = all.vars(geneClusters)[2]
-                        geneList = structure(
-                            x[[fc.var]],
-                            names = x[[genes.var]]
-                        )
-                        sort(geneList, decreasing = TRUE)
+            groupVarName <- colnames(grp_df)
+            n.group.var <- ncol(grp_df)
+
+            if (n.group.var == 0L) {
+                if (nrow(data) == 0L) {
+                    idx_list <- list()
+                    disp_names <- character(0L)
+                } else {
+                    idx_list <- list("1" = seq_len(nrow(data)))
+                    disp_names <- "1"
+                }
+            } else {
+                complete_grp <- stats::complete.cases(grp_df)
+                if (any(!complete_grp)) {
+                    warning(
+                        sprintf(
+                            "Dropping %d row(s) with NA in grouping variable(s) (%s).",
+                            sum(!complete_grp),
+                            paste(groupVarName, collapse = ", ")
+                        ),
+                        call. = FALSE
+                    )
+                    data <- data[complete_grp, , drop = FALSE]
+                    grp_df <- grp_df[complete_grp, , drop = FALSE]
+                }
+                if (nrow(data) == 0L) {
+                    idx_list <- list()
+                    disp_names <- character(0L)
+                } else {
+                    # Order unique grouping combinations with order() to match plyr::dlply
+                    # semantics (respects factor levels, numeric order, first var slowest),
+                    # while mapping exact group values via internal keys rather than splitting
+                    # display labels on "." (which breaks values containing dots).
+                    internal_sep <- "\037"
+                    combos <- unique(grp_df)
+                    combos <- combos[do.call(order, unname(as.list(combos))), , drop = FALSE]
+                    grp_chr <- lapply(grp_df, as.character)
+                    combo_chr <- lapply(combos, as.character)
+                    internal_key <- if (n.group.var == 1L) {
+                        grp_chr[[1L]]
                     } else {
-                        stop(
-                            'only Entrez~group or Entrez|logFC~group type formula is supported'
+                        do.call(paste, c(grp_chr, list(sep = internal_sep)))
+                    }
+                    combo_keys <- if (n.group.var == 1L) {
+                        combo_chr[[1L]]
+                    } else {
+                        do.call(paste, c(combo_chr, list(sep = internal_sep)))
+                    }
+                    idx_list <- split(
+                        seq_len(nrow(data)),
+                        factor(internal_key, levels = combo_keys)
+                    )
+                    if (n.group.var == 1L) {
+                        disp_names <- combo_keys
+                    } else {
+                        disp_names <- do.call(paste, c(combo_chr, list(sep = ".")))
+                        if (anyDuplicated(disp_names)) {
+                            disp_names <- make.unique(disp_names, sep = "_")
+                        }
+                        group_meta <- as.data.frame(
+                            combo_chr,
+                            stringsAsFactors = FALSE,
+                            check.names = FALSE
                         )
+                        names(group_meta) <- groupVarName
+                        group_meta$.cluster_id <- disp_names
                     }
                 }
+            }
+            geneClusters <- stats::setNames(
+                lapply(idx_list, function(ri) {
+                    if (!is_gsea_formula) {
+                        g <- as.character(data[[genes.var]][ri])
+                        g[!is.na(g)]
+                    } else {
+                        nm <- as.character(data[[genes.var]][ri])
+                        val <- as.numeric(data[[fc.var]][ri])
+                        ok <- !is.na(nm) & !is.na(val) & is.finite(val)
+                        sort(stats::setNames(val[ok], nm[ok]), decreasing = TRUE)
+                    }
+                }),
+                disp_names
             )
         }
+    } else if (is.list(geneClusters)) {
+        if (is.null(names(geneClusters))) {
+            names(geneClusters) <- as.character(seq_along(geneClusters))
+        }
+        geneClusters <- lapply(geneClusters, function(cl) {
+            if (is.character(cl)) {
+                cl[!is.na(cl)]
+            } else if (is.numeric(cl) && !is.null(names(cl))) {
+                ok <- !is.na(names(cl)) & !is.na(cl) & is.finite(cl)
+                cl[ok]
+            } else {
+                cl
+            }
+        })
     }
-    clProf <- llply(geneClusters, .fun = function(i) {
-        x = suppressMessages(fun(i, ...))
 
-        if (inherits(x, c("enrichResult", "groupGOResult", "gseaResult"))) {
-            as.data.frame(x)
+    clusters.levels <- names(geneClusters)
+    if (is.null(clusters.levels)) {
+        clusters.levels <- as.character(seq_along(geneClusters))
+        names(geneClusters) <- clusters.levels
+    }
+
+    # Prebuild GSON once across all clusters when TERM2GENE is supplied to
+    # enricher() or GSEA(), avoiding redundant GSON construction per cluster.
+    is_term2gene_fun <- identical(fun_chr, "enricher") ||
+        identical(fun_chr, "GSEA") ||
+        identical(fun, enricher) ||
+        identical(fun, GSEA)
+    if (is_term2gene_fun && is.null(dots$gson) && !is.null(dots$TERM2GENE)) {
+        dots$gson <- .build_gson_from_term2gene(dots$TERM2GENE, dots$TERM2NAME)
+        dots$TERM2GENE <- NULL
+        dots$TERM2NAME <- NULL
+    }
+
+    clProf <- lapply(seq_along(geneClusters), function(idx) {
+        cl_genes <- geneClusters[[idx]]
+        if (length(cl_genes) == 0L) {
+            return(NULL)
+        }
+        x <- suppressMessages(do.call(fun, c(list(cl_genes), dots)))
+        if (
+            inherits(
+                x,
+                c(
+                    "enrichResult",
+                    "groupGOResult",
+                    "gseaResult",
+                    "enrichResultList",
+                    "gseaResultList"
+                )
+            )
+        ) {
+            df <- as.data.frame(x)
+            if (is.data.frame(df) && nrow(df) > 0L) {
+                cbind(
+                    Cluster = rep(clusters.levels[[idx]], nrow(df)),
+                    df,
+                    stringsAsFactors = FALSE
+                )
+            } else {
+                NULL
+            }
+        } else {
+            NULL
         }
     })
-    clusters.levels = names(geneClusters)
-    clProf.df <- ldply(clProf, rbind)
+    clProf.df <- as.data.frame(dplyr::bind_rows(clProf), stringsAsFactors = FALSE)
 
-    if (nrow(clProf.df) == 0) {
+    if (nrow(clProf.df) == 0L) {
         warning(
             "No enrichment found in any of gene cluster, please check your input..."
         )
         return(NULL)
     }
 
-    #clProf.df <- dplyr::rename(clProf.df, c(.id="Cluster"))
-    clProf.df <- plyr::rename(clProf.df, c(.id = "Cluster"))
-    clProf.df$Cluster = factor(clProf.df$Cluster, levels = clusters.levels)
+    clProf.df$Cluster <- factor(clProf.df$Cluster, levels = clusters.levels)
 
-    if (is.data.frame(data) && grepl('+', grouping.formula)) {
-        groupVarName <- strsplit(grouping.formula, split = "\\+") %>%
-            unlist %>%
-            gsub("~", "", .) %>%
-            gsub("^\\s*", "", .) %>%
-            gsub("\\s*$", "", .)
-        groupVars <- sapply(
-            as.character(clProf.df$Cluster),
-            strsplit,
-            split = "\\."
-        ) %>%
-            do.call(rbind, .)
-        for (i in seq_along(groupVarName)) {
-            clProf.df[, groupVarName[i]] <- groupVars[, i]
+    if (!is.null(group_meta) && length(groupVarName) > 1L) {
+        m_idx <- match(as.character(clProf.df$Cluster), group_meta$.cluster_id)
+        grp_cols <- setdiff(groupVarName, "Cluster")
+        for (gv in grp_cols) {
+            clProf.df[[gv]] <- group_meta[[gv]][m_idx]
         }
-        i <- which(colnames(clProf.df) %in% groupVarName)
-        j <- (1:ncol(clProf.df))[-c(1, i)]
-        clProf.df <- clProf.df[, c(1, i, j)]
+        i <- which(colnames(clProf.df) %in% grp_cols)
+        j <- setdiff(seq_len(ncol(clProf.df)), c(1L, i))
+        clProf.df <- clProf.df[, c(1L, i, j), drop = FALSE]
     }
 
-    ##colnames(clProf.df)[1] <- "Cluster"
     res <- new(
         "compareClusterResult",
         compareClusterResult = clProf.df,
@@ -214,45 +372,96 @@ compareCluster <- function(
         .call = match.call(expand.dots = TRUE)
     )
 
-    params <- modifyList(extract_params(args(fun)), extract_params(res@.call))
+    params <- modifyList(extract_params(fun), extract_params(res@.call))
 
     keytype <- params[['keyType']]
-    if (is.null(keytype)) {
+    if (is.null(keytype) || !is.character(keytype) || length(keytype) != 1L) {
         keytype <- "UNKNOWN"
     }
-    readable <- params[['readable']]
-    if (length(readable) == 0) {
-        readable <- FALSE
+    readable_raw <- params[['readable']]
+    readable <- if (length(readable_raw) == 1L && is.logical(readable_raw) && !is.na(readable_raw)) {
+        readable_raw
+    } else if (length(readable_raw) == 1L && is.character(readable_raw)) {
+        isTRUE(as.logical(readable_raw))
+    } else {
+        FALSE
+    }
+
+    fun_slot <- params[['fun']]
+    if (is.null(fun_slot) || !is.character(fun_slot) || length(fun_slot) != 1L) {
+        fun_slot <- fun_chr %||% 'enrichGO'
     }
 
     res@keytype <- keytype
-    res@readable <- as.logical(readable)
-    ## work-around for bug in extract_parameters -- it doesn't match default args
-    res@fun <- params[['fun']] %||% 'enrichGO'
+    res@readable <- readable
+    res@fun <- fun_slot
 
     return(res)
 }
 
 extract_params <- function(x) {
-    y <- rlang::quo_text(x)
-    if (is.function(x)) {
-        y <- sub('\nNULL$', '', y)
+    .is_missing_arg <- function(lst, idx) {
+        identical(lst[[idx]], quote(expr = ))
+    }
+    .eval_simple_arg <- function(val) {
+        if (is.null(val)) {
+            return(NULL)
+        }
+        if (is.atomic(val)) {
+            return(val)
+        }
+        if (is.symbol(val)) {
+            nm <- as.character(val)
+            if (!nzchar(nm)) {
+                return(NULL)
+            }
+            return(nm)
+        }
+        if (is.call(val)) {
+            return(paste(deparse(val), collapse = ""))
+        }
+        NULL
     }
 
-    y <- gsub('"', '', y) %>%
-        ## sub(".*\\(", "", .) %>%
-        sub("[^\\(]+\\(", "", .) %>%
-        sub("\\)$", "", .) %>%
-        gsub("\\s+", "", .)
+    if (is.function(x)) {
+        fmls <- formals(x)
+        if (is.null(fmls)) {
+            return(list())
+        }
+        out <- list()
+        for (nm in names(fmls)) {
+            if (nm == "..." || .is_missing_arg(fmls, nm)) {
+                next
+            }
+            ev <- .eval_simple_arg(fmls[[nm]])
+            if (!is.null(ev)) {
+                out[[nm]] <- ev
+            }
+        }
+        return(out)
+    }
 
-    y <- strsplit(y, ",")[[1]]
-    params <- sub("=.*", "", y)
-    vals <- sub(".*=", "", y)
-    i <- params != vals
-    params <- params[i]
-    vals <- vals[i]
-    names(vals) <- params
-    return(as.list(vals))
+    if (is.call(x)) {
+        args_list <- as.list(x)[-1L]
+        nms <- names(args_list)
+        if (is.null(nms)) {
+            return(list())
+        }
+        out <- list()
+        for (k in seq_along(args_list)) {
+            nm <- nms[[k]]
+            if (is.na(nm) || !nzchar(nm) || .is_missing_arg(args_list, k)) {
+                next
+            }
+            ev <- .eval_simple_arg(args_list[[k]])
+            if (!is.null(ev)) {
+                out[[nm]] <- ev
+            }
+        }
+        return(out)
+    }
+
+    list()
 }
 
 

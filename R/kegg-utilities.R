@@ -286,11 +286,25 @@ kegg_rest <- function(rest_url) {
              call. = FALSE)
     }
 
-    content %<>% strsplit(., "\t") %>% do.call("rbind", .)
-    res <- data.frame(
-        from = content[, 1],
-        to = content[, 2]
-    )
+    tab_pos <- regexpr("\t", content, fixed = TRUE)
+    if (all(tab_pos > 0L)) {
+        col1 <- substr(content, 1L, tab_pos - 1L)
+        rest <- substr(content, tab_pos + 1L, nchar(content))
+        tab_pos2 <- regexpr("\t", rest, fixed = TRUE)
+        col2 <- ifelse(tab_pos2 > 0L, substr(rest, 1L, tab_pos2 - 1L), rest)
+        res <- data.frame(
+            from = col1,
+            to = col2,
+            stringsAsFactors = FALSE
+        )
+    } else {
+        parts <- strsplit(content, "\t", fixed = TRUE)
+        res <- data.frame(
+            from = vapply(parts, function(p) if (length(p) >= 1L) p[[1L]] else NA_character_, character(1)),
+            to = vapply(parts, function(p) if (length(p) >= 2L) p[[2L]] else NA_character_, character(1)),
+            stringsAsFactors = FALSE
+        )
+    }
     return(res)
 }
 

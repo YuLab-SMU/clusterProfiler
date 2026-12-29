@@ -43,7 +43,10 @@ allows the analysis to run without contacting KEGG}
 \item{use_internal_data}{logical, use KEGG.db or latest online KEGG data}
 }
 \value{
-A \code{enrichResult} instance.
+An \code{enrichResult} instance. When \code{use_internal_data = FALSE}
+  or a \code{GSON} object is supplied, the underlying \code{GSON} release and
+  access date are recorded in \code{attr(x, "gson_metadata")} and can be
+  inspected with \code{\link{gson_metadata}}.
 }
 \description{
 KEGG Enrichment Analysis of a gene set.
@@ -59,7 +62,7 @@ categories with FDR control.
 }
 }
 \seealso{
-[enrichResult-class], [compareCluster]
+[enrichResult-class], [compareCluster], [gson_metadata]
 }
 \author{
 Guangchuang Yu \url{https://yulab-smu.top}
